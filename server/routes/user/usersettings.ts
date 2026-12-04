@@ -135,7 +135,7 @@ userSettingsRoutes.post<
     if (!user.settings) {
       user.settings = new UserSettings({
         user: req.user,
-        locale: req.body.locale,
+        locale: req.body.locale ?? '',
         discoverRegion: req.body.discoverRegion,
         streamingRegion: req.body.streamingRegion,
         originalLanguage: req.body.originalLanguage,
@@ -144,7 +144,7 @@ userSettingsRoutes.post<
         letterboxdUsername,
       });
     } else {
-      user.settings.locale = req.body.locale;
+      user.settings.locale = req.body.locale ?? '';
       user.settings.discoverRegion = req.body.discoverRegion;
       user.settings.streamingRegion = req.body.streamingRegion;
       user.settings.originalLanguage = req.body.originalLanguage;

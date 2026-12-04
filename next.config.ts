@@ -12,10 +12,10 @@ const nextConfig: NextConfig = {
       { hostname: 'plex.tv' },
     ],
   },
-  // Type checking and linting run separately (`pnpm typecheck`, `pnpm lint`);
-  // skipping them here roughly halves `next build` time on the server.
+  // Type checking runs separately (`pnpm typecheck`); skipping it here
+  // roughly halves `next build` time on the server. This Next version no
+  // longer lints during builds, so there is no lint option to set.
   typescript: { ignoreBuildErrors: true },
-  eslint: { ignoreDuringBuilds: true },
   transpilePackages: ['country-flag-icons'],
   turbopack: {
     rules: {
