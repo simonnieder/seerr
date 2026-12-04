@@ -37,12 +37,11 @@ const VersionStatus = ({ onClick }: VersionStatusProps) => {
     return null;
   }
 
-  const versionStream =
-    data.commitTag === 'local'
-      ? 'Local build'
-      : data.version.startsWith('develop-')
-        ? intl.formatMessage(messages.streamdevelop)
-        : intl.formatMessage(messages.streamstable);
+  const versionStream = !data.updateAvailable
+    ? `v${data.version.replace(/^v/, '')}`
+    : data.version.startsWith('develop-')
+      ? intl.formatMessage(messages.streamdevelop)
+      : intl.formatMessage(messages.streamstable);
 
   return (
     <Link
@@ -70,7 +69,7 @@ const VersionStatus = ({ onClick }: VersionStatusProps) => {
       )}
       <div className="flex min-w-0 flex-1 flex-col truncate px-2 last:pr-0">
         <span className="font-medium">{versionStream}</span>
-        {data.commitsBehind !== undefined && (
+        {data.updateAvailable && data.commitsBehind !== undefined && (
           <span className="truncate">
             {data.commitTag === 'local' ? (
               'tasteful fork'

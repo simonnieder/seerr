@@ -79,7 +79,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
             seasonCount: issue.problemSeason ? 1 : 0,
           })}
         </span>
-        <span className="mr-4 uppercase">
+        <span className="mr-4">
           <Badge>
             {issue.problemSeason > 0
               ? issue.problemSeason
@@ -97,7 +97,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
               episodeCount: issue.problemEpisode ? 1 : 0,
             })}
           </span>
-          <span className="uppercase">
+          <span className="">
             <Badge>
               {issue.problemEpisode > 0
                 ? issue.problemEpisode
@@ -118,23 +118,6 @@ const IssueItem = ({ issue }: IssueItemProps) => {
 
   return (
     <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-md bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-white/[0.07] xl:flex-row">
-      {title.backdropPath && (
-        <div className="absolute inset-0 z-0 w-full bg-cover bg-center xl:w-2/3">
-          <CachedImage
-            type="tmdb"
-            src={`https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/${title.backdropPath}`}
-            alt=""
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            fill
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundColor: 'rgba(29, 28, 27, 0.9)',
-            }}
-          />
-        </div>
-      )}
       <div className="relative flex w-full flex-col justify-between overflow-hidden sm:flex-row">
         <div className="relative z-10 flex w-full items-center overflow-hidden pl-4 pr-4 sm:pr-0 xl:w-7/12 2xl:w-2/3">
           <Link

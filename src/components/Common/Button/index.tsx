@@ -60,7 +60,7 @@ function Button<P extends ElementTypes = 'button'>(
       break;
     case 'danger':
       buttonStyle.push(
-        'text-red-100 border-red-500/30 bg-red-500/15 hover:bg-red-500/25 hover:border-red-400/40'
+        'text-red-300 border-white/10 bg-transparent hover:bg-red-500/10 hover:border-red-400/30 hover:text-red-200'
       );
       break;
     case 'warning':

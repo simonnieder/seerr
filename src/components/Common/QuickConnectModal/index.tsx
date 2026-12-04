@@ -106,7 +106,7 @@ const QuickConnectModal = ({
 
             <div className="flex flex-col items-center space-y-2">
               <div className="rounded-md bg-gray-700 px-8 py-4">
-                <span className="text-4xl font-semibold tracking-wider text-white">
+                <span className="text-4xl font-semibold text-white">
                   {code}
                 </span>
               </div>

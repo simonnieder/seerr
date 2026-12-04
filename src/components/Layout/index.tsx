@@ -64,7 +64,7 @@ const Layout = ({ children }: LayoutProps) => {
   }, []);
 
   return (
-    <div className="flex h-full min-h-full min-w-0 bg-gray-900">
+    <div className="flex h-full min-h-full min-w-0 bg-gray-900 lg:bg-gray-950">
       <div className="pwa-only fixed inset-0 z-20 h-1 w-full border-white/[0.07] md:border-t" />
       <Sidebar
         open={isSidebarOpen}
@@ -83,14 +83,14 @@ const Layout = ({ children }: LayoutProps) => {
         />
       </div>
 
-      <div className="relative mb-16 flex w-0 min-w-0 flex-1 flex-col lg:ml-64">
+      <div className="relative mb-16 flex w-0 min-w-0 flex-1 flex-col lg:my-2 lg:ml-64 lg:mr-2 lg:min-h-[calc(100vh-1rem)] lg:overflow-hidden lg:rounded-xl lg:border lg:border-white/[0.06] lg:bg-gray-900">
         <PullToRefresh />
         <div
-          className={`searchbar fixed left-0 right-0 top-0 z-10 flex flex-shrink-0 border-b transition-colors duration-200 ${
+          className={`searchbar fixed left-0 right-0 top-0 z-10 flex flex-shrink-0 border-b transition-colors duration-200 lg:left-[16.0625rem] lg:right-[0.5625rem] lg:top-[0.5625rem] lg:rounded-t-xl ${
             isScrolled
               ? 'border-white/[0.06] bg-gray-900/80'
               : 'border-transparent bg-transparent'
-          } lg:left-64`}
+          }`}
           style={{
             backdropFilter: isScrolled
               ? 'blur(16px) saturate(140%)'
@@ -118,7 +118,7 @@ const Layout = ({ children }: LayoutProps) => {
               <ArrowLeftIcon className="w-7" />
             </button>
             <SearchInput />
-            <div className="flex items-center">
+            <div className="flex items-center lg:hidden">
               <UserDropdown />
             </div>
           </div>

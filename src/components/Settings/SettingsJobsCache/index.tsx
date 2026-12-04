@@ -510,7 +510,7 @@ const SettingsJobs = () => {
                 <Table.TD>
                   <Badge
                     badgeType={job.type === 'process' ? 'primary' : 'warning'}
-                    className="uppercase"
+                    className=""
                   >
                     {job.type === 'process'
                       ? intl.formatMessage(messages.process)

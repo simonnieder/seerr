@@ -428,24 +428,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
           setShowEditModal(false);
         }}
       />
-      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-md bg-gray-800 py-2 text-gray-400 shadow-md ring-1 ring-white/[0.07] xl:h-28 xl:flex-row">
-        {title.backdropPath && (
-          <div className="absolute inset-0 z-0 w-full bg-cover bg-center xl:w-2/3">
-            <CachedImage
-              type="tmdb"
-              src={`https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/${title.backdropPath}`}
-              alt=""
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              fill
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundColor: 'rgba(29, 28, 27, 0.9)',
-              }}
-            />
-          </div>
-        )}
+      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-lg bg-white/[0.02] py-2 text-gray-400 ring-1 ring-inset ring-white/[0.06] transition-colors duration-150 hover:bg-white/[0.04] xl:h-28 xl:flex-row">
         <div className="relative flex w-full flex-col justify-between overflow-hidden sm:flex-row">
           <div className="relative z-10 flex w-full items-center overflow-hidden pl-4 pr-4 sm:pr-0 xl:w-7/12 2xl:w-2/3">
             <Link
@@ -682,11 +665,11 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
             )}
           </div>
         </div>
-        <div className="z-10 mt-4 flex w-full flex-col justify-center space-y-2 pl-4 pr-4 xl:mt-0 xl:w-96 xl:items-end xl:pl-0">
+        <div className="z-10 mt-4 flex w-full flex-col justify-center space-y-1.5 pl-4 pr-4 xl:mt-0 xl:w-96 xl:items-end xl:pl-0">
           {requestData.status === MediaRequestStatus.FAILED &&
             hasPermission(Permission.MANAGE_REQUESTS) && (
               <Button
-                className="w-full"
+                className="w-full xl:w-52"
                 buttonType="primary"
                 disabled={isRetrying}
                 onClick={() => retryRequest()}
@@ -708,7 +691,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                 <ConfirmButton
                   onClick={() => deleteRequest()}
                   confirmText={intl.formatMessage(globalMessages.areyousure)}
-                  className="w-full"
+                  className="w-full xl:w-52"
                 >
                   <TrashIcon />
                   <span>{intl.formatMessage(messages.deleterequest)}</span>
@@ -717,7 +700,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                   <ConfirmButton
                     onClick={() => deleteMediaFile()}
                     confirmText={intl.formatMessage(globalMessages.areyousure)}
-                    className="w-full"
+                    className="w-full xl:w-52"
                   >
                     <TrashIcon />
                     <span>
@@ -732,9 +715,9 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
           {requestData.status === MediaRequestStatus.PENDING &&
             hasPermission(Permission.MANAGE_REQUESTS) && (
               <div className="flex w-full flex-row space-x-2">
-                <span className="w-full">
+                <span className="w-full xl:w-52">
                   <Button
-                    className="w-full"
+                    className="w-full xl:w-52"
                     buttonType="success"
                     onClick={() => modifyRequest('approve')}
                     disabled={updatingType !== null}
@@ -743,9 +726,9 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                     <span>{intl.formatMessage(globalMessages.approve)}</span>
                   </Button>
                 </span>
-                <span className="w-full">
+                <span className="w-full xl:w-52">
                   <Button
-                    className="w-full"
+                    className="w-full xl:w-52"
                     buttonType="danger"
                     onClick={() => modifyRequest('decline')}
                     disabled={updatingType !== null}
@@ -761,9 +744,9 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
               (requestData.requestedBy.id === user?.id &&
                 (requestData.type === 'tv' ||
                   hasPermission(Permission.REQUEST_ADVANCED)))) && (
-              <span className="w-full">
+              <span className="w-full xl:w-52">
                 <Button
-                  className="w-full"
+                  className="w-full xl:w-52"
                   buttonType="primary"
                   onClick={() => setShowEditModal(true)}
                   disabled={updatingType !== null}

@@ -3,6 +3,7 @@ import MiniQuotaDisplay from '@app/components/Layout/UserDropdown/MiniQuotaDispl
 import { Permission, useUser } from '@app/hooks/useUser';
 import defineMessages from '@app/utils/defineMessages';
 import { Menu, Transition } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/20/solid';
 import {
   ArrowRightOnRectangleIcon,
   ClockIcon,
@@ -34,7 +35,12 @@ const ForwardedLink = forwardRef<
 
 ForwardedLink.displayName = 'ForwardedLink';
 
-const UserDropdown = () => {
+interface UserDropdownProps {
+  /** Sidebar header: avatar, name and chevron, menu opens downward-left */
+  variant?: 'avatar' | 'sidebar';
+}
+
+const UserDropdown = ({ variant = 'avatar' }: UserDropdownProps) => {
   const intl = useIntl();
   const { user, revalidate, hasPermission } = useUser();
 
@@ -47,21 +53,42 @@ const UserDropdown = () => {
   };
 
   return (
-    <Menu as="div" className="relative ml-3">
+    <Menu
+      as="div"
+      className={variant === 'sidebar' ? 'relative min-w-0' : 'relative ml-3'}
+    >
       <div>
-        <Menu.Button
-          className="flex max-w-xs items-center rounded-full text-sm ring-1 ring-white/10 transition duration-150 hover:ring-white/30 focus:outline-none focus-visible:ring-indigo-400 active:scale-[0.94]"
-          data-testid="user-menu"
-        >
-          <CachedImage
-            type="avatar"
-            className="h-8 w-8 rounded-full object-cover"
-            src={user ? user.avatar : ''}
-            alt=""
-            width={40}
-            height={40}
-          />
-        </Menu.Button>
+        {variant === 'sidebar' ? (
+          <Menu.Button
+            className="flex min-w-0 max-w-full items-center gap-2.5 rounded-md py-1 pl-1 pr-1.5 text-[15px] font-semibold text-gray-50 transition duration-150 ease-out hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 active:scale-[0.97]"
+            data-testid="user-menu"
+          >
+            <CachedImage
+              type="avatar"
+              className="h-6 w-6 shrink-0 rounded-full object-cover"
+              src={user ? user.avatar : ''}
+              alt=""
+              width={24}
+              height={24}
+            />
+            <span className="truncate">{user?.displayName}</span>
+            <ChevronDownIcon className="h-4 w-4 shrink-0 text-gray-500" />
+          </Menu.Button>
+        ) : (
+          <Menu.Button
+            className="flex max-w-xs items-center rounded-full text-sm ring-1 ring-white/10 transition duration-150 hover:ring-white/30 focus:outline-none focus-visible:ring-indigo-400 active:scale-[0.94]"
+            data-testid="user-menu"
+          >
+            <CachedImage
+              type="avatar"
+              className="h-8 w-8 rounded-full object-cover"
+              src={user ? user.avatar : ''}
+              alt=""
+              width={40}
+              height={40}
+            />
+          </Menu.Button>
+        )}
       </div>
       <Transition
         as={Fragment}

@@ -392,7 +392,7 @@ const TitleCard = ({
                 showDetail ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <div className="flex h-5 items-center px-1.5 text-center text-[10px] font-medium uppercase tracking-[0.12em] text-gray-200">
+              <div className="flex h-5 items-center px-1.5 text-center text-[10px] font-medium text-gray-200">
                 {mediaType === 'movie'
                   ? intl.formatMessage(globalMessages.movie)
                   : mediaType === 'collection'

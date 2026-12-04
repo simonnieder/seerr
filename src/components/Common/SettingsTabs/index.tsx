@@ -42,10 +42,10 @@ const SettingsLink = ({
   }
 
   let linkClasses =
-    'px-1 py-3.5 ml-7 -mb-px text-sm font-medium leading-5 transition-colors duration-150 border-b border-transparent whitespace-nowrap first:ml-0';
-  let activeLinkColor = 'text-gray-50 border-gray-100';
+    'px-3.5 py-1.5 mr-2 text-sm font-medium leading-5 rounded-full border transition duration-150 ease-out whitespace-nowrap active:scale-[0.97]';
+  let activeLinkColor = 'border-white/15 bg-white/[0.09] text-gray-50';
   let inactiveLinkColor =
-    'text-gray-500 border-transparent hover:text-gray-200 focus:text-gray-200';
+    'border-white/[0.07] text-gray-400 hover:border-white/15 hover:text-gray-100';
 
   if (tabType === 'button') {
     linkClasses =
@@ -144,7 +144,7 @@ const SettingsTabs = ({
           </nav>
         </div>
       ) : (
-        <div className="hide-scrollbar hidden overflow-x-scroll border-b border-white/10 sm:block">
+        <div className="hide-scrollbar hidden overflow-x-scroll py-1 sm:block">
           <nav className="flex" data-testid="settings-nav-desktop">
             {settingsRoutes
               .filter(

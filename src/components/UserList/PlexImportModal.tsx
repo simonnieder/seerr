@@ -216,7 +216,7 @@ const PlexImportModal = ({ onCancel, onComplete }: PlexImportProps) => {
                             />
                           </span>
                         </th>
-                        <th className="bg-gray-500 px-1 py-3 text-left text-xs font-medium uppercase leading-4 tracking-wider text-gray-200 md:px-6">
+                        <th className="bg-gray-500 px-1 py-3 text-left text-xs font-medium leading-4 text-gray-200 md:px-6">
                           {intl.formatMessage(messages.user)}
                         </th>
                       </tr>

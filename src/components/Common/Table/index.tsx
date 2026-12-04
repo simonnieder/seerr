@@ -18,7 +18,7 @@ const TH = ({
   ...props
 }: React.ComponentPropsWithoutRef<'th'>) => {
   const style = [
-    'px-4 py-3 bg-gray-500 text-left text-xs leading-4 font-medium text-gray-200 uppercase tracking-wider truncate',
+    'px-4 py-3 bg-gray-500 text-left text-xs leading-4 font-medium text-gray-200 truncate',
   ];
 
   if (className) {
