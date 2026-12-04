@@ -164,6 +164,11 @@ components:
           type: string
           nullable: true
           example: 'en'
+        letterboxdUsername:
+          type: string
+          nullable: true
+          description: 'Public Letterboxd username used for the watchlist slider'
+          example: 'schnipps'
         movieQuotaLimit:
           type: number
           nullable: true

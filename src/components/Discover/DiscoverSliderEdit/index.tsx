@@ -169,6 +169,8 @@ const DiscoverSliderEdit = ({
         return intl.formatMessage(sliderTitles.tmdbmoviestreamingservices);
       case DiscoverSliderType.LETTERBOXD_LIST:
         return intl.formatMessage(sliderTitles.letterboxdlist);
+      case DiscoverSliderType.LETTERBOXD_WATCHLIST:
+        return intl.formatMessage(sliderTitles.letterboxdwatchlist);
       case DiscoverSliderType.TMDB_TV_STREAMING_SERVICES:
         return intl.formatMessage(sliderTitles.tmdbtvstreamingservices);
       default:

@@ -12,16 +12,18 @@ interface AlertProps {
 
 const Alert = ({ title, children, type }: AlertProps) => {
   let design = {
-    bgColor: 'border border-yellow-500 backdrop-blur bg-yellow-400/20',
-    titleColor: 'text-yellow-100',
-    textColor: 'text-yellow-300',
+    bgColor: 'border border-amber-400/20 bg-amber-400/[0.08]',
+    iconColor: 'text-amber-300',
+    titleColor: 'text-amber-100',
+    textColor: 'text-amber-200/80',
     svg: <ExclamationTriangleIcon className="h-5 w-5" />,
   };
 
   switch (type) {
     case 'info':
       design = {
-        bgColor: 'border border-indigo-500 backdrop-blur bg-indigo-400/20',
+        bgColor: 'border border-white/10 bg-white/[0.04]',
+        iconColor: 'text-gray-400',
         titleColor: 'text-gray-100',
         textColor: 'text-gray-300',
         svg: <InformationCircleIcon className="h-5 w-5" />,
@@ -29,18 +31,19 @@ const Alert = ({ title, children, type }: AlertProps) => {
       break;
     case 'error':
       design = {
-        bgColor: 'bg-red-600',
+        bgColor: 'border border-red-400/25 bg-red-500/10',
+        iconColor: 'text-red-300',
         titleColor: 'text-red-100',
-        textColor: 'text-red-300',
+        textColor: 'text-red-200/80',
         svg: <XCircleIcon className="h-5 w-5" />,
       };
       break;
   }
 
   return (
-    <div className={`mb-4 rounded-md p-4 ${design.bgColor}`}>
+    <div className={`mb-4 rounded-lg px-3.5 py-3 ${design.bgColor}`}>
       <div className="flex">
-        <div className={`flex-shrink-0 ${design.titleColor}`}>{design.svg}</div>
+        <div className={`flex-shrink-0 ${design.iconColor}`}>{design.svg}</div>
         <div className="ml-3">
           {title && (
             <div className={`text-sm font-medium ${design.titleColor}`}>

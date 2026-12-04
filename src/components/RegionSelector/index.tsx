@@ -94,7 +94,7 @@ const RegionSelector = ({
         {({ open }) => (
           <div className="relative">
             <span className="inline-block w-full rounded-md shadow-sm">
-              <Listbox.Button className="focus:shadow-outline-blue relative flex w-full cursor-default items-center rounded-md border border-white/10 bg-gray-700 py-2 pl-3 pr-10 text-left text-white transition duration-150 ease-in-out focus:border-blue-300 focus:outline-none sm:text-sm sm:leading-5">
+              <Listbox.Button className="relative flex h-8 w-full cursor-default items-center rounded-md border border-white/10 bg-white/[0.03] pl-3 pr-10 text-left text-[13px] text-gray-100 transition duration-150 ease-out hover:border-white/15 focus:border-white/25 focus:outline-none">
                 {((selectedRegion &&
                   countries.includes(selectedRegion?.iso_3166_1)) ||
                   (isUserSetting &&

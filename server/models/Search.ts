@@ -1,3 +1,4 @@
+import letterboxd from '@server/api/rating/letterboxd';
 import type {
   TmdbCollectionResult,
   TmdbMovieDetails,
@@ -90,6 +91,7 @@ export const mapMovieResult = (
   backdropPath: movieResult.backdrop_path,
   posterPath: movieResult.poster_path,
   mediaInfo: media,
+  letterboxdRating: letterboxd.peekOrQueue(movieResult.id)?.rating,
 });
 
 export const mapTvResult = (

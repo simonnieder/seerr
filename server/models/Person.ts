@@ -1,3 +1,4 @@
+import letterboxd from '@server/api/rating/letterboxd';
 import type {
   TmdbPersonCreditCast,
   TmdbPersonCreditCrew,
@@ -35,6 +36,8 @@ export interface PersonCredit {
   popularity: number;
   creditId: string;
   backdropPath?: string;
+  /** Letterboxd weighted average (0.5–5) for movie credits, when cached */
+  letterboxdRating?: number;
   firstAirDate: string;
   voteAverage: number;
   genreIds?: number[];
@@ -99,6 +102,10 @@ export const mapCastCredits = (
   voteAverage: cast.vote_average,
   genreIds: cast.genre_ids,
   posterPath: cast.poster_path,
+  letterboxdRating:
+    cast.media_type === 'movie'
+      ? letterboxd.peekOrQueue(cast.id)?.rating
+      : undefined,
   originalTitle: cast.original_title,
   video: cast.video,
   title: cast.title,
@@ -128,6 +135,10 @@ export const mapCrewCredits = (
   voteAverage: crew.vote_average,
   genreIds: crew.genre_ids,
   posterPath: crew.poster_path,
+  letterboxdRating:
+    crew.media_type === 'movie'
+      ? letterboxd.peekOrQueue(crew.id)?.rating
+      : undefined,
   originalTitle: crew.original_title,
   video: crew.video,
   title: crew.title,

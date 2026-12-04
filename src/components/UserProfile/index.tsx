@@ -1,4 +1,3 @@
-import ImageFader from '@app/components/Common/ImageFader';
 import LoadingSpinner from '@app/components/Common/LoadingSpinner';
 import PageTitle from '@app/components/Common/PageTitle';
 import ProgressCircle from '@app/components/Common/ProgressCircle';
@@ -49,9 +48,7 @@ const UserProfile = () => {
     id: Number(router.query.userId),
   });
   const { user: currentUser, hasPermission: currentHasPermission } = useUser();
-  const [availableTitles, setAvailableTitles] = useState<
-    Record<number, MediaTitle>
-  >({});
+  const [, setAvailableTitles] = useState<Record<number, MediaTitle>>({});
 
   const { data: requests, error: requestError } = useSWR<UserRequestsResponse>(
     user &&
@@ -129,21 +126,6 @@ const UserProfile = () => {
   return (
     <>
       <PageTitle title={user.displayName} />
-      {Object.keys(availableTitles).length > 0 && (
-        <div className="absolute -top-16 left-0 right-0 z-0 h-96">
-          <ImageFader
-            key={user.id}
-            isDarker
-            backgroundImages={Object.values(availableTitles)
-              .filter((media) => media.backdropPath)
-              .map(
-                (media) =>
-                  `https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/${media.backdropPath}`
-              )
-              .slice(0, 6)}
-          />
-        </div>
-      )}
       <ProfileHeader user={user} />
       {quota &&
         (user.id === currentUser?.id ||

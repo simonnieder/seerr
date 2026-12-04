@@ -2,8 +2,10 @@ import Header from '@app/components/Common/Header';
 import ListView from '@app/components/Common/ListView';
 import PageTitle from '@app/components/Common/PageTitle';
 import useDiscover from '@app/hooks/useDiscover';
+import { useUser } from '@app/hooks/useUser';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/20/solid';
 import type { MovieResult } from '@server/models/Search';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
@@ -34,17 +36,19 @@ const DiscoverLetterboxd = () => {
   const queryList =
     typeof router.query.list === 'string' ? router.query.list : '';
   const [draft, setDraft] = useState(queryList);
+  const { user } = useUser();
+  const ownUsername = user?.settings?.letterboxdUsername ?? '';
 
-  // Fall back to the last list this browser looked at.
+  // Fall back to the last list this browser looked at, then the user's own watchlist.
   useEffect(() => {
     if (!router.isReady || queryList) return;
-    const stored = readStored();
-    if (stored) {
-      router.replace({ query: { list: stored } }, undefined, {
+    const fallback = readStored() || ownUsername;
+    if (fallback) {
+      router.replace({ query: { list: fallback } }, undefined, {
         shallow: true,
       });
     }
-  }, [router, queryList]);
+  }, [router, queryList, ownUsername]);
 
   useEffect(() => {
     setDraft(queryList);
@@ -114,13 +118,13 @@ const DiscoverLetterboxd = () => {
             onChange={(e) => setDraft(e.target.value)}
             placeholder="username, or a list URL"
             aria-label="Letterboxd username or list URL"
-            className="h-9 !text-sm"
+            className="h-8"
             spellCheck={false}
             autoCapitalize="none"
           />
           <button
             type="submit"
-            className="h-9 shrink-0 rounded-md bg-gray-100 px-4 text-sm font-medium text-gray-950 transition duration-150 ease-out hover:bg-white active:scale-[0.97] disabled:opacity-40"
+            className="h-8 shrink-0 rounded-md bg-gray-100 px-3 text-[13px] font-medium text-gray-950 transition duration-150 ease-out hover:bg-white active:scale-[0.97] disabled:opacity-40"
             disabled={!draft.trim() || draft.trim() === queryList}
           >
             Load
@@ -128,10 +132,21 @@ const DiscoverLetterboxd = () => {
         </form>
       </div>
       {!queryList ? (
-        <div className="rounded-md border border-dashed border-white/10 px-6 py-16 text-center text-sm text-gray-500">
+        <div className="rounded-lg border border-dashed border-white/10 px-6 py-16 text-center text-sm text-gray-500">
           Enter a Letterboxd username to see their watchlist, or paste a list
           link such as{' '}
           <span className="text-gray-300">letterboxd.com/user/list/name</span>.
+          {user && !ownUsername && (
+            <div className="mt-3">
+              <Link
+                href="/profile/settings"
+                className="text-gray-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              >
+                Add your username in settings
+              </Link>{' '}
+              to get your watchlist on the discover page.
+            </div>
+          )}
         </div>
       ) : error ? (
         <div className="rounded-md border border-red-500/20 bg-red-500/5 px-6 py-10 text-center text-sm text-red-300">

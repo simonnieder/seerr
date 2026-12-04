@@ -63,6 +63,7 @@ userSettingsRoutes.get<{ id: string }, UserSettingsGeneralResponse>(
         globalTvQuotaLimit: defaultQuotas.tv.quotaLimit,
         watchlistSyncMovies: user.settings?.watchlistSyncMovies,
         watchlistSyncTv: user.settings?.watchlistSyncTv,
+        letterboxdUsername: user.settings?.letterboxdUsername ?? null,
       });
     } catch (e) {
       next({ status: 500, message: e.message });
@@ -119,6 +120,18 @@ userSettingsRoutes.post<
       user.tvQuotaLimit = req.body.tvQuotaLimit;
     }
 
+    // Accept a bare username, "@name" or a profile URL; keep only the username
+    const letterboxdUsername =
+      (req.body.letterboxdUsername ?? '')
+        .trim()
+        .replace(/^https?:\/\/(www\.)?letterboxd\.com\//i, '')
+        .replace(/^@/, '')
+        .split('/')[0]
+        .toLowerCase() || null;
+    if (letterboxdUsername && !/^[a-z0-9_]{2,15}$/.test(letterboxdUsername)) {
+      return next({ status: 400, message: 'Invalid Letterboxd username.' });
+    }
+
     if (!user.settings) {
       user.settings = new UserSettings({
         user: req.user,
@@ -128,6 +141,7 @@ userSettingsRoutes.post<
         originalLanguage: req.body.originalLanguage,
         watchlistSyncMovies: req.body.watchlistSyncMovies,
         watchlistSyncTv: req.body.watchlistSyncTv,
+        letterboxdUsername,
       });
     } else {
       user.settings.locale = req.body.locale;
@@ -136,6 +150,10 @@ userSettingsRoutes.post<
       user.settings.originalLanguage = req.body.originalLanguage;
       user.settings.watchlistSyncMovies = req.body.watchlistSyncMovies;
       user.settings.watchlistSyncTv = req.body.watchlistSyncTv;
+      // Only touch it when the client sent it (e.g. AddEmailModal posts a partial body)
+      if (req.body.letterboxdUsername !== undefined) {
+        user.settings.letterboxdUsername = letterboxdUsername;
+      }
     }
 
     const savedUser = await userRepository.save(user);
@@ -148,6 +166,7 @@ userSettingsRoutes.post<
       originalLanguage: savedUser.settings?.originalLanguage,
       watchlistSyncMovies: savedUser.settings?.watchlistSyncMovies,
       watchlistSyncTv: savedUser.settings?.watchlistSyncTv,
+      letterboxdUsername: savedUser.settings?.letterboxdUsername ?? null,
       email: savedUser.email,
     });
   } catch (e) {

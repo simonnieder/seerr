@@ -1,6 +1,5 @@
 import Ellipsis from '@app/assets/ellipsis.svg';
 import CachedImage from '@app/components/Common/CachedImage';
-import ImageFader from '@app/components/Common/ImageFader';
 import LoadingSpinner from '@app/components/Common/LoadingSpinner';
 import PageTitle from '@app/components/Common/PageTitle';
 import ExternalLinkBlock from '@app/components/ExternalLinkBlock';
@@ -182,6 +181,7 @@ const PersonDetails = () => {
                 image={media.posterPath}
                 summary={media.overview}
                 mediaType={media.mediaType as 'movie' | 'tv'}
+                letterboxdRating={media.letterboxdRating}
                 status={media.mediaInfo?.status}
                 canExpand
               />
@@ -223,6 +223,7 @@ const PersonDetails = () => {
                 image={media.posterPath}
                 summary={media.overview}
                 mediaType={media.mediaType as 'movie' | 'tv'}
+                letterboxdRating={media.letterboxdRating}
                 status={media.mediaInfo?.status}
                 canExpand
               />
@@ -241,20 +242,6 @@ const PersonDetails = () => {
   return (
     <>
       <PageTitle title={data.name} />
-      {(sortedCrew || sortedCast) && (
-        <div className="absolute left-0 right-0 top-0 z-0 h-96">
-          <ImageFader
-            isDarker
-            backgroundImages={[...(sortedCast ?? []), ...(sortedCrew ?? [])]
-              .filter((media) => media.backdropPath)
-              .map(
-                (media) =>
-                  `https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/${media.backdropPath}`
-              )
-              .slice(0, 6)}
-          />
-        </div>
-      )}
       <div
         className={`relative z-10 mb-8 mt-4 flex flex-col items-center lg:flex-row ${
           data.biography ? 'lg:items-start' : ''

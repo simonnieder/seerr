@@ -55,6 +55,10 @@ export class UserSettings {
   @Column({ nullable: true })
   public pgpKey?: string;
 
+  // Public Letterboxd username; drives the built-in "Letterboxd watchlist" slider
+  @Column({ type: 'varchar', nullable: true })
+  public letterboxdUsername?: string | null;
+
   @Column({ type: 'text', nullable: true, transformer: jsonArrayTransformer })
   public discordIds: string[];
 

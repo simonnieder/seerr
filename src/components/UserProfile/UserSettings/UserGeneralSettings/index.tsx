@@ -56,6 +56,10 @@ const messages = defineMessages(
     originallanguageTip: 'Filter content by original language',
     streamingRegion: 'Streaming Region',
     streamingRegionTip: 'Show streaming sites by regional availability',
+    letterboxdUsername: 'Letterboxd Username',
+    letterboxdUsernameTip:
+      'Your public watchlist appears as a slider on the discover page',
+    letterboxdUsernameInvalid: 'Enter a Letterboxd username or profile link',
     movierequestlimit: 'Movie Request Limit',
     seriesrequestlimit: 'Series Request Limit',
     enableOverride: 'Override Global Limit',
@@ -86,7 +90,11 @@ const UserGeneralSettings = () => {
   } = useUser({
     id: Number(router.query.userId),
   });
-  const { user: currentUser, hasPermission: currentHasPermission } = useUser();
+  const {
+    user: currentUser,
+    hasPermission: currentHasPermission,
+    revalidate: revalidateCurrentUser,
+  } = useUser();
   const { currentSettings } = useSettings();
   const {
     data,
@@ -97,6 +105,10 @@ const UserGeneralSettings = () => {
   );
 
   const UserGeneralSettingsSchema = Yup.object().shape({
+    letterboxdUsername: Yup.string().matches(
+      /^\s*(https?:\/\/(www\.)?letterboxd\.com\/)?@?[A-Za-z0-9_]{2,15}\/?\s*$/,
+      intl.formatMessage(messages.letterboxdUsernameInvalid)
+    ),
     email:
       // email is required for everybody except non-admin jellyfin users
       user?.id === 1 ||
@@ -161,6 +173,7 @@ const UserGeneralSettings = () => {
           tvQuotaDays: data?.tvQuotaDays,
           watchlistSyncMovies: data?.watchlistSyncMovies,
           watchlistSyncTv: data?.watchlistSyncTv,
+          letterboxdUsername: data?.letterboxdUsername ?? '',
         }}
         validationSchema={UserGeneralSettingsSchema}
         enableReinitialize
@@ -182,6 +195,7 @@ const UserGeneralSettings = () => {
               tvQuotaDays: tvQuotaEnabled ? values.tvQuotaDays : null,
               watchlistSyncMovies: values.watchlistSyncMovies,
               watchlistSyncTv: values.watchlistSyncTv,
+              letterboxdUsername: values.letterboxdUsername,
             });
 
             if (currentUser?.id === user?.id && setLocale) {
@@ -224,6 +238,9 @@ const UserGeneralSettings = () => {
           } finally {
             revalidate();
             revalidateUser();
+            if (currentUser?.id === user?.id) {
+              revalidateCurrentUser();
+            }
           }
         }}
       >
@@ -416,6 +433,31 @@ const UserGeneralSettings = () => {
                       disableAll
                     />
                   </div>
+                </div>
+              </div>
+              <div className="form-row">
+                <label htmlFor="letterboxdUsername" className="text-label">
+                  <span>{intl.formatMessage(messages.letterboxdUsername)}</span>
+                  <span className="label-tip">
+                    {intl.formatMessage(messages.letterboxdUsernameTip)}
+                  </span>
+                </label>
+                <div className="form-input-area">
+                  <div className="form-input-field">
+                    <Field
+                      id="letterboxdUsername"
+                      name="letterboxdUsername"
+                      type="text"
+                      placeholder="username"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                    />
+                  </div>
+                  {errors.letterboxdUsername &&
+                    touched.letterboxdUsername &&
+                    typeof errors.letterboxdUsername === 'string' && (
+                      <div className="error">{errors.letterboxdUsername}</div>
+                    )}
                 </div>
               </div>
               {currentHasPermission(Permission.MANAGE_USERS) &&

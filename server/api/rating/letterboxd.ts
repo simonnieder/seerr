@@ -335,6 +335,29 @@ class LetterboxdClient {
     return new Map(result);
   }
 
+  private queued = new Set<number>();
+  private queueTimer?: NodeJS.Timeout;
+
+  /**
+   * Cached rating if we have one; otherwise queue the id for a background
+   * warm-up so the next time this film shows up it has a rating. Never waits.
+   */
+  public peekOrQueue(tmdbId: number): LetterboxdRating | null | undefined {
+    const cached = this.peekByTmdbId(tmdbId);
+    if (cached === undefined && this.queued.size < 500) {
+      this.queued.add(tmdbId);
+      if (!this.queueTimer) {
+        this.queueTimer = setTimeout(() => {
+          const ids = [...this.queued];
+          this.queued.clear();
+          this.queueTimer = undefined;
+          void this.warm(ids);
+        }, 250);
+      }
+    }
+    return cached;
+  }
+
   /** Background-priority warm-up for a batch of TMDB ids. */
   public async warm(ids: number[], parallel = 3): Promise<number> {
     const todo = ids.filter((id) => this.peekByTmdbId(id) === undefined);

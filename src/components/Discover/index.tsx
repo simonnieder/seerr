@@ -5,6 +5,7 @@ import PageTitle from '@app/components/Common/PageTitle';
 import Tooltip from '@app/components/Common/Tooltip';
 import CreateSlider from '@app/components/Discover/CreateSlider';
 import DiscoverSliderEdit from '@app/components/Discover/DiscoverSliderEdit';
+import LetterboxdWatchlistSlider from '@app/components/Discover/LetterboxdWatchlistSlider';
 import MovieGenreSlider from '@app/components/Discover/MovieGenreSlider';
 import NetworkSlider from '@app/components/Discover/NetworkSlider';
 import PlexWatchlistSlider from '@app/components/Discover/PlexWatchlistSlider';
@@ -218,6 +219,9 @@ const Discover = () => {
             break;
           case DiscoverSliderType.PLEX_WATCHLIST:
             sliderComponent = <PlexWatchlistSlider />;
+            break;
+          case DiscoverSliderType.LETTERBOXD_WATCHLIST:
+            sliderComponent = <LetterboxdWatchlistSlider />;
             break;
           case DiscoverSliderType.TRENDING:
             sliderComponent = (

@@ -91,6 +91,7 @@ export const sliderTitles = defineMessages('components.Discover', {
   tmdbmoviestreamingservices: 'TMDB Movie Streaming Services',
   tmdbtvstreamingservices: 'TMDB TV Streaming Services',
   letterboxdlist: 'Letterboxd Watchlist or List',
+  letterboxdwatchlist: 'Letterboxd Watchlist',
 });
 
 export const QueryFilterOptions = z.object({

@@ -184,7 +184,7 @@ const JellyfinImportModal: React.FC<JellyfinImportProps> = ({
                   <table className="min-w-full">
                     <thead>
                       <tr>
-                        <th className="w-16 bg-gray-500 px-4 py-3">
+                        <th className="w-16 bg-white/[0.03] px-4 py-3">
                           <span
                             role="checkbox"
                             tabIndex={0}
@@ -211,7 +211,7 @@ const JellyfinImportModal: React.FC<JellyfinImportProps> = ({
                             />
                           </span>
                         </th>
-                        <th className="bg-gray-500 px-1 py-3 text-left text-xs font-medium leading-4 text-gray-200 md:px-6">
+                        <th className="bg-white/[0.03] px-1 py-3 text-left text-xs font-medium leading-4 text-gray-400 md:px-6">
                           {intl.formatMessage(messages.user)}
                         </th>
                       </tr>

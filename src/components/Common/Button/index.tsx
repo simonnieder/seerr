@@ -65,7 +65,8 @@ function Button<P extends ElementTypes = 'button'>(
       break;
     case 'warning':
       buttonStyle.push(
-        'text-amber-100 border-amber-500/30 bg-amber-500/15 hover:bg-amber-500/25 hover:border-amber-400/40'
+        // Secondary actions (edit, test, report): same neutral surface as default
+        'text-gray-200 bg-white/[0.06] border-white/10 hover:bg-white/[0.1] hover:border-white/15 hover:text-white'
       );
       break;
     case 'success':

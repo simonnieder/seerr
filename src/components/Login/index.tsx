@@ -2,7 +2,6 @@ import EmbyLogo from '@app/assets/services/emby-icon-only.svg';
 import JellyfinLogo from '@app/assets/services/jellyfin-icon.svg';
 import PlexLogo from '@app/assets/services/plex.svg';
 import Button from '@app/components/Common/Button';
-import ImageFader from '@app/components/Common/ImageFader';
 import PageTitle from '@app/components/Common/PageTitle';
 import LanguagePicker from '@app/components/Layout/LanguagePicker';
 import JellyfinLogin from '@app/components/Login/JellyfinLogin';
@@ -19,7 +18,6 @@ import { useRouter } from 'next/dist/client/router';
 import { useEffect, useRef, useState, type JSX } from 'react';
 import { useIntl } from 'react-intl';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
-import useSWR from 'swr';
 
 const messages = defineMessages('components.Login', {
   signin: 'Sign In',
@@ -73,12 +71,6 @@ const Login = () => {
       router.push('/');
     }
   }, [user, router]);
-
-  const { data: backdrops } = useSWR<string[]>('/api/v1/backdrops', {
-    refreshInterval: 0,
-    refreshWhenHidden: false,
-    revalidateOnFocus: false,
-  });
 
   const mediaServerName =
     settings.currentSettings.mediaServerType === MediaServerType.PLEX
@@ -143,23 +135,19 @@ const Login = () => {
   ].filter((o): o is JSX.Element => !!o);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-gray-900 py-14">
+    <div className="relative flex min-h-screen flex-col bg-gray-950 py-14">
       <PageTitle title={intl.formatMessage(messages.signin)} />
-      <ImageFader
-        backgroundImages={
-          backdrops?.map(
-            (backdrop) => `https://image.tmdb.org/t/p/original${backdrop}`
-          ) ?? []
-        }
-      />
       <div className="absolute right-4 top-4 z-50">
         <LanguagePicker />
       </div>
-      <div className="relative z-50 mt-[18vh] px-4 sm:mx-auto sm:w-full sm:max-w-md sm:px-0">
-        <div
-          className="rounded-lg bg-gray-900/85 shadow-2xl shadow-black/60 ring-1 ring-white/[0.08]"
-          style={{ backdropFilter: 'blur(16px)' }}
-        >
+      <div className="relative z-50 mt-[16vh] px-4 sm:mx-auto sm:w-full sm:max-w-sm sm:px-0">
+        <img
+          src="/icon.svg"
+          alt=""
+          aria-hidden
+          className="mx-auto mb-6 h-10 w-10"
+        />
+        <div className="rounded-xl bg-gray-900 ring-1 ring-white/[0.07]">
           <>
             <Transition
               as="div"
@@ -171,7 +159,7 @@ const Login = () => {
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <div className="mb-4 rounded-md bg-red-600 p-4">
+              <div className="mb-4 rounded-lg border border-red-400/25 bg-red-500/10 p-3">
                 <div className="flex">
                   <div className="flex-shrink-0">
                     <XCircleIcon className="h-5 w-5 text-red-300" />

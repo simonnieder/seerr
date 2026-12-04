@@ -903,7 +903,7 @@ const UserList = () => {
               </Table.TD>
             </tr>
           ))}
-          <tr className="bg-gray-700">
+          <tr className="bg-white/[0.02]">
             <Table.TD colSpan={8} noPadding>
               <nav
                 className="flex w-screen flex-col items-center space-x-4 space-y-3 px-6 py-3 sm:flex-row sm:space-y-0 lg:w-full"

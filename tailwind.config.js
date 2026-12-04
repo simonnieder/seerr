@@ -17,20 +17,21 @@ const ink = {
   950: '#0c0c0b',
 };
 
-// Single restrained accent ("ember"). Mapped onto indigo and purple, which the
-// codebase uses for primary actions, so old two-tone gradients collapse to flat.
-const ember = {
-  50: '#fbf5ef',
-  100: '#f5e6d6',
-  200: '#ebcaa9',
-  300: '#e0ab7a',
-  400: '#d48e54',
-  500: '#c4753a',
-  600: '#a9602d',
-  700: '#8b4d26',
-  800: '#6f3e22',
-  900: '#5a331e',
-  950: '#321b0f',
+// No colour accent: indigo/purple (the codebase's "primary" hues) map onto a
+// neutral ramp shifted one step lighter than gray, so selected states, links
+// and progress read as soft white/grey instead of a hue.
+const accent = {
+  50: '#fafaf9',
+  100: '#f1f0ee',
+  200: '#e0deda',
+  300: '#d6d3ce',
+  400: '#c8c5bf',
+  500: '#9d9992',
+  600: '#716d67',
+  700: '#4a4844',
+  800: '#2e2d2b',
+  900: '#1d1c1b',
+  950: '#131312',
 };
 
 /** @type {import('tailwindcss').Config} */
@@ -48,8 +49,8 @@ module.exports = {
     extend: {
       colors: {
         gray: ink,
-        indigo: ember,
-        purple: ember,
+        indigo: accent,
+        purple: accent,
       },
       transitionProperty: {
         'max-height': 'max-height',

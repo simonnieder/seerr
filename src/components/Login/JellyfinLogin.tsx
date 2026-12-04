@@ -18,7 +18,7 @@ import { useIntl } from 'react-intl';
 import * as Yup from 'yup';
 
 const messages = defineMessages('components.Login', {
-  loginwithapp: 'Login with {appName}',
+  signinwithapp: 'Sign in with {appName}',
   username: 'Username',
   password: 'Password',
   validationusernamerequired: 'Username required',
@@ -128,7 +128,7 @@ const JellyfinLogin = ({ revalidate, serverType }: JellyfinLoginProps) => {
               <Form data-form-type="login">
                 <div>
                   <h2 className="-mt-1 mb-6 text-center text-lg font-semibold text-neutral-200">
-                    {intl.formatMessage(messages.loginwithapp, {
+                    {intl.formatMessage(messages.signinwithapp, {
                       appName: mediaServerFormatValues.mediaServerName,
                     })}
                   </h2>
