@@ -100,8 +100,14 @@ const UserDropdown = ({ variant = 'avatar' }: UserDropdownProps) => {
         leaveTo="opacity-0 scale-95"
         appear
       >
-        <Menu.Items className="absolute right-0 mt-2 w-64 origin-top-right rounded-md shadow-2xl shadow-black/50 focus:outline-none">
-          <div className="divide-y divide-white/[0.06] rounded-md bg-gray-800/95 ring-1 ring-white/10 backdrop-blur-xl">
+        <Menu.Items
+          className={`absolute z-50 mt-1.5 w-60 rounded-lg shadow-2xl shadow-black/60 focus:outline-none ${
+            variant === 'sidebar'
+              ? 'left-0 origin-top-left'
+              : 'right-0 origin-top-right'
+          }`}
+        >
+          <div className="divide-y divide-white/[0.06] rounded-lg bg-gray-800 ring-1 ring-white/10">
             <div className="flex flex-col space-y-3 px-3 py-3">
               <div className="flex items-center space-x-2">
                 <CachedImage

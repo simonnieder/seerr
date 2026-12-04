@@ -349,7 +349,7 @@ const Sidebar = ({
             type="button"
             onClick={focusSearch}
             aria-label="Search"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 transition duration-150 ease-out hover:bg-white/[0.06] hover:text-gray-100 active:scale-[0.92]"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-gray-400 transition duration-150 ease-out hover:bg-white/[0.06] hover:text-gray-100 active:scale-[0.92]"
           >
             <MagnifyingGlassIcon className="h-[18px] w-[18px]" />
           </button>
@@ -359,7 +359,7 @@ const Sidebar = ({
           onClick={variant === 'mobile' ? () => setClosed() : undefined}
           aria-label="Find something to request"
           title="Find something to request"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-gray-200 transition duration-150 ease-out hover:border-white/20 hover:bg-white/[0.08] hover:text-white active:scale-[0.92]"
+          className="flex h-7 w-7 items-center justify-center rounded-md bg-white/[0.07] text-gray-200 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] transition duration-150 ease-out hover:bg-white/[0.12] hover:text-white active:scale-[0.92]"
         >
           <PlusIcon className="h-4 w-4" />
         </Link>
@@ -403,8 +403,10 @@ const Sidebar = ({
                 >
                   <XMarkIcon className="h-5 w-5" />
                 </button>
-                <div className="flex flex-1 flex-col overflow-y-auto px-3 pb-6 pt-4">
+                <div className="relative z-20 px-3 pt-4">
                   {header('mobile')}
+                </div>
+                <div className="flex flex-1 flex-col overflow-y-auto px-3 pb-6">
                   <nav className="flex-1">{renderNav('mobile')}</nav>
                   {hasPermission(Permission.ADMIN) && (
                     <VersionStatus onClick={() => setClosed()} />
@@ -418,8 +420,8 @@ const Sidebar = ({
 
       <div className="fixed bottom-0 left-0 top-0 z-30 hidden lg:flex lg:flex-shrink-0">
         <div className="sidebar flex w-64 flex-col">
-          <div className="flex flex-1 flex-col overflow-y-auto px-3 pb-4 pt-4">
-            {header('desktop')}
+          <div className="relative z-20 px-3 pt-4">{header('desktop')}</div>
+          <div className="flex flex-1 flex-col overflow-y-auto px-3 pb-4">
             <nav className="flex-1">{renderNav('desktop')}</nav>
             {hasPermission(Permission.ADMIN) && <VersionStatus />}
           </div>

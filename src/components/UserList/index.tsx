@@ -652,7 +652,7 @@ const UserList = () => {
           <div className="mb-2 flex flex-grow lg:mb-0 lg:flex-grow-0">
             <button
               type="button"
-              className="inline-flex cursor-pointer items-center rounded-l-md border border-r-0 border-white/10 bg-white/[0.03] px-2 text-[13px] text-gray-500"
+              className="inline-flex cursor-pointer items-center rounded-l-md border border-r-0 border-white/10 bg-white/[0.03] pl-2.5 pr-1 text-[13px] text-gray-500"
               onClick={() => {
                 setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
                 updateQueryParams('page', '1');

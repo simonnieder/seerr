@@ -14,7 +14,7 @@ class MyDocument extends Document {
 
   render(): JSX.Element {
     return (
-      <Html>
+      <Html className="dark" style={{ colorScheme: 'dark' }}>
         <Head />
         <body>
           <Main />

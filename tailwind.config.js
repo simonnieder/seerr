@@ -36,6 +36,9 @@ const ember = {
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   mode: 'jit',
+  // The app is dark-only; third-party widgets using dark: variants must
+  // follow that regardless of the OS theme.
+  darkMode: 'class',
   content: [
     './node_modules/@seerr-team/react-tailwindcss-datepicker/dist/index.esm.js',
     './src/pages/**/*.{ts,tsx}',

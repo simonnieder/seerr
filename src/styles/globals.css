@@ -4,6 +4,8 @@
 
 @layer base {
   html {
+    /* Native controls (select menus, date pickers, scrollbars) render dark */
+    color-scheme: dark;
     min-height: calc(100% + env(safe-area-inset-top));
     padding: env(safe-area-inset-top) env(safe-area-inset-right)
       calc(4rem + env(safe-area-inset-bottom)) env(safe-area-inset-left);
@@ -356,7 +358,11 @@
   input.rounded-r-only,
   select.rounded-r-only,
   textarea.rounded-r-only {
-    @apply rounded-l-none;
+    @apply rounded-l-none border-l-0 pl-1;
+  }
+
+  option {
+    @apply bg-gray-800 text-gray-100;
   }
 
   input.short {

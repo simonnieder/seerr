@@ -41,7 +41,7 @@ const BASE_URL = 'https://letterboxd.com';
 const RATING_TTL = 7 * 24 * 60 * 60 * 1000; // ratings move slowly
 const MISS_TTL = 2 * 24 * 60 * 60 * 1000; // films unknown to Letterboxd
 const LIST_TTL = 30 * 60 * 1000;
-const MAX_CONCURRENCY = 6;
+const MAX_CONCURRENCY = 10;
 
 const cacheFile = path.join(
   process.env.CONFIG_DIRECTORY ?? path.join(__dirname, '../../../config'),
@@ -75,7 +75,9 @@ class LetterboxdClient {
     { data: LetterboxdListPage; fetchedAt: number }
   >();
   private active = 0;
-  private queue: (() => void)[] = [];
+  private backoffUntil = 0;
+  /** Waiters; foreground requests always jump ahead of background warming */
+  private queue: { resolve: () => void; background: boolean }[] = [];
 
   constructor() {
     this.http.interceptors.request.use(proxyRequestInterceptor);
@@ -114,16 +116,25 @@ class LetterboxdClient {
     }, 5000);
   }
 
-  private async limit<T>(fn: () => Promise<T>): Promise<T> {
+  private async limit<T>(fn: () => Promise<T>, background = false): Promise<T> {
     if (this.active >= MAX_CONCURRENCY) {
-      await new Promise<void>((resolve) => this.queue.push(resolve));
+      await new Promise<void>((resolve) => {
+        const entry = { resolve, background };
+        if (background) {
+          this.queue.push(entry);
+        } else {
+          const firstBg = this.queue.findIndex((q) => q.background);
+          if (firstBg === -1) this.queue.push(entry);
+          else this.queue.splice(firstBg, 0, entry);
+        }
+      });
     }
     this.active++;
     try {
       return await fn();
     } finally {
       this.active--;
-      this.queue.shift()?.();
+      this.queue.shift()?.resolve();
     }
   }
 
@@ -158,13 +169,26 @@ class LetterboxdClient {
     return result;
   }
 
-  private async fetchFilm(urlPath: string): Promise<LetterboxdRating | null> {
-    const response = await this.limit(() =>
-      this.http.get<string>(urlPath, {
-        responseType: 'text',
-        validateStatus: (s) => s === 200 || s === 404,
-      })
+  private async fetchFilm(
+    urlPath: string,
+    background = false
+  ): Promise<LetterboxdRating | null> {
+    if (background && Date.now() < this.backoffUntil) {
+      throw new Error('Letterboxd warming paused after rate limiting');
+    }
+    const response = await this.limit(
+      () =>
+        this.http.get<string>(urlPath, {
+          responseType: 'text',
+          validateStatus: (s) => s === 200 || s === 404 || s === 429,
+        }),
+      background
     );
+    if (response.status === 429) {
+      // Be a good citizen: pause background warming for a while.
+      this.backoffUntil = Date.now() + 10 * 60 * 1000;
+      throw new Error('Letterboxd rate limited');
+    }
     if (response.status === 404) return null;
 
     const finalPath: string =
@@ -214,13 +238,24 @@ class LetterboxdClient {
     return film;
   }
 
-  public async getByTmdbId(tmdbId: number): Promise<LetterboxdRating | null> {
+  public async getByTmdbId(
+    tmdbId: number,
+    { background = false }: { background?: boolean } = {}
+  ): Promise<LetterboxdRating | null> {
     const cached = this.peekByTmdbId(tmdbId);
     if (cached !== undefined) return cached;
 
-    return this.dedupe(`tmdb:${tmdbId}`, async () => {
+    // Foreground and background lookups dedupe separately so a user request
+    // never waits behind a queued warming job for the same film.
+    const key = `${background ? 'bg' : 'fg'}:tmdb:${tmdbId}`;
+    const other = this.inflight.get(
+      `${background ? 'fg' : 'bg'}:tmdb:${tmdbId}`
+    );
+    if (background && other) return other;
+
+    return this.dedupe(key, async () => {
       try {
-        const film = await this.fetchFilm(`/tmdb/${tmdbId}/`);
+        const film = await this.fetchFilm(`/tmdb/${tmdbId}/`, background);
         if (!film) {
           this.cache.tmdb[tmdbId] = { slug: null, fetchedAt: Date.now() };
           this.scheduleSave();
@@ -269,6 +304,58 @@ class LetterboxdClient {
       ids.map(async (id) => [id, await this.getByTmdbId(id)] as const)
     );
     return new Map(entries);
+  }
+
+  /**
+   * Like getManyByTmdbId, but never waits longer than `budgetMs`. Lookups
+   * still running keep going in the background and land in the cache, so the
+   * next request for the same page is complete.
+   */
+  public async getManyWithin(
+    ids: number[],
+    budgetMs: number
+  ): Promise<Map<number, LetterboxdRating | null | undefined>> {
+    const result = new Map<number, LetterboxdRating | null | undefined>();
+    const pending: Promise<unknown>[] = [];
+    for (const id of ids) {
+      const cached = this.peekByTmdbId(id);
+      if (cached !== undefined) {
+        result.set(id, cached);
+        continue;
+      }
+      result.set(id, undefined);
+      pending.push(this.getByTmdbId(id).then((film) => result.set(id, film)));
+    }
+    if (pending.length) {
+      await Promise.race([
+        Promise.all(pending),
+        new Promise((resolve) => setTimeout(resolve, budgetMs)),
+      ]);
+    }
+    return new Map(result);
+  }
+
+  /** Background-priority warm-up for a batch of TMDB ids. */
+  public async warm(ids: number[], parallel = 3): Promise<number> {
+    const todo = ids.filter((id) => this.peekByTmdbId(id) === undefined);
+    let fetched = 0;
+    let index = 0;
+    const worker = async () => {
+      while (index < todo.length) {
+        if (Date.now() < this.backoffUntil) return;
+        const id = todo[index++];
+        const film = await this.getByTmdbId(id, { background: true });
+        if (film !== null) fetched++;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+    };
+    await Promise.all(Array.from({ length: parallel }, worker));
+    return fetched;
+  }
+
+  public cacheSize(): number {
+    this.load();
+    return Object.keys(this.cache.tmdb).length;
   }
 
   /**

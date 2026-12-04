@@ -187,9 +187,31 @@ discoverRoutes.get('/movies', async (req, res, next) => {
         .flatMap((d) => d.results)
         .filter((r, i, arr) => arr.findIndex((o) => o.id === r.id) === i);
 
-      const ratings = await letterboxd.getManyByTmdbId(
-        candidates.map((c) => c.id)
+      // Answer within a small budget; anything still being scraped keeps
+      // going and fills the cache for the next visit.
+      const ratings = await letterboxd.getManyWithin(
+        candidates.map((c) => c.id),
+        2500
       );
+
+      // Prefetch the next page's candidates so scrolling is instant.
+      const nextFirst = first + LETTERBOXD_PAGE_SPAN;
+      if (nextFirst <= lastAvailable) {
+        void Promise.all(
+          Array.from({ length: LETTERBOXD_PAGE_SPAN }, (_, i) => nextFirst + i)
+            .filter((p) => p <= lastAvailable)
+            .map((p) =>
+              fetchTmdbPage(p)
+                .then((d) =>
+                  letterboxd.warm(
+                    d.results.map((r) => r.id),
+                    4
+                  )
+                )
+                .catch(() => undefined)
+            )
+        );
+      }
 
       movieResults = candidates
         .map((c) => ({ ...c, letterboxdRating: ratings.get(c.id)?.rating }))

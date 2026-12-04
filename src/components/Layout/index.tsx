@@ -74,6 +74,9 @@ const Layout = ({ children }: LayoutProps) => {
         revalidateIssueCount={() => revalidateIssueCount()}
         revalidateRequestsCount={() => revalidateRequestsCount()}
       />
+      {/* Covers the gutter above the inset panel so scrolled content never
+          shows between the panel and the top of the window. */}
+      <div className="fixed left-64 right-0 top-0 z-[11] hidden h-[0.5625rem] bg-gray-950 lg:block" />
       <div className="sm:hidden">
         <MobileMenu
           pendingRequestsCount={requestResponse?.pending ?? 0}
