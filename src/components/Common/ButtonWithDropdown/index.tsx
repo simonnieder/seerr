@@ -45,7 +45,7 @@ const ButtonWithDropdown = ({
     <Menu as="div" className="relative z-10 inline-flex">
       <TriggerElement
         type="button"
-        className={`relative z-10 inline-flex h-full items-center px-4 py-2 text-sm font-medium leading-5 transition duration-150 ease-out hover:z-20 focus:z-20 focus:outline-none ${
+        className={`relative z-10 inline-flex h-8 items-center px-3 text-[13px] font-medium leading-5 transition duration-150 ease-out hover:z-20 focus:z-20 focus:outline-none ${
           styleClasses.mainButtonClasses
         } ${children ? 'rounded-l-md' : 'rounded-md'} ${className}`}
         {...(props as Record<string, string>)}
@@ -56,7 +56,7 @@ const ButtonWithDropdown = ({
         <span className="relative -ml-px block">
           <Menu.Button
             type="button"
-            className={`relative z-10 inline-flex h-full items-center rounded-r-md px-2 py-2 text-sm font-medium leading-5 transition duration-150 ease-out hover:z-20 focus:z-20 ${styleClasses.dropdownSideButtonClasses}`}
+            className={`relative z-10 inline-flex h-8 items-center rounded-r-md px-1.5 text-[13px] font-medium leading-5 transition duration-150 ease-out hover:z-20 focus:z-20 ${styleClasses.dropdownSideButtonClasses}`}
             aria-label="Expand"
           >
             {dropdownIcon ? dropdownIcon : <ChevronDownIcon />}

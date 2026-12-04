@@ -83,14 +83,16 @@ const FilterSlideover = ({
     >
       <div className="flex flex-col space-y-4">
         <div>
-          <div className="mb-2 text-lg font-semibold">
+          <div className="mb-2 text-[13px] font-medium text-gray-300">
             {intl.formatMessage(
               type === 'movie' ? messages.releaseDate : messages.firstAirDate
             )}
           </div>
           <div className="relative z-40 flex space-x-2">
             <div className="flex flex-col">
-              <div className="mb-2">{intl.formatMessage(messages.from)}</div>
+              <div className="mb-1.5 text-xs text-gray-500">
+                {intl.formatMessage(messages.from)}
+              </div>
               <Datepicker
                 primaryColor="indigo"
                 value={{
@@ -111,7 +113,9 @@ const FilterSlideover = ({
               />
             </div>
             <div className="flex flex-col">
-              <div className="mb-2">{intl.formatMessage(messages.to)}</div>
+              <div className="mb-1.5 text-xs text-gray-500">
+                {intl.formatMessage(messages.to)}
+              </div>
               <Datepicker
                 primaryColor="indigo"
                 value={{
@@ -135,7 +139,7 @@ const FilterSlideover = ({
         </div>
         {type === 'movie' && (
           <>
-            <span className="text-lg font-semibold">
+            <span className="text-[13px] font-medium text-gray-300">
               {intl.formatMessage(messages.studio)}
             </span>
             <CompanySelector
@@ -146,7 +150,7 @@ const FilterSlideover = ({
             />
           </>
         )}
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.genres)}
         </span>
         <GenreSelector
@@ -159,7 +163,7 @@ const FilterSlideover = ({
         />
         {type === 'tv' && (
           <>
-            <span className="text-lg font-semibold">
+            <span className="text-[13px] font-medium text-gray-300">
               {intl.formatMessage(messages.status)}
             </span>
             <StatusSelector
@@ -174,7 +178,7 @@ const FilterSlideover = ({
             />
           </>
         )}
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.keywords)}
         </span>
         <KeywordSelector
@@ -184,7 +188,7 @@ const FilterSlideover = ({
             updateQueryParams('keywords', value?.map((v) => v.value).join(','));
           }}
         />
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.excludeKeywords)}
         </span>
         <KeywordSelector
@@ -197,7 +201,7 @@ const FilterSlideover = ({
             );
           }}
         />
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.originalLanguage)}
         </span>
         <LanguageSelector
@@ -208,7 +212,7 @@ const FilterSlideover = ({
             updateQueryParams('language', value);
           }}
         />
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.certification)}
         </span>
         <USCertificationSelector
@@ -218,7 +222,7 @@ const FilterSlideover = ({
             batchUpdateQueryParams(params);
           }}
         />
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.runtime)}
         </span>
         <div className="relative z-0">
@@ -260,7 +264,7 @@ const FilterSlideover = ({
         {type === 'movie' ? (
           <>
             <div className="flex items-center justify-between">
-              <span className="text-lg font-semibold">
+              <span className="text-[13px] font-medium text-gray-300">
                 {intl.formatMessage(messages.letterboxdrating)}
               </span>
               <span className="flex items-center gap-[3px]" aria-hidden>
@@ -309,7 +313,7 @@ const FilterSlideover = ({
           </>
         ) : (
           <>
-            <span className="text-lg font-semibold">
+            <span className="text-[13px] font-medium text-gray-300">
               {intl.formatMessage(messages.tmdbuserscore)}
             </span>
             <div className="relative z-0">
@@ -350,7 +354,7 @@ const FilterSlideover = ({
             </div>
           </>
         )}
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.tmdbuservotecount)}
         </span>
         <div className="relative z-0">
@@ -389,7 +393,7 @@ const FilterSlideover = ({
             })}
           />
         </div>
-        <span className="text-lg font-semibold">
+        <span className="text-[13px] font-medium text-gray-300">
           {intl.formatMessage(messages.streamingservices)}
         </span>
         <WatchProviderSelector

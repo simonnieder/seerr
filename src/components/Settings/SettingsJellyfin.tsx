@@ -517,7 +517,7 @@ const SettingsJellyfin: React.FC<SettingsJellyfinProps> = ({
                     </label>
                     <div className="form-input-area">
                       <div className="form-input-field">
-                        <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+                        <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-white/[0.03] px-2 text-[13px] text-gray-500">
                           {values.useSsl ? 'https://' : 'http://'}
                         </span>
                         <Field

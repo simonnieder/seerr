@@ -69,10 +69,10 @@ const USCertificationSelector: React.FC<USCertificationSelectorProps> = ({
           <button
             key={rating}
             onClick={() => toggleRating(rating)}
-            className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
+            className={`h-7 rounded-full border px-2.5 text-xs font-medium transition duration-150 ease-out active:scale-[0.95] ${
               selectedRatings.includes(rating)
-                ? 'bg-indigo-600 text-white hover:bg-indigo-700'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'
+                ? 'border-white/20 bg-white/[0.12] text-gray-50'
+                : 'border-white/[0.08] text-gray-400 hover:border-white/20 hover:text-gray-100'
             }`}
             type="button"
           >

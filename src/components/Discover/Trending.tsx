@@ -52,7 +52,7 @@ const Trending = () => {
         <Header>{intl.formatMessage(messages.trending)}</Header>
         <div className="mt-2 flex flex-grow flex-col sm:flex-row lg:flex-grow-0">
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-white/[0.03] px-2 text-[13px] text-gray-500">
               <CircleStackIcon className="h-4 w-4" />
             </span>
             <select
@@ -74,7 +74,7 @@ const Trending = () => {
             </select>
           </div>
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-white/[0.03] px-2 text-[13px] text-gray-500">
               <FunnelIcon className="h-4 w-4" />
             </span>
             <select

@@ -336,7 +336,15 @@
   input[type='password'],
   select,
   textarea {
-    @apply block w-full min-w-0 flex-1 rounded-md border border-white/10 bg-gray-800 text-gray-100 placeholder-gray-500 transition duration-150 ease-in-out focus:border-white/10 focus:ring-0 sm:text-sm sm:leading-5;
+    @apply block h-8 w-full min-w-0 flex-1 rounded-md border border-white/10 bg-white/[0.03] py-1 text-[13px] leading-5 text-gray-100 placeholder-gray-500 transition duration-150 ease-out hover:border-white/15 focus:border-white/25 focus:ring-0;
+  }
+
+  textarea {
+    @apply h-auto py-2;
+  }
+
+  select {
+    @apply pr-8;
   }
 
   input.rounded-l-only,
@@ -364,7 +372,7 @@
   }
 
   button.input-action {
-    @apply relative -ml-px inline-flex items-center border border-white/10 bg-gray-700 px-3 py-2 text-sm font-medium leading-5 text-gray-100 last:rounded-r-md sm:px-3.5;
+    @apply relative -ml-px inline-flex h-8 items-center border border-white/10 bg-white/[0.04] px-2.5 text-[13px] font-medium leading-5 text-gray-300 last:rounded-r-md;
   }
 
   button.input-action[disabled] {
@@ -376,12 +384,13 @@
   }
 
   .button-md :where(svg),
+  .button-lg :where(svg),
   button.input-action svg {
-    @apply ml-2 mr-2 h-5 w-5 first:ml-0 last:mr-0;
+    @apply ml-1.5 mr-1.5 h-4 w-4 first:ml-0 last:mr-0;
   }
 
   .button-sm svg {
-    @apply ml-1.5 mr-1.5 h-4 w-4 first:ml-0 last:mr-0;
+    @apply ml-1 mr-1 h-3.5 w-3.5 first:ml-0 last:mr-0;
   }
 
   svg.icon-md {
@@ -413,7 +422,19 @@
   }
 
   .react-select-container {
-    @apply w-full;
+    @apply w-full text-[13px];
+  }
+
+  .react-select-container .react-select__control {
+    min-height: 2rem !important;
+  }
+
+  .react-select-container .react-select__value-container {
+    @apply py-0;
+  }
+
+  .react-select-container .react-select__indicator {
+    @apply p-1.5;
   }
 
   .react-select-container:has(+ .input-action) .react-select__control {

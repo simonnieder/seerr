@@ -86,14 +86,14 @@ function Button<P extends ElementTypes = 'button'>(
 
   switch (buttonSize) {
     case 'sm':
-      buttonStyle.push('px-2.5 py-1.5 text-xs button-sm');
+      buttonStyle.push('h-7 px-2.5 text-xs button-sm');
       break;
     case 'lg':
-      buttonStyle.push('px-6 py-3 text-base button-lg');
+      buttonStyle.push('h-9 px-4 text-sm button-lg');
       break;
     case 'md':
     default:
-      buttonStyle.push('px-4 py-2 text-sm button-md');
+      buttonStyle.push('h-8 px-3 text-[13px] button-md');
   }
 
   buttonStyle.push(className ?? '');

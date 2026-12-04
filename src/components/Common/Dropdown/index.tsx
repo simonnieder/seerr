@@ -88,7 +88,7 @@ const Dropdown = ({
       <Menu.Button
         type="button"
         className={[
-          'button-md inline-flex h-full items-center space-x-2 rounded-md border px-4 py-2 text-sm font-medium leading-5 transition duration-150 ease-out hover:z-20 focus:z-20 focus:outline-none active:scale-[0.97]',
+          'button-md inline-flex h-8 items-center space-x-1.5 rounded-md border px-3 text-[13px] font-medium leading-5 transition duration-150 ease-out hover:z-20 focus:z-20 focus:outline-none active:scale-[0.97]',
           buttonType === 'ghost'
             ? 'border-white/15 bg-black/30 text-gray-200 backdrop-blur-sm hover:border-white/30 hover:text-white'
             : 'border-transparent bg-gray-100 text-gray-950 hover:bg-white',
