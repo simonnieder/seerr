@@ -96,9 +96,19 @@ const useDiscover = <
 
   const resultIds: Set<number> = new Set<number>();
 
-  const isLoadingInitialData = !data && !error;
+  const lastPage = data?.[data.length - 1];
+  // Filtered endpoints (e.g. the Letterboxd rating filter) return short or
+  // even empty pages long before the last page, so "fewer than 20 results"
+  // must not mean "done" when the server tells us how many pages exist.
+  const pagesExhausted =
+    !!data &&
+    !!lastPage &&
+    (typeof lastPage.totalPages === 'number'
+      ? data.length >= lastPage.totalPages
+      : lastPage.results.length < 20);
+
   const isLoadingMore =
-    isLoadingInitialData ||
+    (!data && !error) ||
     (size > 0 &&
       !!data &&
       typeof data[size - 1] === 'undefined' &&
@@ -142,12 +152,31 @@ const useDiscover = <
     );
   }
 
+  // Keep showing the loading state while pages so far had nothing to show.
+  const isLoadingInitialData =
+    (!data && !error) || (!error && titles.length === 0 && !pagesExhausted);
   const isEmpty = !isLoadingInitialData && titles?.length === 0;
   const isReachingEnd =
-    isEmpty ||
-    (!!data && (data[data?.length - 1]?.results.length ?? 0) < 20) ||
-    (!!data && (data[data?.length - 1]?.totalResults ?? 0) <= size * 20) ||
-    (!!data && (data[data?.length - 1]?.totalResults ?? 0) < 41);
+    isEmpty || pagesExhausted || (!!lastPage && lastPage.totalResults === 0);
+
+  // Short pages (server-side filters, or hidden available/blocklisted titles)
+  // don't fill the screen, so there is nothing to scroll and the next page
+  // would never load. Pull pages until there's a screenful, with a cap so a
+  // filter that matches almost nothing can't run away.
+  const shouldAutoFetch =
+    !error &&
+    !isReachingEnd &&
+    !!data &&
+    data.length === size &&
+    !isValidating &&
+    titles.length < 40 &&
+    size < 25;
+
+  useEffect(() => {
+    if (shouldAutoFetch) {
+      setSize(size + 1);
+    }
+  }, [shouldAutoFetch, setSize, size]);
 
   useEffect(() => {
     if (error && titles.length) {

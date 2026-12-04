@@ -104,6 +104,25 @@ const ApiQuerySchema = QueryFilterOptions.omit({
  */
 const LETTERBOXD_PAGE_SPAN = 3;
 
+/**
+ * TMDB sorts some orders by raw values that are dominated by junk: rating
+ * sorts lead with 10/10 films that have a single vote, and ascending
+ * popularity starts with tens of thousands of zero-vote entries. Apply a
+ * sensible minimum vote count for those (a higher user-set minimum wins).
+ */
+const effectiveVoteCountGte = (
+  sortBy: string | undefined,
+  userMin: string | undefined,
+  extraFloor = 0
+): string | undefined => {
+  let floor = extraFloor;
+  if (sortBy?.startsWith('vote_average.')) floor = Math.max(floor, 100);
+  if (sortBy === 'popularity.asc') floor = Math.max(floor, 10);
+  const user = Number(userMin) || 0;
+  if (!floor || user >= floor) return userMin;
+  return String(floor);
+};
+
 /** Attach cached Letterboxd ratings and warm the cache for the rest. */
 const withLetterboxdRatings = <T extends { id: number }>(
   results: T[]
@@ -135,16 +154,14 @@ discoverRoutes.get('/movies', async (req, res, next) => {
     const lbMax = query.letterboxdLte ? Number(query.letterboxdLte) : undefined;
     const filterByLetterboxd = lbMin !== undefined || lbMax !== undefined;
 
-    // Letterboxd only publishes an average once a film has enough ratings.
-    // Without a vote floor, ascending sorts start with tens of thousands of
-    // zero-vote TMDB entries that can never match, so every page comes back
-    // empty. 50 TMDB votes reliably means Letterboxd has a rating.
-    const LETTERBOXD_MIN_TMDB_VOTES = 50;
-    const voteCountGte = filterByLetterboxd
-      ? String(
-          Math.max(Number(query.voteCountGte) || 0, LETTERBOXD_MIN_TMDB_VOTES)
-        )
-      : query.voteCountGte;
+    // Letterboxd only publishes an average once a film has enough ratings;
+    // 50 TMDB votes reliably means it has one. Without a floor, ascending
+    // sorts start with zero-vote entries that can never match.
+    const voteCountGte = effectiveVoteCountGte(
+      query.sortBy,
+      query.voteCountGte,
+      filterByLetterboxd ? 50 : 0
+    );
 
     const fetchTmdbPage = (tmdbPage: number) =>
       tmdb.getDiscoverMovies({
@@ -643,7 +660,7 @@ discoverRoutes.get('/tv', async (req, res, next) => {
       withRuntimeLte: query.withRuntimeLte,
       voteAverageGte: query.voteAverageGte,
       voteAverageLte: query.voteAverageLte,
-      voteCountGte: query.voteCountGte,
+      voteCountGte: effectiveVoteCountGte(query.sortBy, query.voteCountGte),
       voteCountLte: query.voteCountLte,
       watchProviders: query.watchProviders,
       watchRegion: query.watchRegion,
