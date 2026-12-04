@@ -7,8 +7,10 @@ ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
 
-COPY . ./app
 WORKDIR /app
+
+# Only the dependency manifests, so the install layers stay cached until they change
+COPY package.json pnpm-lock.yaml .npmrc ./
 
 FROM base AS prod-deps
 
@@ -32,9 +34,6 @@ RUN if [ -d node_modules/.pnpm ]; then \
 
 FROM base AS build
 
-ARG COMMIT_TAG
-ENV COMMIT_TAG=${COMMIT_TAG}
-
 RUN \
   case "${TARGETPLATFORM}" in \
   'linux/arm64' | 'linux/arm/v7') \
@@ -46,6 +45,13 @@ RUN \
 
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store CYPRESS_INSTALL_BINARY=0 pnpm install --frozen-lockfile
 
+COPY . ./
+
+# Declared after the install so a new commit tag doesn't invalidate the dependency layers
+ARG COMMIT_TAG
+ENV COMMIT_TAG=${COMMIT_TAG}
+
+# Next skips its own type check and lint here (see next.config.ts); run `pnpm typecheck` / `pnpm lint` separately
 RUN pnpm build
 
 RUN rm -rf .next/cache
