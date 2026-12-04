@@ -9,8 +9,10 @@ RUN corepack enable
 
 WORKDIR /app
 
-# Only the dependency manifests, so the install layers stay cached until they change
+# Only the dependency manifests (plus the `prepare` lifecycle script pnpm runs
+# on install), so the install layers stay cached until they change
 COPY package.json pnpm-lock.yaml .npmrc ./
+COPY bin/prepare.mjs ./bin/prepare.mjs
 
 FROM base AS prod-deps
 
