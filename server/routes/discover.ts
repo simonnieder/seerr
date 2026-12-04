@@ -135,6 +135,17 @@ discoverRoutes.get('/movies', async (req, res, next) => {
     const lbMax = query.letterboxdLte ? Number(query.letterboxdLte) : undefined;
     const filterByLetterboxd = lbMin !== undefined || lbMax !== undefined;
 
+    // Letterboxd only publishes an average once a film has enough ratings.
+    // Without a vote floor, ascending sorts start with tens of thousands of
+    // zero-vote TMDB entries that can never match, so every page comes back
+    // empty. 50 TMDB votes reliably means Letterboxd has a rating.
+    const LETTERBOXD_MIN_TMDB_VOTES = 50;
+    const voteCountGte = filterByLetterboxd
+      ? String(
+          Math.max(Number(query.voteCountGte) || 0, LETTERBOXD_MIN_TMDB_VOTES)
+        )
+      : query.voteCountGte;
+
     const fetchTmdbPage = (tmdbPage: number) =>
       tmdb.getDiscoverMovies({
         page: tmdbPage,
@@ -155,7 +166,7 @@ discoverRoutes.get('/movies', async (req, res, next) => {
         withRuntimeLte: query.withRuntimeLte,
         voteAverageGte: query.voteAverageGte,
         voteAverageLte: query.voteAverageLte,
-        voteCountGte: query.voteCountGte,
+        voteCountGte,
         voteCountLte: query.voteCountLte,
         watchProviders: query.watchProviders,
         watchRegion: query.watchRegion,
