@@ -8,9 +8,9 @@ interface PageTitleProps {
 const PageTitle = ({ title }: PageTitleProps) => {
   const settings = useSettings();
 
-  const titleText = `${
-    Array.isArray(title) ? title.filter(Boolean).join(' - ') : title
-  } - ${settings.currentSettings.applicationTitle}`;
+  const titleText =
+    (Array.isArray(title) ? title.filter(Boolean).join(' · ') : title) ||
+    settings.currentSettings.applicationTitle;
 
   return (
     <Head>

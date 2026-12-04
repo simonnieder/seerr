@@ -50,12 +50,12 @@ const UserDropdown = () => {
     <Menu as="div" className="relative ml-3">
       <div>
         <Menu.Button
-          className="flex max-w-xs items-center rounded-full text-sm ring-1 ring-gray-700 hover:ring-gray-500 focus:outline-none focus:ring-gray-500"
+          className="flex max-w-xs items-center rounded-full text-sm ring-1 ring-white/10 transition duration-150 hover:ring-white/30 focus:outline-none focus-visible:ring-indigo-400 active:scale-[0.94]"
           data-testid="user-menu"
         >
           <CachedImage
             type="avatar"
-            className="h-8 w-8 rounded-full object-cover sm:h-10 sm:w-10"
+            className="h-8 w-8 rounded-full object-cover"
             src={user ? user.avatar : ''}
             alt=""
             width={40}
@@ -73,24 +73,24 @@ const UserDropdown = () => {
         leaveTo="opacity-0 scale-95"
         appear
       >
-        <Menu.Items className="absolute right-0 mt-2 w-72 origin-top-right rounded-md shadow-lg">
-          <div className="divide-y divide-gray-700 rounded-md bg-gray-800/80 ring-1 ring-gray-700 backdrop-blur">
-            <div className="flex flex-col space-y-4 px-4 py-4">
+        <Menu.Items className="absolute right-0 mt-2 w-64 origin-top-right rounded-md shadow-2xl shadow-black/50 focus:outline-none">
+          <div className="divide-y divide-white/[0.06] rounded-md bg-gray-800/95 ring-1 ring-white/10 backdrop-blur-xl">
+            <div className="flex flex-col space-y-3 px-3 py-3">
               <div className="flex items-center space-x-2">
                 <CachedImage
                   type="avatar"
-                  className="h-8 w-8 rounded-full object-cover sm:h-10 sm:w-10"
+                  className="h-9 w-9 rounded-full object-cover"
                   src={user ? user.avatar : ''}
                   alt=""
                   width={40}
                   height={40}
                 />
                 <div className="flex min-w-0 flex-col">
-                  <span className="truncate text-xl font-semibold text-gray-200">
+                  <span className="truncate text-sm font-medium text-gray-100">
                     {user?.displayName}
                   </span>
                   {user?.displayName?.toLowerCase() !== user?.email && (
-                    <span className="truncate text-sm text-gray-400">
+                    <span className="truncate text-xs text-gray-500">
                       {user?.email}
                     </span>
                   )}
@@ -103,14 +103,12 @@ const UserDropdown = () => {
                 {({ active }) => (
                   <ForwardedLink
                     href={`/profile`}
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center gap-2.5 rounded px-3 py-2 text-sm text-gray-300 transition-colors duration-100 active:scale-[0.98] ${
+                      active ? 'bg-white/[0.07] text-white' : ''
                     }`}
                     data-testid="user-menu-profile"
                   >
-                    <UserIcon className="mr-2 inline h-5 w-5" />
+                    <UserIcon className="inline h-4 w-4 text-gray-500" />
                     <span>{intl.formatMessage(messages.myprofile)}</span>
                   </ForwardedLink>
                 )}
@@ -126,14 +124,12 @@ const UserDropdown = () => {
                         ? `/users/${user?.id}/requests?filter=all`
                         : '/requests'
                     }
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center gap-2.5 rounded px-3 py-2 text-sm text-gray-300 transition-colors duration-100 active:scale-[0.98] ${
+                      active ? 'bg-white/[0.07] text-white' : ''
                     }`}
                     data-testid="user-menu-settings"
                   >
-                    <ClockIcon className="mr-2 inline h-5 w-5" />
+                    <ClockIcon className="inline h-4 w-4 text-gray-500" />
                     <span>{intl.formatMessage(messages.requests)}</span>
                   </ForwardedLink>
                 )}
@@ -142,14 +138,12 @@ const UserDropdown = () => {
                 {({ active }) => (
                   <ForwardedLink
                     href={`/profile/settings`}
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center gap-2.5 rounded px-3 py-2 text-sm text-gray-300 transition-colors duration-100 active:scale-[0.98] ${
+                      active ? 'bg-white/[0.07] text-white' : ''
                     }`}
                     data-testid="user-menu-settings"
                   >
-                    <CogIcon className="mr-2 inline h-5 w-5" />
+                    <CogIcon className="inline h-4 w-4 text-gray-500" />
                     <span>{intl.formatMessage(messages.settings)}</span>
                   </ForwardedLink>
                 )}
@@ -158,14 +152,12 @@ const UserDropdown = () => {
                 {({ active }) => (
                   <a
                     href="#"
-                    className={`flex items-center rounded px-4 py-2 text-sm font-medium text-gray-200 transition duration-150 ease-in-out ${
-                      active
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white'
-                        : ''
+                    className={`flex items-center gap-2.5 rounded px-3 py-2 text-sm text-gray-300 transition-colors duration-100 active:scale-[0.98] ${
+                      active ? 'bg-white/[0.07] text-white' : ''
                     }`}
                     onClick={() => logout()}
                   >
-                    <ArrowRightOnRectangleIcon className="mr-2 inline h-5 w-5" />
+                    <ArrowRightOnRectangleIcon className="inline h-4 w-4 text-gray-500" />
                     <span>{intl.formatMessage(messages.signout)}</span>
                   </a>
                 )}

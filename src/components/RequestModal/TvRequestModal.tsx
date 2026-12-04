@@ -519,7 +519,7 @@ const TvRequestModal = ({
       <div className="flex flex-col">
         <div className="-mx-4 sm:mx-0">
           <div className="inline-block min-w-full py-2 align-middle">
-            <div className="overflow-hidden border border-gray-700 shadow backdrop-blur sm:rounded-lg">
+            <div className="overflow-hidden border border-white/[0.07] shadow backdrop-blur sm:rounded-md">
               <table className="min-w-full">
                 <thead>
                   <tr>
@@ -572,7 +572,7 @@ const TvRequestModal = ({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-700">
+                <tbody className="divide-y divide-white/[0.06]">
                   {data?.seasons
                     .filter(
                       (season) =>

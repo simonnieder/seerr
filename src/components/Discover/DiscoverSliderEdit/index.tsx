@@ -167,6 +167,8 @@ const DiscoverSliderEdit = ({
         return intl.formatMessage(sliderTitles.tmdbsearch);
       case DiscoverSliderType.TMDB_MOVIE_STREAMING_SERVICES:
         return intl.formatMessage(sliderTitles.tmdbmoviestreamingservices);
+      case DiscoverSliderType.LETTERBOXD_LIST:
+        return intl.formatMessage(sliderTitles.letterboxdlist);
       case DiscoverSliderType.TMDB_TV_STREAMING_SERVICES:
         return intl.formatMessage(sliderTitles.tmdbtvstreamingservices);
       default:
@@ -178,7 +180,7 @@ const DiscoverSliderEdit = ({
     <div
       key={`discover-slider-${slider.id}-editing`}
       data-testid="discover-slider-edit-mode"
-      className={`relative mb-4 rounded-lg bg-gray-800 shadow-md ${
+      className={`relative mb-4 rounded-md bg-gray-800 shadow-md ${
         isDragging ? 'opacity-0' : 'opacity-100'
       }`}
       {...dragProps}
@@ -241,6 +243,9 @@ const DiscoverSliderEdit = ({
               }
               genreId={Number(slider.data)}
             />
+          )}
+          {slider.type === DiscoverSliderType.LETTERBOXD_LIST && (
+            <Tag>{slider.data}</Tag>
           )}
           {slider.type === DiscoverSliderType.TMDB_SEARCH && (
             <Tag iconSvg={<MagnifyingGlassIcon />}>{slider.data}</Tag>

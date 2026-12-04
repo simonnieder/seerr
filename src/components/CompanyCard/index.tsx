@@ -14,11 +14,11 @@ const CompanyCard = ({ image, url, name }: CompanyCardProps) => {
   return (
     <Link
       href={url}
-      className={`relative flex h-32 w-56 transform-gpu cursor-pointer items-center justify-center p-8 shadow ring-1 transition duration-300 ease-in-out sm:h-36 sm:w-72 ${
+      className={`relative flex h-32 w-56 cursor-pointer items-center justify-center p-8 ring-1 ring-inset transition duration-200 ease-out active:scale-[0.97] sm:h-36 sm:w-72 ${
         isHovered
-          ? 'scale-105 bg-gray-700 ring-gray-500'
-          : 'scale-100 bg-gray-800 ring-gray-700'
-      } rounded-xl`}
+          ? 'bg-gray-700/70 ring-white/30'
+          : 'bg-gray-800 ring-white/[0.06]'
+      } rounded-md`}
       onMouseEnter={() => {
         setHovered(true);
       }}
@@ -41,11 +41,6 @@ const CompanyCard = ({ image, url, name }: CompanyCardProps) => {
           fill
         />
       </div>
-      <div
-        className={`absolute bottom-0 left-0 right-0 z-0 h-12 rounded-b-xl bg-gradient-to-t ${
-          isHovered ? 'from-gray-800' : 'from-gray-900'
-        }`}
-      />
     </Link>
   );
 };

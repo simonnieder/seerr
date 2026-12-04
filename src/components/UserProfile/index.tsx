@@ -9,7 +9,7 @@ import ProfileHeader from '@app/components/UserProfile/ProfileHeader';
 import { Permission, UserType, useUser } from '@app/hooks/useUser';
 import ErrorPage from '@app/pages/_error';
 import defineMessages from '@app/utils/defineMessages';
-import { ArrowRightCircleIcon } from '@heroicons/react/24/outline';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import type { WatchlistResponse } from '@server/interfaces/api/discoverInterfaces';
 import type {
   QuotaResponse,
@@ -153,8 +153,8 @@ const UserProfile = () => {
           )) && (
           <div className="relative z-40">
             <dl className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
-              <div className="overflow-hidden rounded-lg bg-gray-800/50 px-4 py-5 shadow ring-1 ring-gray-700 sm:p-6">
-                <dt className="truncate text-sm font-bold text-gray-300">
+              <div className="overflow-hidden rounded-md bg-gray-800/50 px-4 py-5 shadow ring-1 ring-white/[0.07] sm:p-6">
+                <dt className="truncate text-sm font-semibold text-gray-300">
                   {intl.formatMessage(messages.totalrequests)}
                 </dt>
                 <dd className="mt-1 text-3xl font-semibold text-white">
@@ -173,14 +173,14 @@ const UserProfile = () => {
                 </dd>
               </div>
               <div
-                className={`overflow-hidden rounded-lg bg-gray-800/50 px-4 py-5 shadow ring-1 ${
+                className={`overflow-hidden rounded-md bg-gray-800/50 px-4 py-5 shadow ring-1 ${
                   quota.movie.restricted
-                    ? 'bg-gradient-to-t from-red-900 to-transparent ring-red-500'
-                    : 'ring-gray-700'
+                    ? 'bg-red-500/10 ring-red-500/40'
+                    : 'ring-white/[0.07]'
                 } sm:p-6`}
               >
                 <dt
-                  className={`truncate text-sm font-bold ${
+                  className={`truncate text-sm font-semibold ${
                     quota.movie.restricted ? 'text-red-500' : 'text-gray-300'
                   }`}
                 >
@@ -228,14 +228,14 @@ const UserProfile = () => {
                 </dd>
               </div>
               <div
-                className={`overflow-hidden rounded-lg bg-gray-800/50 px-4 py-5 shadow ring-1 ${
+                className={`overflow-hidden rounded-md bg-gray-800/50 px-4 py-5 shadow ring-1 ${
                   quota.tv.restricted
-                    ? 'bg-gradient-to-t from-red-900 to-transparent ring-red-500'
-                    : 'ring-gray-700'
+                    ? 'bg-red-500/10 ring-red-500/40'
+                    : 'ring-white/[0.07]'
                 } sm:p-6`}
               >
                 <dt
-                  className={`truncate text-sm font-bold ${
+                  className={`truncate text-sm font-semibold ${
                     quota.tv.restricted ? 'text-red-500' : 'text-gray-300'
                   }`}
                 >
@@ -306,7 +306,7 @@ const UserProfile = () => {
                 className="slider-title"
               >
                 <span>{intl.formatMessage(messages.recentrequests)}</span>
-                <ArrowRightCircleIcon />
+                <ArrowRightIcon />
               </Link>
             </div>
             <Slider
@@ -345,7 +345,7 @@ const UserProfile = () => {
                 className="slider-title"
               >
                 <span>{watchlistSliderTitle}</span>
-                <ArrowRightCircleIcon />
+                <ArrowRightIcon />
               </Link>
             </div>
             <Slider
@@ -356,7 +356,7 @@ const UserProfile = () => {
                 PlexWatchlistSupportLink: (msg: React.ReactNode) => (
                   <a
                     href="https://support.plex.tv/articles/universal-watchlist/"
-                    className="text-white transition duration-300 hover:underline"
+                    className="text-white transition duration-300 hover:text-white"
                     target="_blank"
                     rel="noreferrer"
                   >

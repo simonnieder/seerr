@@ -63,7 +63,7 @@ const MultiRangeSlider = ({
           min={min}
           max={max}
           value={valueMin}
-          className={`pointer-events-none absolute h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-700 ${
+          className={`pointer-events-none absolute h-2 w-full cursor-pointer appearance-none rounded-md bg-gray-700 ${
             valueMin >= valueMax && valueMin !== min ? 'z-30' : 'z-10'
           }`}
           onChange={(e) => {
@@ -83,7 +83,7 @@ const MultiRangeSlider = ({
           max={max}
           value={valueMax}
           step="1"
-          className={`pointer-events-none absolute left-0 right-0 top-0 z-20 h-2 w-full cursor-pointer appearance-none rounded-lg bg-transparent`}
+          className={`pointer-events-none absolute left-0 right-0 top-0 z-20 h-2 w-full cursor-pointer appearance-none rounded-md bg-transparent`}
           onChange={(e) => {
             const value = Number(e.target.value);
 

@@ -20,57 +20,43 @@ const Badge = (
   ref?: React.Ref<HTMLElement>
 ) => {
   const badgeStyle = [
-    'px-2 inline-flex text-xs leading-5 font-semibold rounded-full whitespace-nowrap',
+    'px-1.5 inline-flex items-center text-[11px] leading-5 font-medium rounded tracking-wide whitespace-nowrap ring-1 ring-inset',
   ];
 
   if (href) {
-    badgeStyle.push('transition cursor-pointer !no-underline');
+    badgeStyle.push(
+      'transition duration-150 cursor-pointer !no-underline active:scale-[0.97]'
+    );
   } else {
     badgeStyle.push('cursor-default');
   }
 
   switch (badgeType) {
     case 'danger':
-      badgeStyle.push('bg-red-600/80 border-red-500 border !text-red-100');
-      if (href) {
-        badgeStyle.push('hover:bg-red-500');
-      }
+      badgeStyle.push('bg-red-500/10 ring-red-400/25 !text-red-300');
+      if (href) badgeStyle.push('hover:bg-red-500/20');
       break;
     case 'warning':
-      badgeStyle.push(
-        'bg-yellow-500/80 border-yellow-500 border !text-yellow-100'
-      );
-      if (href) {
-        badgeStyle.push('hover:bg-yellow-500');
-      }
+      badgeStyle.push('bg-amber-500/10 ring-amber-400/25 !text-amber-300');
+      if (href) badgeStyle.push('hover:bg-amber-500/20');
       break;
     case 'success':
       badgeStyle.push(
-        'bg-green-500/80 border border-green-500 !text-green-100'
+        'bg-emerald-500/10 ring-emerald-400/25 !text-emerald-300'
       );
-      if (href) {
-        badgeStyle.push('hover:bg-green-500');
-      }
+      if (href) badgeStyle.push('hover:bg-emerald-500/20');
       break;
     case 'dark':
-      badgeStyle.push('bg-gray-900 !text-gray-400');
-      if (href) {
-        badgeStyle.push('hover:bg-gray-800');
-      }
+      badgeStyle.push('bg-black/40 ring-white/10 !text-gray-400');
+      if (href) badgeStyle.push('hover:bg-black/60');
       break;
     case 'light':
-      badgeStyle.push('bg-gray-700 !text-gray-300');
-      if (href) {
-        badgeStyle.push('hover:bg-gray-600');
-      }
+      badgeStyle.push('bg-white/[0.06] ring-white/10 !text-gray-300');
+      if (href) badgeStyle.push('hover:bg-white/10');
       break;
     default:
-      badgeStyle.push(
-        'bg-indigo-500/80 border border-indigo-500 !text-indigo-100'
-      );
-      if (href) {
-        badgeStyle.push('hover:bg-indigo-500');
-      }
+      badgeStyle.push('bg-white/[0.06] ring-white/15 !text-gray-200');
+      if (href) badgeStyle.push('hover:bg-white/10');
   }
 
   if (className) {

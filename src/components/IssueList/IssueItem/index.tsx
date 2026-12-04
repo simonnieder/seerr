@@ -55,7 +55,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
   if (!title && !error) {
     return (
       <div
-        className="h-64 w-full animate-pulse rounded-xl bg-gray-800 xl:h-28"
+        className="h-64 w-full animate-pulse rounded-md bg-gray-800 xl:h-28"
         ref={ref}
       />
     );
@@ -117,7 +117,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
     : description;
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-xl bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-gray-700 xl:flex-row">
+    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-md bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-white/[0.07] xl:flex-row">
       {title.backdropPath && (
         <div className="absolute inset-0 z-0 w-full bg-cover bg-center xl:w-2/3">
           <CachedImage
@@ -130,8 +130,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                'linear-gradient(90deg, rgba(31, 41, 55, 0.47) 0%, rgba(31, 41, 55, 1) 100%)',
+              backgroundColor: 'rgba(29, 28, 27, 0.9)',
             }}
           />
         </div>
@@ -144,7 +143,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
                 ? `/movie/${issue.media.tmdbId}`
                 : `/tv/${issue.media.tmdbId}`
             }
-            className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-105"
+            className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-[1.02]"
           >
             <CachedImage
               type="tmdb"
@@ -173,7 +172,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
                   ? `/movie/${issue.media.tmdbId}`
                   : `/tv/${issue.media.tmdbId}`
               }
-              className="mr-2 min-w-0 truncate text-lg font-bold text-white hover:underline xl:text-xl"
+              className="mr-2 min-w-0 truncate text-lg font-semibold text-white hover:text-white xl:text-xl"
             >
               {isMovie(title) ? title.title : title.name}
             </Link>
@@ -274,7 +273,7 @@ const IssueItem = ({ issue }: IssueItemProps) => {
                           width={20}
                           height={20}
                         />
-                        <span className="truncate text-sm font-semibold group-hover:text-white group-hover:underline">
+                        <span className="truncate text-sm font-semibold group-hover:text-white">
                           {issue.createdBy.displayName}
                         </span>
                       </Link>

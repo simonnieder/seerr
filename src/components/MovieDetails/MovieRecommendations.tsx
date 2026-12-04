@@ -45,7 +45,7 @@ const MovieRecommendations = () => {
       <div className="mb-5 mt-1">
         <Header
           subtext={
-            <Link href={`/movie/${movieData?.id}`} className="hover:underline">
+            <Link href={`/movie/${movieData?.id}`} className="hover:text-white">
               {movieData?.title}
             </Link>
           }

@@ -217,7 +217,7 @@ const UserLinkedAccountsSettings = () => {
           {accounts.map((acct, i) => (
             <li
               key={i}
-              className="flex items-center gap-4 overflow-hidden rounded-lg bg-gray-800/50 px-4 py-5 shadow ring-1 ring-gray-700 sm:p-6"
+              className="flex items-center gap-4 overflow-hidden rounded-md bg-gray-800/50 px-4 py-5 shadow ring-1 ring-white/[0.07] sm:p-6"
             >
               <div className="w-12">
                 {acct.type === LinkedAccountType.Plex ? (
@@ -231,7 +231,7 @@ const UserLinkedAccountsSettings = () => {
                 )}
               </div>
               <div>
-                <div className="truncate text-sm font-bold text-gray-300">
+                <div className="truncate text-sm font-semibold text-gray-300">
                   {acct.type}
                 </div>
                 <div className="text-xl font-semibold text-white">

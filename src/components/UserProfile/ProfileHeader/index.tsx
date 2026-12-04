@@ -44,7 +44,7 @@ const ProfileHeader = ({ user, isSettingsPage }: ProfileHeaderProps) => {
           <div className="relative">
             <CachedImage
               type="avatar"
-              className="h-24 w-24 rounded-full bg-gray-600 object-cover ring-1 ring-gray-700"
+              className="h-24 w-24 rounded-full bg-gray-600 object-cover ring-1 ring-white/[0.07]"
               src={user.avatar}
               alt=""
               width={96}
@@ -62,7 +62,7 @@ const ProfileHeader = ({ user, isSettingsPage }: ProfileHeaderProps) => {
               href={
                 user.id === loggedInUser?.id ? '/profile' : `/users/${user.id}`
               }
-              className="text-overseerr text-lg font-bold hover:to-purple-200 sm:text-2xl"
+              className="text-xl font-semibold tracking-tight text-gray-50 transition-colors hover:text-white sm:text-2xl"
             >
               {user.displayName}
             </Link>

@@ -28,6 +28,8 @@ interface SearchResult {
 
 export interface MovieResult extends SearchResult {
   mediaType: 'movie';
+  /** Letterboxd weighted average (0.5–5), when known */
+  letterboxdRating?: number;
   title: string;
   originalTitle: string;
   releaseDate: string;

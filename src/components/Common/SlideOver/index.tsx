@@ -58,10 +58,10 @@ const SlideOver = ({
           <section className="absolute inset-y-0 right-0 flex max-w-full">
             <Transition.Child
               appear
-              enter="transition-transform ease-in-out duration-500 sm:duration-700"
+              enter="transition-transform ease-out duration-300"
               enterFrom="translate-x-full"
               enterTo="translate-x-0"
-              leave="transition-transform ease-in-out duration-500 sm:duration-700"
+              leave="transition-transform ease-in duration-200"
               leaveFrom="translate-x-0"
               leaveTo="translate-x-full"
             >
@@ -71,25 +71,25 @@ const SlideOver = ({
                 ref={slideoverRef}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex h-full flex-col rounded-lg bg-gray-800/80 shadow-xl ring-1 ring-gray-700 backdrop-blur">
-                  <header className="space-y-1 border-b border-gray-700 px-4 py-4">
+                <div className="flex h-full flex-col rounded-lg bg-gray-900/95 shadow-2xl shadow-black/60 ring-1 ring-white/[0.08] backdrop-blur-xl">
+                  <header className="space-y-1 border-b border-white/[0.07] px-4 py-4">
                     <div className="flex items-center justify-between space-x-3">
-                      <h2 className="text-overseerr text-2xl font-bold leading-7">
+                      <h2 className="text-lg font-semibold leading-7 tracking-tight text-gray-50">
                         {title}
                       </h2>
                       <div className="flex h-7 items-center">
                         <button
                           aria-label="Close panel"
-                          className="text-gray-200 transition duration-150 ease-in-out hover:text-white"
+                          className="rounded-md p-1 text-gray-400 transition duration-150 hover:bg-white/5 hover:text-white active:scale-[0.94]"
                           onClick={() => onClose()}
                         >
-                          <XMarkIcon className="h-6 w-6" />
+                          <XMarkIcon className="h-5 w-5" />
                         </button>
                       </div>
                     </div>
                     {subText && (
                       <div>
-                        <p className="font-semibold leading-5 text-gray-300">
+                        <p className="text-sm leading-5 text-gray-500">
                           {subText}
                         </p>
                       </div>

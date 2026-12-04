@@ -1,7 +1,7 @@
 import CachedImage from '@app/components/Common/CachedImage';
 import TitleCard from '@app/components/TitleCard';
 import defineMessages from '@app/utils/defineMessages';
-import { ArrowRightCircleIcon } from '@heroicons/react/24/solid';
+import { ArrowRightIcon } from '@heroicons/react/20/solid';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -48,15 +48,15 @@ const ShowMoreCard = ({ url, posters }: ShowMoreCardProps) => {
       tabIndex={0}
     >
       <div
-        className={`relative w-36 transform-gpu cursor-pointer overflow-hidden rounded-xl text-white shadow-lg ring-1 transition duration-150 ease-in-out sm:w-36 md:w-44 ${
+        className={`relative w-36 cursor-pointer overflow-hidden rounded-md text-white ring-1 ring-inset transition duration-200 ease-out active:scale-[0.97] sm:w-36 md:w-44 ${
           isHovered
-            ? 'scale-105 bg-gray-600 ring-gray-500'
-            : 'scale-100 bg-gray-800 ring-gray-700'
+            ? 'bg-gray-700/70 ring-white/30'
+            : 'bg-gray-800 ring-white/[0.06]'
         }`}
       >
         <div style={{ paddingBottom: '150%' }}>
           <div className="absolute inset-0 flex h-full w-full flex-col items-center p-2">
-            <div className="relative z-10 grid h-full w-full grid-cols-2 items-center justify-center gap-2 opacity-30">
+            <div className="relative z-10 grid h-full w-full grid-cols-2 items-center justify-center gap-2 opacity-20 grayscale">
               {posters[0] && (
                 <div className="">
                   <CachedImage
@@ -107,8 +107,8 @@ const ShowMoreCard = ({ url, posters }: ShowMoreCardProps) => {
               )}
             </div>
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
-              <ArrowRightCircleIcon className="w-14" />
-              <div className="mt-2 font-extrabold">
+              <ArrowRightIcon className="h-5 w-5 text-gray-400" />
+              <div className="mt-2 text-sm font-medium text-gray-200">
                 {intl.formatMessage(messages.seemore)}
               </div>
             </div>

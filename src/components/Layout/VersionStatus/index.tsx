@@ -39,7 +39,7 @@ const VersionStatus = ({ onClick }: VersionStatusProps) => {
 
   const versionStream =
     data.commitTag === 'local'
-      ? 'Keep it up! 👍'
+      ? 'Local build'
       : data.version.startsWith('develop-')
         ? intl.formatMessage(messages.streamdevelop)
         : intl.formatMessage(messages.streamstable);
@@ -55,25 +55,25 @@ const VersionStatus = ({ onClick }: VersionStatusProps) => {
       }}
       role="button"
       tabIndex={0}
-      className={`mx-2 flex items-center rounded-lg p-2 text-xs ring-1 ring-gray-700 transition duration-300 ${
+      className={`flex items-center rounded-md px-3 py-2 text-xs transition-colors duration-150 hover:bg-white/[0.04] ${
         data.updateAvailable
-          ? 'bg-yellow-500 text-white hover:bg-yellow-400'
-          : 'bg-gray-900 text-gray-300 hover:bg-gray-800'
+          ? 'text-amber-300 hover:text-amber-200'
+          : 'text-gray-500 hover:text-gray-300'
       }`}
     >
       {data.commitTag === 'local' ? (
-        <CodeBracketIcon className="h-6 w-6" />
+        <CodeBracketIcon className="h-4 w-4 shrink-0" />
       ) : data.version.startsWith('develop-') ? (
-        <BeakerIcon className="h-6 w-6" />
+        <BeakerIcon className="h-4 w-4 shrink-0" />
       ) : (
-        <ServerIcon className="h-6 w-6" />
+        <ServerIcon className="h-4 w-4 shrink-0" />
       )}
       <div className="flex min-w-0 flex-1 flex-col truncate px-2 last:pr-0">
-        <span className="font-bold">{versionStream}</span>
+        <span className="font-medium">{versionStream}</span>
         {data.commitsBehind !== undefined && (
           <span className="truncate">
             {data.commitTag === 'local' ? (
-              '(⌐■_■)'
+              'tasteful fork'
             ) : data.commitsBehind > 0 ? (
               intl.formatMessage(messages.commitsbehind, {
                 commitsBehind: data.commitsBehind,
@@ -88,7 +88,9 @@ const VersionStatus = ({ onClick }: VersionStatusProps) => {
           </span>
         )}
       </div>
-      {data.updateAvailable && <ArrowUpCircleIcon className="h-6 w-6" />}
+      {data.updateAvailable && (
+        <ArrowUpCircleIcon className="h-4 w-4 shrink-0" />
+      )}
     </Link>
   );
 };

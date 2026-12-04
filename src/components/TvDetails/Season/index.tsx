@@ -31,7 +31,7 @@ const Season = ({ seasonNumber, tvId }: SeasonProps) => {
   }
 
   return (
-    <div className="flex flex-col justify-center divide-y divide-gray-700">
+    <div className="flex flex-col justify-center divide-y divide-white/[0.06]">
       {data.episodes.length === 0 ? (
         <p>{intl.formatMessage(messages.noepisodes)}</p>
       ) : (
@@ -59,7 +59,7 @@ const Season = ({ seasonNumber, tvId }: SeasonProps) => {
                   <div className="relative aspect-video xl:h-32">
                     <CachedImage
                       type="tmdb"
-                      className="rounded-lg object-contain"
+                      className="rounded-md object-contain"
                       src={episode.stillPath}
                       alt=""
                       fill

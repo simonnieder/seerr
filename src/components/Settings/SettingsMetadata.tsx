@@ -277,7 +277,7 @@ const SettingsMetadata = () => {
         </p>
       </div>
 
-      <div className="mb-6 rounded-lg bg-gray-800 p-4">
+      <div className="mb-6 rounded-md bg-gray-800 p-4">
         <h4 className="mb-3 text-lg font-medium">
           {intl.formatMessage(messages.providerStatus)}
         </h4>

@@ -6,7 +6,9 @@ type TBodyProps = {
 
 const TBody = ({ children }: TBodyProps) => {
   return (
-    <tbody className="divide-y divide-gray-700 bg-gray-800">{children}</tbody>
+    <tbody className="divide-y divide-white/[0.06] bg-gray-800">
+      {children}
+    </tbody>
   );
 };
 
@@ -80,7 +82,7 @@ const Table = ({ children }: TableProps) => {
     <div className="flex flex-col">
       <div className="-mx-4 my-2 overflow-x-auto md:mx-0 lg:mx-0">
         <div className="inline-block min-w-full py-2 align-middle">
-          <div className="overflow-hidden rounded-lg shadow md:mx-0 lg:mx-0">
+          <div className="overflow-hidden rounded-md shadow md:mx-0 lg:mx-0">
             <table className="min-w-full">{children}</table>
           </div>
         </div>

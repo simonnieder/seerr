@@ -98,8 +98,8 @@ const IssueList = () => {
         <Header>{intl.formatMessage(messages.issues)}</Header>
         <div className="mt-2 flex flex-grow flex-col sm:flex-row lg:flex-grow-0">
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
-              <FunnelIcon className="h-6 w-6" />
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+              <FunnelIcon className="h-4 w-4" />
             </span>
             <select
               id="filter"
@@ -128,8 +128,8 @@ const IssueList = () => {
             </select>
           </div>
           <div className="mb-2 flex flex-grow sm:mb-0 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-gray-100 sm:text-sm">
-              <BarsArrowDownIcon className="h-6 w-6" />
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+              <BarsArrowDownIcon className="h-4 w-4" />
             </span>
             <select
               id="sort"

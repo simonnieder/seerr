@@ -1,4 +1,5 @@
 import IMDBRadarrProxy from '@server/api/rating/imdbRadarrProxy';
+import letterboxd from '@server/api/rating/letterboxd';
 import RottenTomatoes from '@server/api/rating/rottentomatoes';
 import { type RatingResponse } from '@server/api/ratings';
 import TheMovieDb from '@server/api/themoviedb';
@@ -185,7 +186,8 @@ movieRoutes.get('/:id/ratings', async (req, res, next) => {
 });
 
 /**
- * Endpoint combining RottenTomatoes and IMDB
+ * Endpoint combining Letterboxd, Rotten Tomatoes and IMDB.
+ * Each source is optional; one failing never hides the others.
  */
 movieRoutes.get('/:id/ratingscombined', async (req, res, next) => {
   const tmdb = new TheMovieDb();
@@ -197,17 +199,17 @@ movieRoutes.get('/:id/ratingscombined', async (req, res, next) => {
       movieId: Number(req.params.id),
     });
 
-    const rtratings = await rtapi.getMovieRatings(
-      movie.title,
-      Number(movie.release_date.slice(0, 4))
-    );
+    const [letterboxdRating, rtratings, imdbRatings] = await Promise.all([
+      letterboxd.getByTmdbId(movie.id).catch(() => null),
+      rtapi
+        .getMovieRatings(movie.title, Number(movie.release_date.slice(0, 4)))
+        .catch(() => null),
+      movie.imdb_id
+        ? imdbApi.getMovieRatings(movie.imdb_id).catch(() => null)
+        : Promise.resolve(null),
+    ]);
 
-    let imdbRatings;
-    if (movie.imdb_id) {
-      imdbRatings = await imdbApi.getMovieRatings(movie.imdb_id);
-    }
-
-    if (!rtratings && !imdbRatings) {
+    if (!rtratings && !imdbRatings && !letterboxdRating) {
       return next({
         status: 404,
         message: 'No ratings found.',
@@ -215,6 +217,7 @@ movieRoutes.get('/:id/ratingscombined', async (req, res, next) => {
     }
 
     const ratings: RatingResponse = {
+      ...(letterboxdRating ? { letterboxd: letterboxdRating } : {}),
       ...(rtratings ? { rt: rtratings } : {}),
       ...(imdbRatings ? { imdb: imdbRatings } : {}),
     };

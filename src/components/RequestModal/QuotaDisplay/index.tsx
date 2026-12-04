@@ -47,7 +47,7 @@ const QuotaDisplay = ({
   const [showDetails, setShowDetails] = useState(false);
   return (
     <div
-      className="my-4 flex flex-col rounded-md border border-gray-700 p-4 backdrop-blur"
+      className="my-4 flex flex-col rounded-md border border-white/[0.07] p-4 backdrop-blur"
       onClick={() => setShowDetails((s) => !s)}
       onKeyDown={(e) => {
         if (e.key === 'Enter') {
@@ -132,7 +132,7 @@ const QuotaDisplay = ({
                 ProfileLink: (msg: React.ReactNode) => (
                   <Link
                     href={userOverride ? `/users/${userOverride}` : '/profile'}
-                    className="text-white transition duration-300 hover:underline"
+                    className="text-white transition duration-300 hover:text-white"
                   >
                     {msg}
                   </Link>

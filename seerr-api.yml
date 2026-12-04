@@ -5626,6 +5626,18 @@ paths:
             type: number
             example: 10
         - in: query
+          name: letterboxdGte
+          description: Minimum Letterboxd rating (0.5-5). Films without a Letterboxd rating are excluded.
+          schema:
+            type: number
+            example: 3.5
+        - in: query
+          name: letterboxdLte
+          description: Maximum Letterboxd rating (0.5-5).
+          schema:
+            type: number
+            example: 5
+        - in: query
           name: watchRegion
           schema:
             type: string
@@ -5867,6 +5879,33 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/MovieResult'
+  /discover/letterboxd:
+    get:
+      summary: Discover movies from a Letterboxd list
+      description: Returns films from a public Letterboxd watchlist or list, resolved to TMDB.
+      tags:
+        - search
+      parameters:
+        - in: query
+          name: list
+          required: true
+          description: Letterboxd username (watchlist), `user/list-slug`, or list URL
+          schema:
+            type: string
+            example: dave/official-top-250-narrative-feature-films
+        - in: query
+          name: page
+          schema:
+            type: number
+            example: 1
+            default: 1
+      responses:
+        '200':
+          description: Results
+          content:
+            application/json:
+              schema:
+                type: object
   /discover/tv:
     get:
       summary: Discover TV shows

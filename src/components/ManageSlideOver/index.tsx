@@ -260,10 +260,10 @@ const ManageSlideOver = ({
         {((data?.mediaInfo?.downloadStatus ?? []).length > 0 ||
           (data?.mediaInfo?.downloadStatus4k ?? []).length > 0) && (
           <div>
-            <h3 className="mb-2 text-xl font-bold">
+            <h3 className="mb-2 text-xl font-semibold">
               {intl.formatMessage(messages.downloadstatus)}
             </h3>
-            <div className="overflow-hidden rounded-md border border-gray-700 shadow">
+            <div className="overflow-hidden rounded-md border border-white/[0.07] shadow">
               <ul>
                 {filterDuplicateDownloads(data.mediaInfo?.downloadStatus).map(
                   (status, index) => (
@@ -271,7 +271,7 @@ const ManageSlideOver = ({
                       key={`dl-status-${status.externalId}-${index}`}
                       content={status.title}
                     >
-                      <li className="border-b border-gray-700 last:border-b-0">
+                      <li className="border-b border-white/[0.07] last:border-b-0">
                         <DownloadBlock downloadItem={status} />
                       </li>
                     </Tooltip>
@@ -283,7 +283,7 @@ const ManageSlideOver = ({
                       key={`dl-status-4k-${status.externalId}-${index}`}
                       content={status.title}
                     >
-                      <li className="border-b border-gray-700 last:border-b-0">
+                      <li className="border-b border-white/[0.07] last:border-b-0">
                         <DownloadBlock downloadItem={status} is4k />
                       </li>
                     </Tooltip>
@@ -298,15 +298,15 @@ const ManageSlideOver = ({
         }) &&
           openIssues.length > 0 && (
             <div>
-              <h3 className="mb-2 text-xl font-bold">
+              <h3 className="mb-2 text-xl font-semibold">
                 {intl.formatMessage(messages.manageModalIssues)}
               </h3>
-              <div className="overflow-hidden rounded-md border border-gray-700 shadow">
+              <div className="overflow-hidden rounded-md border border-white/[0.07] shadow">
                 <ul>
                   {openIssues.map((issue) => (
                     <li
                       key={`manage-issue-${issue.id}`}
-                      className="border-b border-gray-700 last:border-b-0"
+                      className="border-b border-white/[0.07] last:border-b-0"
                     >
                       <IssueBlock issue={issue} />
                     </li>
@@ -317,15 +317,15 @@ const ManageSlideOver = ({
           )}
         {requests.length > 0 && (
           <div>
-            <h3 className="mb-2 text-xl font-bold">
+            <h3 className="mb-2 text-xl font-semibold">
               {intl.formatMessage(messages.manageModalRequests)}
             </h3>
-            <div className="overflow-hidden rounded-md border border-gray-700 shadow">
+            <div className="overflow-hidden rounded-md border border-white/[0.07] shadow">
               <ul>
                 {requests.map((request) => (
                   <li
                     key={`manage-request-${request.id}`}
-                    className="border-b border-gray-700 last:border-b-0"
+                    className="border-b border-white/[0.07] last:border-b-0"
                   >
                     <RequestBlock
                       request={request}
@@ -339,10 +339,10 @@ const ManageSlideOver = ({
         )}
         {data.mediaInfo?.status === MediaStatus.BLOCKLISTED && (
           <div>
-            <h3 className="mb-2 text-xl font-bold">
+            <h3 className="mb-2 text-xl font-semibold">
               {intl.formatMessage(globalMessages.blocklist)}
             </h3>
-            <div className="overflow-hidden rounded-md border border-gray-700 shadow">
+            <div className="overflow-hidden rounded-md border border-white/[0.07] shadow">
               <BlocklistBlock
                 tmdbId={data.mediaInfo.tmdbId}
                 mediaType={data.mediaInfo.mediaType}
@@ -357,7 +357,7 @@ const ManageSlideOver = ({
             data.mediaInfo?.tautulliUrl ||
             watchData?.data) && (
             <div>
-              <h3 className="mb-2 text-xl font-bold">
+              <h3 className="mb-2 text-xl font-semibold">
                 {intl.formatMessage(messages.manageModalMedia)}
               </h3>
               <div className="space-y-2">
@@ -365,15 +365,15 @@ const ManageSlideOver = ({
                   <div>
                     {!!watchData?.data && (
                       <div
-                        className={`grid grid-cols-1 divide-y divide-gray-700 overflow-hidden border-gray-700 text-sm text-gray-300 shadow ${
+                        className={`grid grid-cols-1 divide-y divide-white/[0.06] overflow-hidden border-white/[0.07] text-sm text-gray-300 shadow ${
                           data.mediaInfo?.tautulliUrl
                             ? 'rounded-t-md border-x border-t'
                             : 'rounded-md border'
                         }`}
                       >
-                        <div className="grid grid-cols-3 divide-x divide-gray-700">
+                        <div className="grid grid-cols-3 divide-x divide-white/[0.06]">
                           <div className="px-4 py-3">
-                            <div className="font-bold">
+                            <div className="font-semibold">
                               {intl.formatMessage(messages.pastdays, {
                                 days: 7,
                               })}
@@ -383,7 +383,7 @@ const ManageSlideOver = ({
                             </div>
                           </div>
                           <div className="px-4 py-3">
-                            <div className="font-bold">
+                            <div className="font-semibold">
                               {intl.formatMessage(messages.pastdays, {
                                 days: 30,
                               })}
@@ -393,7 +393,7 @@ const ManageSlideOver = ({
                             </div>
                           </div>
                           <div className="px-4 py-3">
-                            <div className="font-bold">
+                            <div className="font-semibold">
                               {intl.formatMessage(messages.alltime)}
                             </div>
                             <div className="text-white">
@@ -403,7 +403,7 @@ const ManageSlideOver = ({
                         </div>
                         {!!watchData.data.users.length && (
                           <div className="flex flex-row space-x-2 px-4 pb-2 pt-3">
-                            <span className="shrink-0 font-bold leading-8">
+                            <span className="shrink-0 font-semibold leading-8">
                               {intl.formatMessage(messages.playedby)}
                             </span>
                             <span className="flex flex-row flex-wrap">
@@ -425,7 +425,7 @@ const ManageSlideOver = ({
                                       type="avatar"
                                       src={user.avatar}
                                       alt={user.displayName}
-                                      className="h-8 w-8 scale-100 transform-gpu rounded-full object-cover ring-1 ring-gray-500 transition duration-300 hover:scale-105"
+                                      className="h-8 w-8 scale-100 transform-gpu rounded-full object-cover ring-1 ring-white/20 transition duration-300 hover:scale-[1.02]"
                                       width={32}
                                       height={32}
                                     />
@@ -517,7 +517,7 @@ const ManageSlideOver = ({
             data.mediaInfo?.tautulliUrl4k ||
             watchData?.data4k) && (
             <div>
-              <h3 className="mb-2 text-xl font-bold">
+              <h3 className="mb-2 text-xl font-semibold">
                 {intl.formatMessage(messages.manageModalMedia4k)}
               </h3>
               <div className="space-y-2">
@@ -525,15 +525,15 @@ const ManageSlideOver = ({
                   <div>
                     {watchData?.data4k && (
                       <div
-                        className={`grid grid-cols-1 divide-y divide-gray-700 overflow-hidden border-gray-700 text-sm text-gray-300 shadow ${
+                        className={`grid grid-cols-1 divide-y divide-white/[0.06] overflow-hidden border-white/[0.07] text-sm text-gray-300 shadow ${
                           data.mediaInfo?.tautulliUrl4k
                             ? 'rounded-t-md border-x border-t'
                             : 'rounded-md border'
                         }`}
                       >
-                        <div className="grid grid-cols-3 divide-x divide-gray-700">
+                        <div className="grid grid-cols-3 divide-x divide-white/[0.06]">
                           <div className="px-4 py-3">
-                            <div className="font-bold">
+                            <div className="font-semibold">
                               {intl.formatMessage(messages.pastdays, {
                                 days: 7,
                               })}
@@ -543,7 +543,7 @@ const ManageSlideOver = ({
                             </div>
                           </div>
                           <div className="px-4 py-3">
-                            <div className="font-bold">
+                            <div className="font-semibold">
                               {intl.formatMessage(messages.pastdays, {
                                 days: 30,
                               })}
@@ -555,7 +555,7 @@ const ManageSlideOver = ({
                             </div>
                           </div>
                           <div className="px-4 py-3">
-                            <div className="font-bold">
+                            <div className="font-semibold">
                               {intl.formatMessage(messages.alltime)}
                             </div>
                             <div className="text-white">
@@ -565,7 +565,7 @@ const ManageSlideOver = ({
                         </div>
                         {!!watchData.data4k.users.length && (
                           <div className="flex flex-row space-x-2 px-4 pb-2 pt-3">
-                            <span className="shrink-0 font-bold leading-8">
+                            <span className="shrink-0 font-semibold leading-8">
                               {intl.formatMessage(messages.playedby)}
                             </span>
                             <span className="flex flex-row flex-wrap">
@@ -587,7 +587,7 @@ const ManageSlideOver = ({
                                       type="avatar"
                                       src={user.avatar}
                                       alt={user.displayName}
-                                      className="h-8 w-8 scale-100 transform-gpu rounded-full object-cover ring-1 ring-gray-500 transition duration-300 hover:scale-105"
+                                      className="h-8 w-8 scale-100 transform-gpu rounded-full object-cover ring-1 ring-white/20 transition duration-300 hover:scale-[1.02]"
                                       width={32}
                                       height={32}
                                     />
@@ -677,7 +677,7 @@ const ManageSlideOver = ({
           data?.mediaInfo &&
           data.mediaInfo.status !== MediaStatus.BLOCKLISTED && (
             <div>
-              <h3 className="mb-2 text-xl font-bold">
+              <h3 className="mb-2 text-xl font-semibold">
                 {intl.formatMessage(messages.manageModalAdvanced)}
               </h3>
               <div className="space-y-2">

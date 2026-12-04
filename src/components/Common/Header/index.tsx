@@ -9,12 +9,14 @@ const Header = ({ children, extraMargin = 0, subtext }: HeaderProps) => {
     <div className="mt-8 md:flex md:items-center md:justify-between">
       <div className={`min-w-0 flex-1 mx-${extraMargin}`}>
         <h2
-          className="mb-4 truncate text-2xl font-bold leading-7 text-gray-100 sm:overflow-visible sm:text-4xl sm:leading-9 md:mb-0"
+          className="mb-4 truncate text-2xl font-semibold leading-8 tracking-[-0.02em] text-gray-50 sm:overflow-visible sm:text-3xl sm:leading-10 md:mb-0"
           data-testid="page-header"
         >
-          <span className="text-overseerr">{children}</span>
+          {children}
         </h2>
-        {subtext && <div className="mt-2 text-gray-400">{subtext}</div>}
+        {subtext && (
+          <div className="mt-1.5 text-sm text-gray-500">{subtext}</div>
+        )}
       </div>
     </div>
   );

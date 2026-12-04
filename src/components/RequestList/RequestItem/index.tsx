@@ -81,10 +81,10 @@ const RequestItemError = ({
   });
 
   return (
-    <div className="flex h-64 w-full flex-col justify-center rounded-xl bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-red-500 xl:h-28 xl:flex-row">
+    <div className="flex h-64 w-full flex-col justify-center rounded-md bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-red-500 xl:h-28 xl:flex-row">
       <div className="flex w-full flex-col justify-between overflow-hidden sm:flex-row">
         <div className="flex w-full flex-col justify-center overflow-hidden pl-4 pr-4 sm:pr-0 xl:w-7/12 2xl:w-2/3">
-          <div className="flex text-lg font-bold text-white xl:text-xl">
+          <div className="flex text-lg font-semibold text-white xl:text-xl">
             {intl.formatMessage(messages.mediaerror, {
               mediaType: intl.formatMessage(
                 requestData?.type
@@ -202,7 +202,7 @@ const RequestItemError = ({
                                 height={20}
                               />
                             </span>
-                            <span className="truncate text-sm group-hover:underline">
+                            <span className="truncate text-sm group-hover:text-white">
                               {requestData.requestedBy.displayName}
                             </span>
                           </Link>
@@ -262,7 +262,7 @@ const RequestItemError = ({
                               height={20}
                             />
                           </span>
-                          <span className="truncate text-sm group-hover:underline">
+                          <span className="truncate text-sm group-hover:text-white">
                             {requestData.modifiedBy.displayName}
                           </span>
                         </Link>
@@ -399,7 +399,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
   if (!title && !error) {
     return (
       <div
-        className="h-64 w-full animate-pulse rounded-xl bg-gray-800 xl:h-28"
+        className="h-64 w-full animate-pulse rounded-md bg-gray-800 xl:h-28"
         ref={ref}
       />
     );
@@ -428,7 +428,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
           setShowEditModal(false);
         }}
       />
-      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-xl bg-gray-800 py-2 text-gray-400 shadow-md ring-1 ring-gray-700 xl:h-28 xl:flex-row">
+      <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-md bg-gray-800 py-2 text-gray-400 shadow-md ring-1 ring-white/[0.07] xl:h-28 xl:flex-row">
         {title.backdropPath && (
           <div className="absolute inset-0 z-0 w-full bg-cover bg-center xl:w-2/3">
             <CachedImage
@@ -441,8 +441,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage:
-                  'linear-gradient(90deg, rgba(31, 41, 55, 0.47) 0%, rgba(31, 41, 55, 1) 100%)',
+                backgroundColor: 'rgba(29, 28, 27, 0.9)',
               }}
             />
           </div>
@@ -455,7 +454,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                   ? `/movie/${requestData.media.tmdbId}`
                   : `/tv/${requestData.media.tmdbId}`
               }
-              className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-105"
+              className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-[1.02]"
             >
               <CachedImage
                 type="tmdb"
@@ -484,7 +483,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                     ? `/movie/${requestData.media.tmdbId}`
                     : `/tv/${requestData.media.tmdbId}`
                 }
-                className="mr-2 min-w-0 truncate text-lg font-bold text-white hover:underline xl:text-xl"
+                className="mr-2 min-w-0 truncate text-lg font-semibold text-white hover:text-white xl:text-xl"
               >
                 {isMovie(title) ? title.title : title.name}
               </Link>
@@ -602,7 +601,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                               height={20}
                             />
                           </span>
-                          <span className="truncate text-sm font-semibold group-hover:text-white group-hover:underline">
+                          <span className="truncate text-sm font-semibold group-hover:text-white">
                             {requestData.requestedBy.displayName}
                           </span>
                         </Link>
@@ -662,7 +661,7 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
                             height={20}
                           />
                         </span>
-                        <span className="truncate text-sm font-semibold group-hover:text-white group-hover:underline">
+                        <span className="truncate text-sm font-semibold group-hover:text-white">
                           {requestData.modifiedBy.displayName}
                         </span>
                       </Link>

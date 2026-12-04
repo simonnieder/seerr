@@ -80,11 +80,11 @@ const SearchByNameModal = ({
         {data?.slice(0, 6).map((item) => (
           <button
             key={item.tvdbId}
-            className="container mx-auto flex h-40 scale-100 transform-gpu cursor-pointer flex-col items-center justify-center space-y-4 rounded-xl outline-none transition hover:scale-105 focus:outline-none focus:ring focus:ring-indigo-500 focus:ring-opacity-70"
+            className="container mx-auto flex h-40 scale-100 transform-gpu cursor-pointer flex-col items-center justify-center space-y-4 rounded-md outline-none transition hover:scale-[1.02] focus:outline-none focus:ring focus:ring-indigo-500 focus:ring-opacity-70"
             onClick={() => handleClick(item.tvdbId)}
           >
             <div
-              className={`flex h-40 w-full items-center overflow-hidden rounded-xl border border-gray-700 bg-gray-700/20 p-2 shadow backdrop-blur transition ${
+              className={`flex h-40 w-full items-center overflow-hidden rounded-md border border-white/[0.07] bg-gray-700/20 p-2 shadow backdrop-blur transition ${
                 tvdbId === item.tvdbId ? 'ring ring-indigo-500' : ''
               } `}
             >
@@ -104,7 +104,7 @@ const SearchByNameModal = ({
                   {item.year}
                 </div>
                 <div
-                  className="text-grey-200 text-xl font-bold leading-tight"
+                  className="text-grey-200 text-xl font-semibold leading-tight"
                   style={{
                     WebkitLineClamp: 1,
                     display: '-webkit-box',

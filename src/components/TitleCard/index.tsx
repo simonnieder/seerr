@@ -37,6 +37,8 @@ interface TitleCardProps {
   year?: string;
   title: string;
   userScore?: number;
+  /** Letterboxd weighted average (0.5–5) */
+  letterboxdRating?: number;
   mediaType: MediaType;
   status?: MediaStatus;
   canExpand?: boolean;
@@ -61,6 +63,7 @@ const TitleCard = ({
   summary,
   year,
   title,
+  letterboxdRating,
   status,
   mediaType,
   isAddedToWatchlist = false,
@@ -349,10 +352,8 @@ const TitleCard = ({
         isUpdating={isUpdating}
       />
       <div
-        className={`relative transform-gpu cursor-default overflow-hidden rounded-xl bg-gray-800 bg-cover outline-none ring-1 transition duration-300 ${
-          showDetail
-            ? 'scale-105 shadow-lg ring-gray-500'
-            : 'scale-100 shadow ring-gray-700'
+        className={`relative cursor-default overflow-hidden rounded-md bg-gray-800 bg-cover outline-none ring-1 ring-inset transition duration-200 ease-out focus-visible:ring-indigo-400 active:scale-[0.97] ${
+          showDetail ? 'ring-white/30' : 'ring-white/[0.06]'
         }`}
         style={{
           paddingBottom: '150%',
@@ -387,13 +388,11 @@ const TitleCard = ({
           />
           <div className="absolute left-0 right-0 flex items-center justify-between p-2">
             <div
-              className={`pointer-events-none z-40 self-start rounded-full border shadow-md ${
-                mediaType === 'movie' || mediaType === 'collection'
-                  ? 'border-blue-500 bg-blue-600/80'
-                  : 'border-purple-600 bg-purple-600/80'
+              className={`pointer-events-none z-40 self-start rounded-sm bg-black/65 backdrop-blur-sm transition-opacity duration-150 ${
+                showDetail ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <div className="flex h-4 items-center px-2 py-2 text-center text-xs font-medium uppercase tracking-wider text-white sm:h-5">
+              <div className="flex h-5 items-center px-1.5 text-center text-[10px] font-medium uppercase tracking-[0.12em] text-gray-200">
                 {mediaType === 'movie'
                   ? intl.formatMessage(globalMessages.movie)
                   : mediaType === 'collection'
@@ -478,7 +477,7 @@ const TitleCard = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="absolute inset-0 z-40 flex items-center justify-center rounded-xl bg-gray-800/75 text-white">
+            <div className="absolute inset-0 z-40 flex items-center justify-center bg-gray-900/80 text-white">
               <Spinner className="h-10 w-10" />
             </div>
           </Transition>
@@ -493,7 +492,7 @@ const TitleCard = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="absolute inset-0 overflow-hidden rounded-xl">
+            <div className="absolute inset-0 overflow-hidden">
               <Link
                 href={
                   mediaType === 'movie'
@@ -503,10 +502,7 @@ const TitleCard = ({
                       : `/tv/${id}`
                 }
                 className="absolute inset-0 h-full w-full cursor-pointer overflow-hidden text-left"
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(45, 55, 72, 0.4) 0%, rgba(45, 55, 72, 0.9) 100%)',
-                }}
+                style={{ backgroundColor: 'rgba(12, 12, 11, 0.84)' }}
               >
                 <div className="flex h-full w-full items-end">
                   <div
@@ -519,10 +515,21 @@ const TitleCard = ({
                         : 'pb-11'
                     }`}
                   >
-                    {year && <div className="text-sm font-medium">{year}</div>}
+                    <div className="mb-1 flex items-center gap-2 text-xs tabular-nums text-gray-400">
+                      {year && <span>{year}</span>}
+                      {letterboxdRating !== undefined && (
+                        <span
+                          className="inline-flex items-center gap-1 text-gray-200"
+                          title="Letterboxd rating"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#00c030]" />
+                          {letterboxdRating.toFixed(1)}
+                        </span>
+                      )}
+                    </div>
 
                     <h1
-                      className="whitespace-normal text-xl font-bold leading-tight"
+                      className="whitespace-normal text-[15px] font-semibold leading-snug tracking-tight"
                       style={{
                         WebkitLineClamp: 3,
                         display: '-webkit-box',
@@ -535,7 +542,7 @@ const TitleCard = ({
                       {title}
                     </h1>
                     <div
-                      className="whitespace-normal text-xs"
+                      className="mt-1.5 whitespace-normal text-xs leading-snug text-gray-300"
                       style={{
                         WebkitLineClamp:
                           !showRequestButton ||

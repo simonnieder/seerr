@@ -1,4 +1,5 @@
 import PlexTvAPI from '@server/api/plextv';
+import letterboxd, { LetterboxdClient } from '@server/api/rating/letterboxd';
 import type { SortOptions } from '@server/api/themoviedb';
 import TheMovieDb from '@server/api/themoviedb';
 import type { TmdbKeyword } from '@server/api/themoviedb/interfaces';
@@ -78,6 +79,8 @@ const QueryFilterOptions = z.object({
   voteAverageLte: z.coerce.string().optional(),
   voteCountGte: z.coerce.string().optional(),
   voteCountLte: z.coerce.string().optional(),
+  letterboxdGte: z.coerce.string().optional(),
+  letterboxdLte: z.coerce.string().optional(),
   network: z.coerce.string().optional(),
   watchProviders: z.coerce.string().optional(),
   watchRegion: z.coerce.string().optional(),
@@ -94,6 +97,31 @@ const ApiQuerySchema = QueryFilterOptions.omit({
   certificationMode: true,
 });
 
+/**
+ * How many TMDB pages back one page of Letterboxd-filtered results. A rating
+ * filter typically discards most of a TMDB page, so we pull a few at once to
+ * keep pages reasonably full without making pagination unpredictable.
+ */
+const LETTERBOXD_PAGE_SPAN = 3;
+
+/** Attach cached Letterboxd ratings and warm the cache for the rest. */
+const withLetterboxdRatings = <T extends { id: number }>(
+  results: T[]
+): (T & { letterboxdRating?: number })[] => {
+  const missing: number[] = [];
+  const mapped = results.map((result) => {
+    const cached = letterboxd.peekByTmdbId(result.id);
+    if (cached === undefined) missing.push(result.id);
+    return cached?.rating
+      ? { ...result, letterboxdRating: cached.rating }
+      : result;
+  });
+  if (missing.length) {
+    void letterboxd.getManyByTmdbId(missing);
+  }
+  return mapped;
+};
+
 discoverRoutes.get('/movies', async (req, res, next) => {
   const tmdb = createTmdbWithRegionLanguage(req.user);
 
@@ -101,39 +129,86 @@ discoverRoutes.get('/movies', async (req, res, next) => {
     const query = ApiQuerySchema.parse(req.query);
     const keywords = query.keywords;
     const excludeKeywords = query.excludeKeywords;
+    const page = Math.max(1, Number(query.page) || 1);
 
-    const data = await tmdb.getDiscoverMovies({
-      page: Number(query.page),
-      sortBy: query.sortBy as SortOptions,
-      language: req.locale ?? query.language,
-      originalLanguage: query.language,
-      genre: query.genre,
-      studio: query.studio,
-      primaryReleaseDateLte: query.primaryReleaseDateLte
-        ? new Date(query.primaryReleaseDateLte).toISOString().split('T')[0]
-        : undefined,
-      primaryReleaseDateGte: query.primaryReleaseDateGte
-        ? new Date(query.primaryReleaseDateGte).toISOString().split('T')[0]
-        : undefined,
-      keywords,
-      excludeKeywords,
-      withRuntimeGte: query.withRuntimeGte,
-      withRuntimeLte: query.withRuntimeLte,
-      voteAverageGte: query.voteAverageGte,
-      voteAverageLte: query.voteAverageLte,
-      voteCountGte: query.voteCountGte,
-      voteCountLte: query.voteCountLte,
-      watchProviders: query.watchProviders,
-      watchRegion: query.watchRegion,
-      certification: query.certification,
-      certificationGte: query.certificationGte,
-      certificationLte: query.certificationLte,
-      certificationCountry: query.certificationCountry,
-    });
+    const lbMin = query.letterboxdGte ? Number(query.letterboxdGte) : undefined;
+    const lbMax = query.letterboxdLte ? Number(query.letterboxdLte) : undefined;
+    const filterByLetterboxd = lbMin !== undefined || lbMax !== undefined;
+
+    const fetchTmdbPage = (tmdbPage: number) =>
+      tmdb.getDiscoverMovies({
+        page: tmdbPage,
+        sortBy: query.sortBy as SortOptions,
+        language: req.locale ?? query.language,
+        originalLanguage: query.language,
+        genre: query.genre,
+        studio: query.studio,
+        primaryReleaseDateLte: query.primaryReleaseDateLte
+          ? new Date(query.primaryReleaseDateLte).toISOString().split('T')[0]
+          : undefined,
+        primaryReleaseDateGte: query.primaryReleaseDateGte
+          ? new Date(query.primaryReleaseDateGte).toISOString().split('T')[0]
+          : undefined,
+        keywords,
+        excludeKeywords,
+        withRuntimeGte: query.withRuntimeGte,
+        withRuntimeLte: query.withRuntimeLte,
+        voteAverageGte: query.voteAverageGte,
+        voteAverageLte: query.voteAverageLte,
+        voteCountGte: query.voteCountGte,
+        voteCountLte: query.voteCountLte,
+        watchProviders: query.watchProviders,
+        watchRegion: query.watchRegion,
+        certification: query.certification,
+        certificationGte: query.certificationGte,
+        certificationLte: query.certificationLte,
+        certificationCountry: query.certificationCountry,
+      });
+
+    let data: Awaited<ReturnType<typeof fetchTmdbPage>>;
+    let totalPages: number;
+    let movieResults: (Awaited<
+      ReturnType<typeof fetchTmdbPage>
+    >['results'][number] & { letterboxdRating?: number })[];
+
+    if (filterByLetterboxd) {
+      const first = (page - 1) * LETTERBOXD_PAGE_SPAN + 1;
+      data = await fetchTmdbPage(first);
+      const lastAvailable = Math.min(data.total_pages, 500);
+      const extra = await Promise.all(
+        Array.from(
+          { length: LETTERBOXD_PAGE_SPAN - 1 },
+          (_, i) => first + i + 1
+        )
+          .filter((p) => p <= lastAvailable)
+          .map((p) => fetchTmdbPage(p))
+      );
+      const candidates = [data, ...extra]
+        .flatMap((d) => d.results)
+        .filter((r, i, arr) => arr.findIndex((o) => o.id === r.id) === i);
+
+      const ratings = await letterboxd.getManyByTmdbId(
+        candidates.map((c) => c.id)
+      );
+
+      movieResults = candidates
+        .map((c) => ({ ...c, letterboxdRating: ratings.get(c.id)?.rating }))
+        .filter(
+          (c) =>
+            c.letterboxdRating !== undefined &&
+            (lbMin === undefined || c.letterboxdRating >= lbMin) &&
+            (lbMax === undefined || c.letterboxdRating <= lbMax)
+        );
+      totalPages = Math.ceil(lastAvailable / LETTERBOXD_PAGE_SPAN);
+    } else {
+      data = await fetchTmdbPage(page);
+      movieResults = withLetterboxdRatings(data.results);
+      totalPages = data.total_pages;
+    }
 
     const media = await Media.getRelatedMedia(
       req.user,
-      data.results.map((result) => ({
+      movieResults.map((result) => ({
         tmdbId: result.id,
         mediaType: MediaType.MOVIE,
       }))
@@ -155,19 +230,20 @@ discoverRoutes.get('/movies', async (req, res, next) => {
     }
 
     return res.status(200).json({
-      page: data.page,
-      totalPages: data.total_pages,
+      page,
+      totalPages,
       totalResults: data.total_results,
       keywords: keywordData,
-      results: data.results.map((result) =>
-        mapMovieResult(
+      results: movieResults.map((result) => ({
+        ...mapMovieResult(
           result,
           media.find(
             (req) =>
               req.tmdbId === result.id && req.mediaType === MediaType.MOVIE
           )
-        )
-      ),
+        ),
+        letterboxdRating: result.letterboxdRating,
+      })),
     });
   } catch (e) {
     logger.debug('Something went wrong retrieving popular movies', {
@@ -177,6 +253,112 @@ discoverRoutes.get('/movies', async (req, res, next) => {
     return next({
       status: 500,
       message: 'Unable to retrieve popular movies.',
+    });
+  }
+});
+
+/**
+ * Films from a public Letterboxd watchlist or list, resolved to TMDB.
+ * `list` accepts a username (watchlist), `user/list-slug`, or a list URL.
+ */
+discoverRoutes.get('/letterboxd', async (req, res, next) => {
+  const listInput = typeof req.query.list === 'string' ? req.query.list : '';
+  const listPath = LetterboxdClient.normaliseListPath(listInput);
+  const page = Math.max(1, Number(req.query.page) || 1);
+
+  if (!listPath) {
+    return next({
+      status: 400,
+      message: 'Provide a Letterboxd username or list URL.',
+    });
+  }
+
+  try {
+    const tmdb = createTmdbWithRegionLanguage(req.user);
+    const list = await letterboxd.getListPage(listPath, page);
+
+    // Warm the next page in the background so scrolling stays instant.
+    if (page < list.totalPages) {
+      void letterboxd
+        .getListPage(listPath, page + 1)
+        .then((next) =>
+          Promise.all(next.slugs.map((slug) => letterboxd.getBySlug(slug)))
+        )
+        .catch(() => undefined);
+    }
+    const films = await Promise.all(
+      list.slugs.map((slug) => letterboxd.getBySlug(slug))
+    );
+    const tmdbFilms = films.filter(
+      (f): f is NonNullable<typeof f> & { tmdbId: number } => !!f?.tmdbId
+    );
+
+    const details = await Promise.all(
+      tmdbFilms.map((film) =>
+        tmdb
+          .getMovie({ movieId: film.tmdbId, language: req.locale })
+          .catch(() => null)
+      )
+    );
+
+    const media = await Media.getRelatedMedia(
+      req.user,
+      tmdbFilms.map((film) => ({
+        tmdbId: film.tmdbId,
+        mediaType: MediaType.MOVIE,
+      }))
+    );
+
+    const results = details
+      .map((movie, i) => {
+        if (!movie) return null;
+        return {
+          ...mapMovieResult(
+            {
+              id: movie.id,
+              media_type: 'movie',
+              adult: movie.adult,
+              genre_ids: movie.genres.map((g) => g.id),
+              original_language: movie.original_language,
+              original_title: movie.original_title,
+              overview: movie.overview ?? '',
+              popularity: movie.popularity,
+              release_date: movie.release_date,
+              title: movie.title,
+              video: movie.video,
+              vote_average: movie.vote_average,
+              vote_count: movie.vote_count,
+              backdrop_path: movie.backdrop_path,
+              poster_path: movie.poster_path,
+            },
+            media.find(
+              (m) => m.tmdbId === movie.id && m.mediaType === MediaType.MOVIE
+            )
+          ),
+          letterboxdRating: tmdbFilms[i].rating,
+        };
+      })
+      .filter((r): r is NonNullable<typeof r> => r !== null);
+
+    return res.status(200).json({
+      page,
+      totalPages: list.totalPages,
+      totalResults: list.totalPages * list.slugs.length,
+      list: { title: list.title, owner: list.owner, url: list.url },
+      results,
+    });
+  } catch (e) {
+    logger.debug('Something went wrong retrieving a Letterboxd list', {
+      label: 'Letterboxd',
+      errorMessage: e.message,
+      list: listInput,
+    });
+    return next({
+      status: e.response?.status === 404 ? 404 : 500,
+      message:
+        e.response?.status === 404
+          ? 'Letterboxd list not found or not public.'
+          : 'Unable to retrieve Letterboxd list.',
     });
   }
 });

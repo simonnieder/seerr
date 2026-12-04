@@ -45,7 +45,7 @@ const IssueBlock = ({ issue }: IssueBlockProps) => {
                     ? '/profile'
                     : `/users/${issue.createdBy.id}`
                 }
-                className="font-semibold text-gray-100 transition duration-300 hover:text-white hover:underline"
+                className="font-semibold text-gray-100 transition duration-300 hover:text-white"
               >
                 {issue.createdBy.displayName}
               </Link>

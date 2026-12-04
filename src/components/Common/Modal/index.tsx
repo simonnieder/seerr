@@ -91,7 +91,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
       <Transition.Child
         appear
         as="div"
-        className="fixed bottom-0 left-0 right-0 top-0 z-50 flex h-full w-full items-center justify-center bg-gray-800/70"
+        className="fixed bottom-0 left-0 right-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black/60 backdrop-blur-[2px]"
         enter="transition-opacity duration-300"
         enterFrom="opacity-0"
         enterTo="opacity-100"
@@ -116,7 +116,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
           </div>
         </Transition>
         <Transition
-          className={`hide-scrollbar relative inline-block w-full overflow-auto bg-gray-800 px-4 pb-4 pt-4 text-left align-bottom shadow-xl ring-1 ring-gray-700 transition-all sm:my-8 sm:max-w-3xl sm:rounded-lg sm:align-middle ${dialogClass}`}
+          className={`hide-scrollbar relative inline-block w-full overflow-auto bg-gray-900 px-5 pb-5 pt-5 text-left align-bottom shadow-2xl shadow-black/60 ring-1 ring-white/[0.08] transition-all sm:my-8 sm:max-w-3xl sm:rounded-md sm:align-middle ${dialogClass}`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-headline"
@@ -147,8 +147,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
               <div
                 className="absolute inset-0"
                 style={{
-                  backgroundImage:
-                    'linear-gradient(180deg, rgba(31, 41, 55, 0.75) 0%, rgba(31, 41, 55, 1) 100%)',
+                  backgroundColor: 'rgba(29, 28, 27, 0.9)',
                 }}
               />
             </div>
@@ -161,7 +160,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
                 <div className="flex flex-col space-y-1">
                   {title && (
                     <span
-                      className="text-overseerr truncate pb-0.5 text-2xl font-bold leading-6"
+                      className="truncate pb-0.5 text-xl font-semibold leading-7 tracking-tight text-gray-50"
                       id="modal-headline"
                       data-testid="modal-title"
                     >
@@ -170,7 +169,7 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
                   )}
                   {subTitle && (
                     <span
-                      className="truncate text-lg font-semibold leading-6 text-gray-200"
+                      className="truncate text-sm font-normal leading-6 text-gray-400"
                       id="modal-headline"
                       data-testid="modal-title"
                     >

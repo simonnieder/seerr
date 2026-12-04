@@ -171,7 +171,7 @@ function JellyfinSetup({
                 </label>
                 <div className="mb-2 mt-1 sm:col-span-2 sm:mb-0 sm:mt-0">
                   <div className="flex rounded-md shadow-sm">
-                    <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-gray-100 sm:text-sm">
+                    <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
                       {values.useSsl ? 'https://' : 'http://'}
                     </span>
                     <Field
@@ -336,7 +336,7 @@ function JellyfinSetup({
               )}
             </div>
           </div>
-          <div className="mt-8 border-t border-gray-700 pt-5">
+          <div className="mt-8 border-t border-white/[0.07] pt-5">
             <div className="flex flex-row-reverse justify-between">
               <span className="inline-flex rounded-md shadow-sm">
                 <Button

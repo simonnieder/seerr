@@ -1,4 +1,3 @@
-import Badge from '@app/components/Common/Badge';
 import VersionStatus from '@app/components/Layout/VersionStatus';
 import useClickOutside from '@app/hooks/useClickOutside';
 import { Permission, useUser } from '@app/hooks/useUser';
@@ -15,7 +14,6 @@ import {
   UsersIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Fragment, useEffect, useRef } from 'react';
@@ -23,6 +21,9 @@ import { useIntl } from 'react-intl';
 
 export const menuMessages = defineMessages('components.Layout.Sidebar', {
   dashboard: 'Discover',
+  letterboxd: 'Letterboxd',
+  browse: 'Browse',
+  manage: 'Manage',
   browsemovies: 'Movies',
   browsetv: 'Series',
   requests: 'Requests',
@@ -50,37 +51,64 @@ interface SidebarLinkProps {
   requiredPermission?: Permission | Permission[];
   permissionType?: 'and' | 'or';
   dataTestId?: string;
+  section: 'browse' | 'manage';
 }
+
+/** Letterboxd's three dots, drawn in the current text colour. */
+const LetterboxdGlyph = () => (
+  <svg
+    viewBox="0 0 24 24"
+    className="h-[18px] w-[18px] shrink-0"
+    fill="currentColor"
+    aria-hidden
+  >
+    <circle cx="5" cy="12" r="3.25" opacity="0.55" />
+    <circle cx="12" cy="12" r="3.25" />
+    <circle cx="19" cy="12" r="3.25" opacity="0.55" />
+  </svg>
+);
 
 const SidebarLinks: SidebarLinkProps[] = [
   {
     href: '/',
+    section: 'browse',
     messagesKey: 'dashboard',
-    svgIcon: <SparklesIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <SparklesIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/(discover\/?)?$/,
   },
   {
     href: '/discover/movies',
+    section: 'browse',
     messagesKey: 'browsemovies',
-    svgIcon: <FilmIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <FilmIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/discover\/movies$/,
   },
   {
     href: '/discover/tv',
+    section: 'browse',
     messagesKey: 'browsetv',
-    svgIcon: <TvIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <TvIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/discover\/tv$/,
   },
   {
+    href: '/discover/letterboxd',
+    section: 'browse',
+    messagesKey: 'letterboxd',
+    svgIcon: <LetterboxdGlyph />,
+    activeRegExp: /^\/discover\/letterboxd/,
+  },
+  {
     href: '/requests',
+    section: 'manage',
     messagesKey: 'requests',
-    svgIcon: <ClockIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <ClockIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/requests/,
   },
   {
     href: '/blocklist',
+    section: 'manage',
     messagesKey: 'blocklist',
-    svgIcon: <EyeSlashIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <EyeSlashIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/blocklist/,
     requiredPermission: [
       Permission.MANAGE_BLOCKLIST,
@@ -90,8 +118,9 @@ const SidebarLinks: SidebarLinkProps[] = [
   },
   {
     href: '/issues',
+    section: 'manage',
     messagesKey: 'issues',
-    svgIcon: <ExclamationTriangleIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <ExclamationTriangleIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/issues/,
     requiredPermission: [
       Permission.MANAGE_ISSUES,
@@ -102,21 +131,36 @@ const SidebarLinks: SidebarLinkProps[] = [
   },
   {
     href: '/users',
+    section: 'manage',
     messagesKey: 'users',
-    svgIcon: <UsersIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <UsersIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/users/,
     requiredPermission: Permission.MANAGE_USERS,
     dataTestId: 'sidebar-menu-users',
   },
   {
     href: '/settings',
+    section: 'manage',
     messagesKey: 'settings',
-    svgIcon: <CogIcon className="mr-3 h-6 w-6" />,
+    svgIcon: <CogIcon className="h-[18px] w-[18px] shrink-0" />,
     activeRegExp: /^\/settings/,
     requiredPermission: Permission.ADMIN,
     dataTestId: 'sidebar-menu-settings',
   },
 ];
+
+const navItemClass = (active: boolean) =>
+  `group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-400 ${
+    active
+      ? 'bg-white/[0.07] text-gray-50'
+      : 'text-gray-400 hover:bg-white/[0.04] hover:text-gray-100'
+  }`;
+
+const CountBadge = ({ count }: { count: number }) => (
+  <span className="ml-auto rounded bg-indigo-500/15 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-indigo-200">
+    {count}
+  </span>
+);
 
 const Sidebar = ({
   open,
@@ -147,6 +191,63 @@ const Sidebar = ({
     openIssuesCount,
   ]);
 
+  const visibleLinks = SidebarLinks.filter((link) =>
+    link.requiredPermission
+      ? hasPermission(link.requiredPermission, {
+          type: link.permissionType ?? 'and',
+        })
+      : true
+  );
+
+  const renderNav = (variant: 'mobile' | 'desktop') =>
+    (['browse', 'manage'] as const).map((section) => {
+      const links = visibleLinks.filter((l) => l.section === section);
+      if (!links.length) return null;
+      return (
+        <div key={section} className="mb-6">
+          <div className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-[0.14em] text-gray-500">
+            {intl.formatMessage(menuMessages[section])}
+          </div>
+          <div className="space-y-0.5">
+            {links.map((sidebarLink) => {
+              const active = !!router.pathname.match(sidebarLink.activeRegExp);
+              return (
+                <Link
+                  key={`${variant}-${sidebarLink.messagesKey}`}
+                  href={sidebarLink.href}
+                  as={sidebarLink.as}
+                  onClick={variant === 'mobile' ? () => setClosed() : undefined}
+                  className={navItemClass(active)}
+                  aria-current={active ? 'page' : undefined}
+                  data-testid={
+                    variant === 'mobile'
+                      ? `${sidebarLink.dataTestId}-mobile`
+                      : sidebarLink.dataTestId
+                  }
+                >
+                  {active && (
+                    <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-indigo-400" />
+                  )}
+                  {sidebarLink.svgIcon}
+                  {intl.formatMessage(menuMessages[sidebarLink.messagesKey])}
+                  {sidebarLink.messagesKey === 'requests' &&
+                    pendingRequestsCount > 0 &&
+                    hasPermission(Permission.MANAGE_REQUESTS) && (
+                      <CountBadge count={pendingRequestsCount} />
+                    )}
+                  {sidebarLink.messagesKey === 'issues' &&
+                    openIssuesCount > 0 &&
+                    hasPermission(Permission.MANAGE_ISSUES) && (
+                      <CountBadge count={openIssuesCount} />
+                    )}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      );
+    });
+
   return (
     <>
       <div className="lg:hidden">
@@ -154,95 +255,42 @@ const Sidebar = ({
           <div className="fixed inset-0 z-40 flex">
             <Transition.Child
               as="div"
-              enter="transition-opacity ease-linear duration-300"
+              enter="transition-opacity ease-out duration-200"
               enterFrom="opacity-0"
               enterTo="opacity-100"
-              leave="transition-opacity ease-linear duration-300"
+              leave="transition-opacity ease-in duration-150"
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <div className="fixed inset-0">
-                <div className="absolute inset-0 bg-gray-900 opacity-90" />
-              </div>
+              <div className="fixed inset-0 bg-black/70" />
             </Transition.Child>
             <Transition.Child
               as="div"
-              enter="transition-transform ease-in-out duration-300"
+              enter="transition-transform ease-out duration-200"
               enterFrom="-translate-x-full"
               enterTo="translate-x-0"
-              leave="transition-transform ease-in-out duration-300"
+              leave="transition-transform ease-in duration-150"
               leaveFrom="translate-x-0"
               leaveTo="-translate-x-full"
             >
-              <>
-                <div className="sidebar relative flex h-full w-full max-w-xs flex-1 flex-col bg-gray-800">
-                  <div className="sidebar-close-button absolute right-0 -mr-14 p-1">
-                    <button
-                      className="flex h-12 w-12 items-center justify-center rounded-full focus:bg-gray-600 focus:outline-none"
-                      aria-label="Close sidebar"
-                      onClick={() => setClosed()}
-                    >
-                      <XMarkIcon className="h-6 w-6 text-white" />
-                    </button>
-                  </div>
-                  <div
-                    ref={navRef}
-                    className="flex flex-1 flex-col overflow-y-auto pb-8 pt-4 sm:pb-4"
-                  >
-                    <div className="flex flex-shrink-0 items-center px-2">
-                      <span className="w-full px-4 text-xl text-gray-50">
-                        <Link href="/" className="relative block h-24 w-64">
-                          <Image src="/logo_full.svg" alt="Logo" fill />
-                        </Link>
-                      </span>
-                    </div>
-                    <nav className="mt-10 flex-1 space-y-4 px-4">
-                      {SidebarLinks.filter((link) =>
-                        link.requiredPermission
-                          ? hasPermission(link.requiredPermission, {
-                              type: link.permissionType ?? 'and',
-                            })
-                          : true
-                      ).map((sidebarLink) => {
-                        return (
-                          <Link
-                            key={`mobile-${sidebarLink.messagesKey}`}
-                            href={sidebarLink.href}
-                            as={sidebarLink.as}
-                            onClick={() => setClosed()}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                setClosed();
-                              }
-                            }}
-                            role="button"
-                            tabIndex={0}
-                            className={`flex items-center rounded-md px-2 py-2 text-base font-medium leading-6 text-white transition duration-150 ease-in-out focus:outline-none ${
-                              router.pathname.match(sidebarLink.activeRegExp)
-                                ? 'bg-gradient-to-br from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500'
-                                : 'hover:bg-gray-700 focus:bg-gray-700'
-                            } `}
-                            data-testid={`${sidebarLink.dataTestId}-mobile`}
-                          >
-                            {sidebarLink.svgIcon}
-                            {intl.formatMessage(
-                              menuMessages[sidebarLink.messagesKey]
-                            )}
-                          </Link>
-                        );
-                      })}
-                    </nav>
-                    {hasPermission(Permission.ADMIN) && (
-                      <div className="px-2">
-                        <VersionStatus onClick={() => setClosed()} />
-                      </div>
-                    )}
-                  </div>
+              <div
+                ref={navRef}
+                className="sidebar relative flex h-full w-64 flex-col"
+              >
+                <button
+                  className="sidebar-close-button absolute right-3 rounded-md p-1.5 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-none"
+                  aria-label="Close sidebar"
+                  onClick={() => setClosed()}
+                >
+                  <XMarkIcon className="h-5 w-5" />
+                </button>
+                <div className="flex flex-1 flex-col overflow-y-auto px-3 pb-6 pt-16">
+                  <nav className="flex-1">{renderNav('mobile')}</nav>
+                  {hasPermission(Permission.ADMIN) && (
+                    <VersionStatus onClick={() => setClosed()} />
+                  )}
                 </div>
-                <div className="w-14 flex-shrink-0">
-                  {/* <!-- Force sidebar to shrink to fit close icon --> */}
-                </div>
-              </>
+              </div>
             </Transition.Child>
           </div>
         </Transition>
@@ -250,84 +298,9 @@ const Sidebar = ({
 
       <div className="fixed bottom-0 left-0 top-0 z-30 hidden lg:flex lg:flex-shrink-0">
         <div className="sidebar flex w-64 flex-col">
-          <div className="flex h-0 flex-1 flex-col">
-            <div className="flex flex-1 flex-col overflow-y-auto pb-4">
-              <div className="flex flex-shrink-0 items-center">
-                <span className="w-full px-4 py-2 text-2xl text-gray-50">
-                  <Link href="/" className="relative block h-24">
-                    <Image
-                      src="/logo_full.svg"
-                      alt="Logo"
-                      fill
-                      loading="eager"
-                    />
-                  </Link>
-                </span>
-              </div>
-              <nav className="mt-8 flex-1 space-y-4 px-4">
-                {SidebarLinks.filter((link) =>
-                  link.requiredPermission
-                    ? hasPermission(link.requiredPermission, {
-                        type: link.permissionType ?? 'and',
-                      })
-                    : true
-                ).map((sidebarLink) => {
-                  return (
-                    <Link
-                      key={`desktop-${sidebarLink.messagesKey}`}
-                      href={sidebarLink.href}
-                      as={sidebarLink.as}
-                      className={`group flex items-center rounded-md px-2 py-2 text-lg font-medium leading-6 text-white transition duration-150 ease-in-out focus:outline-none ${
-                        router.pathname.match(sidebarLink.activeRegExp)
-                          ? 'bg-gradient-to-br from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500'
-                          : 'hover:bg-gray-700 focus:bg-gray-700'
-                      } `}
-                      data-testid={sidebarLink.dataTestId}
-                    >
-                      {sidebarLink.svgIcon}
-                      {intl.formatMessage(
-                        menuMessages[sidebarLink.messagesKey]
-                      )}
-                      {sidebarLink.messagesKey === 'requests' &&
-                        pendingRequestsCount > 0 &&
-                        hasPermission(Permission.MANAGE_REQUESTS) && (
-                          <div className="ml-auto flex">
-                            <Badge
-                              className={`rounded-md bg-gradient-to-br ${
-                                router.pathname.match(sidebarLink.activeRegExp)
-                                  ? 'border-indigo-600 from-indigo-700 to-purple-700'
-                                  : 'border-indigo-500 from-indigo-600 to-purple-600'
-                              }`}
-                            >
-                              {pendingRequestsCount}
-                            </Badge>
-                          </div>
-                        )}
-                      {sidebarLink.messagesKey === 'issues' &&
-                        openIssuesCount > 0 &&
-                        hasPermission(Permission.MANAGE_ISSUES) && (
-                          <div className="ml-auto flex">
-                            <Badge
-                              className={`rounded-md bg-gradient-to-br ${
-                                router.pathname.match(sidebarLink.activeRegExp)
-                                  ? 'border-indigo-600 from-indigo-700 to-purple-700'
-                                  : 'border-indigo-500 from-indigo-600 to-purple-600'
-                              }`}
-                            >
-                              {openIssuesCount}
-                            </Badge>
-                          </div>
-                        )}
-                    </Link>
-                  );
-                })}
-              </nav>
-              {hasPermission(Permission.ADMIN) && (
-                <div className="px-2">
-                  <VersionStatus />
-                </div>
-              )}
-            </div>
+          <div className="flex flex-1 flex-col overflow-y-auto px-3 pb-4 pt-6">
+            <nav className="flex-1">{renderNav('desktop')}</nav>
+            {hasPermission(Permission.ADMIN) && <VersionStatus />}
           </div>
         </div>
       </div>

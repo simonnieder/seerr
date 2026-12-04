@@ -57,7 +57,7 @@ const UserWarnings: React.FC = () => {
       >
         <ExclamationTriangleIcon className="h-5 w-5 flex-shrink-0" />
         <span className="flex-1 text-left">
-          <span className="font-bold">
+          <span className="font-semibold">
             {intl.formatMessage(messages.profileIncomplete)}
           </span>
           {': '}

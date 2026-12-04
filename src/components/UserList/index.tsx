@@ -652,7 +652,7 @@ const UserList = () => {
           <div className="mb-2 flex flex-grow lg:mb-0 lg:flex-grow-0">
             <button
               type="button"
-              className="inline-flex cursor-pointer items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100"
+              className="inline-flex cursor-pointer items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500"
               onClick={() => {
                 setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
                 updateQueryParams('page', '1');
@@ -801,7 +801,7 @@ const UserList = () => {
                   <div className="ml-4">
                     <Link
                       href={`/users/${user.id}`}
-                      className="text-base font-bold leading-5 transition duration-300 hover:underline"
+                      className="text-base font-semibold leading-5 transition duration-300 hover:text-white"
                       data-testid="user-list-username-link"
                     >
                       {user.username ||
@@ -829,7 +829,7 @@ const UserList = () => {
                 ) ? (
                   <Link
                     href={`/users/${user.id}/requests`}
-                    className="text-sm leading-5 transition duration-300 hover:underline"
+                    className="text-sm leading-5 transition duration-300 hover:text-white"
                   >
                     {user.requestCount}
                   </Link>

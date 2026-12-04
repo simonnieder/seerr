@@ -67,7 +67,7 @@ const SetupLogin: React.FC<LoginWithMediaServerProps> = ({
 
   return (
     <div className="p-4">
-      <div className="mb-2 flex justify-center text-xl font-bold">
+      <div className="mb-2 flex justify-center text-xl font-semibold">
         <FormattedMessage {...messages.signin} />
       </div>
       <div className="mb-2 flex justify-center pb-6 text-sm">

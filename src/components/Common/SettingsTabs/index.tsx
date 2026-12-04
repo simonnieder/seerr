@@ -42,16 +42,18 @@ const SettingsLink = ({
   }
 
   let linkClasses =
-    'px-1 py-4 ml-8 text-sm font-medium leading-5 transition duration-300 border-b-2 border-transparent whitespace-nowrap first:ml-0';
-  let activeLinkColor = 'text-indigo-500 border-indigo-600';
+    'px-1 py-3.5 ml-7 -mb-px text-sm font-medium leading-5 transition-colors duration-150 border-b border-transparent whitespace-nowrap first:ml-0';
+  let activeLinkColor = 'text-gray-50 border-gray-100';
   let inactiveLinkColor =
-    'text-gray-500 border-transparent hover:text-gray-300 hover:border-gray-400 focus:text-gray-300 focus:border-gray-400';
+    'text-gray-500 border-transparent hover:text-gray-200 focus:text-gray-200';
 
   if (tabType === 'button') {
     linkClasses =
-      'px-3 py-2 text-sm font-medium transition duration-300 rounded-md whitespace-nowrap mx-2 my-1';
-    activeLinkColor = 'bg-indigo-700';
-    inactiveLinkColor = 'bg-gray-800 hover:bg-gray-700 focus:bg-gray-700';
+      'px-3 py-1.5 text-sm font-medium transition duration-150 ease-out rounded-md whitespace-nowrap mx-1 my-1 active:scale-[0.97]';
+    activeLinkColor =
+      'bg-white/[0.08] text-gray-50 ring-1 ring-inset ring-white/10';
+    inactiveLinkColor =
+      'text-gray-400 hover:bg-white/[0.04] hover:text-gray-100';
   }
 
   return (
@@ -142,7 +144,7 @@ const SettingsTabs = ({
           </nav>
         </div>
       ) : (
-        <div className="hide-scrollbar hidden overflow-x-scroll border-b border-gray-600 sm:block">
+        <div className="hide-scrollbar hidden overflow-x-scroll border-b border-white/10 sm:block">
           <nav className="flex" data-testid="settings-nav-desktop">
             {settingsRoutes
               .filter(

@@ -8,11 +8,14 @@
     padding: env(safe-area-inset-top) env(safe-area-inset-right)
       calc(4rem + env(safe-area-inset-bottom)) env(safe-area-inset-left);
     scrollbar-width: thin;
-    scrollbar-color: #4b5563 #1f2937;
+    scrollbar-color: #2e2d2b #131312;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html:hover {
-    scrollbar-color: #6b7280 #1f2937;
+    scrollbar-color: #4a4844 #131312;
   }
 
   /* WebKit scrollbar styles */
@@ -21,15 +24,15 @@
   }
 
   html::-webkit-scrollbar-track {
-    background: #1f2937;
+    background: #131312;
   }
 
   html::-webkit-scrollbar-thumb {
-    background-color: #4b5563;
+    background-color: #2e2d2b;
   }
 
   html:hover::-webkit-scrollbar-thumb {
-    background-color: #6b7280;
+    background-color: #4a4844;
   }
 
   @media (min-width: 640px) {
@@ -38,8 +41,12 @@
     }
   }
 
+  ::selection {
+    @apply bg-indigo-500/30 text-white;
+  }
+
   body {
-    @apply bg-gray-900;
+    @apply bg-gray-900 text-gray-200;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -59,10 +66,9 @@
   }
 
   .sidebar {
-    @apply border-r border-gray-700;
+    @apply border-r border-white/[0.06] bg-gray-950;
     padding-top: env(safe-area-inset-top);
     padding-left: env(safe-area-inset-left);
-    background: linear-gradient(180deg, rgba(31, 41, 55, 1) 0%, #131928 100%);
   }
 
   .slideover {
@@ -75,7 +81,7 @@
   }
 
   .server-type-button {
-    @apply rounded-md border border-gray-500 bg-gray-700 px-4 py-2 text-white transition duration-150 ease-in-out hover:bg-gray-500;
+    @apply rounded-md border border-white/10 bg-gray-700 px-4 py-2 text-white transition duration-150 ease-in-out hover:bg-gray-500;
   }
   .jellyfin-server svg {
     @apply h-6 w-6;
@@ -102,7 +108,7 @@
   }
 
   .slider-header {
-    @apply relative mb-4 mt-6 flex;
+    @apply relative mb-3 mt-10 flex items-end;
   }
 
   .service-error-banner {
@@ -110,7 +116,7 @@
   }
 
   .slider-title {
-    @apply inline-flex items-center text-xl font-bold leading-7 text-gray-300 sm:truncate sm:text-2xl sm:leading-9;
+    @apply inline-flex items-center text-lg font-semibold leading-7 tracking-tight text-gray-100 sm:truncate sm:text-xl;
   }
 
   a.slider-title {
@@ -118,7 +124,11 @@
   }
 
   a.slider-title svg {
-    @apply ml-2 h-6 w-6;
+    @apply ml-2 h-4 w-4 text-gray-500 transition-transform duration-200;
+  }
+
+  a.slider-title:hover svg {
+    @apply translate-x-0.5 text-gray-300;
   }
 
   .media-page {
@@ -127,9 +137,13 @@
     padding-top: calc(4rem + env(safe-area-inset-top));
   }
 
+  /* Artwork sits behind the header and dissolves into the page instead of
+     ending in a hard edge. The mask only affects opacity; no colour blend. */
   .media-page-bg-image {
-    @apply absolute inset-0 h-full w-full;
+    @apply absolute inset-x-0 top-0 h-[38rem] w-full overflow-hidden;
     z-index: -10;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
   }
 
   .media-header {
@@ -137,7 +151,7 @@
   }
 
   .media-poster {
-    @apply w-32 overflow-hidden rounded shadow md:w-44 md:rounded-lg md:shadow-2xl xl:mr-4 xl:w-52;
+    @apply w-32 overflow-hidden rounded-md shadow-2xl ring-1 ring-white/10 md:w-44 xl:mr-6 xl:w-52;
   }
 
   .media-status {
@@ -149,11 +163,11 @@
   }
 
   .media-title > h1 {
-    @apply text-2xl font-bold xl:text-4xl;
+    @apply text-3xl font-semibold leading-tight tracking-[-0.02em] xl:text-5xl;
   }
 
   h1 .media-year {
-    @apply text-2xl;
+    @apply text-xl font-normal tracking-normal text-gray-500 xl:text-3xl;
   }
 
   .media-attributes {
@@ -181,15 +195,15 @@
   }
 
   .tagline {
-    @apply mb-4 text-xl italic text-gray-400 lg:text-2xl;
+    @apply mb-5 text-lg text-gray-400 lg:text-xl;
   }
 
   .media-overview h2 {
-    @apply text-xl font-bold text-gray-300 sm:text-2xl;
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-gray-500;
   }
 
   .media-overview p {
-    @apply pt-2 text-sm text-gray-400 sm:text-base;
+    @apply max-w-3xl pt-2 text-[15px] leading-relaxed text-gray-300;
   }
 
   ul.media-crew {
@@ -197,13 +211,17 @@
   }
 
   ul.media-crew > li {
-    @apply col-span-1 flex flex-col font-bold text-gray-300;
+    @apply col-span-1 flex flex-col text-xs font-medium uppercase tracking-wider text-gray-500;
   }
 
   a.crew-name,
   .media-fact-value a,
   .media-fact-value button {
-    @apply font-normal text-gray-400 transition duration-300 hover:text-gray-100 hover:underline;
+    @apply font-normal normal-case tracking-normal text-gray-300 transition duration-150 hover:text-white;
+  }
+
+  ul.media-crew a.crew-name {
+    @apply mt-1 text-sm;
   }
 
   .media-overview-right {
@@ -211,19 +229,19 @@
   }
 
   .media-facts {
-    @apply rounded-lg border border-gray-700 bg-gray-900 text-sm font-bold text-gray-300 shadow;
+    @apply rounded-md border border-white/[0.07] bg-gray-950/60 text-sm text-gray-400 backdrop-blur-sm;
   }
 
   .media-fact {
-    @apply flex justify-between border-b border-gray-700 px-4 py-2 last:border-b-0;
+    @apply flex justify-between border-b border-white/[0.06] px-4 py-2.5 last:border-b-0;
   }
 
   .media-fact-value {
-    @apply ml-2 text-right text-sm font-normal text-gray-400;
+    @apply ml-2 text-right text-sm font-normal text-gray-200;
   }
 
   .media-ratings {
-    @apply flex items-center justify-center space-x-5 border-b border-gray-700 px-4 py-2 font-medium last:border-b-0;
+    @apply flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-b border-white/[0.06] px-4 py-3 font-medium tabular-nums text-gray-200 last:border-b-0;
   }
 
   .media-rating {
@@ -235,7 +253,7 @@
   }
 
   .heading {
-    @apply text-2xl font-bold leading-8 text-gray-100;
+    @apply text-2xl font-semibold leading-8 tracking-tight text-gray-50;
   }
 
   .description {
@@ -275,12 +293,12 @@
   }
 
   .actions {
-    @apply mt-8 border-t border-gray-700 pt-5 text-white;
+    @apply mt-8 border-t border-white/[0.07] pt-5 text-white;
   }
 
   label,
   .group-label {
-    @apply mb-1 block text-sm font-bold leading-5 text-gray-400;
+    @apply mb-1 block text-sm font-medium leading-5 text-gray-300;
   }
 
   label.checkbox-label {
@@ -311,14 +329,14 @@
   }
 
   input[type='checkbox'] {
-    @apply h-6 w-6 rounded-md text-indigo-600 transition duration-150 ease-in-out;
+    @apply h-5 w-5 rounded border-white/10 bg-gray-800 text-indigo-500 transition duration-150 ease-in-out focus:ring-indigo-400 focus:ring-offset-gray-900;
   }
 
   input[type='text'],
   input[type='password'],
   select,
   textarea {
-    @apply block w-full min-w-0 flex-1 rounded-md border border-gray-500 bg-gray-700 text-white transition duration-150 ease-in-out sm:text-sm sm:leading-5;
+    @apply block w-full min-w-0 flex-1 rounded-md border border-white/10 bg-gray-800 text-gray-100 placeholder-gray-500 transition duration-150 ease-in-out focus:border-white/10 focus:ring-0 sm:text-sm sm:leading-5;
   }
 
   input.rounded-l-only,
@@ -346,7 +364,7 @@
   }
 
   button.input-action {
-    @apply relative -ml-px inline-flex items-center border border-gray-500 bg-indigo-600/80 px-3 py-2 text-sm font-medium leading-5 text-white last:rounded-r-md sm:px-3.5;
+    @apply relative -ml-px inline-flex items-center border border-white/10 bg-gray-700 px-3 py-2 text-sm font-medium leading-5 text-gray-100 last:rounded-r-md sm:px-3.5;
   }
 
   button.input-action[disabled] {
@@ -354,7 +372,7 @@
   }
 
   button.input-action:not([disabled]) {
-    @apply transition duration-150 ease-in-out hover:bg-indigo-600 active:bg-gray-100 active:text-gray-700;
+    @apply transition duration-150 ease-in-out hover:bg-gray-600;
   }
 
   .button-md :where(svg),
@@ -375,7 +393,7 @@
   }
 
   .protocol {
-    @apply inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-600 px-3 text-gray-100 sm:text-sm;
+    @apply inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-700 px-3 text-gray-300 sm:text-sm;
   }
 
   .error {
@@ -399,27 +417,27 @@
   }
 
   .react-select-container:has(+ .input-action) .react-select__control {
-    @apply rounded-r-none border border-gray-500 bg-gray-700 text-white hover:border-gray-500;
+    @apply rounded-r-none border border-white/10 bg-gray-800 text-white hover:border-white/20;
   }
 
   .react-select-container .react-select__control {
-    @apply rounded-md border border-gray-500 bg-gray-700 text-white hover:border-gray-500;
+    @apply rounded-md border border-white/10 bg-gray-800 text-white hover:border-white/20;
   }
 
   .react-select-container-dark .react-select__control {
-    @apply border border-gray-700 bg-gray-800;
+    @apply border border-white/[0.07] bg-gray-800;
   }
 
   .react-select-container .react-select__control--is-focused {
-    @apply rounded-md border border-gray-500 bg-gray-700 text-white shadow;
+    @apply rounded-md border border-white/10 bg-gray-800 text-white shadow-none;
   }
 
   .react-select-container-dark .react-select__control--is-focused {
-    @apply border-gray-600 bg-gray-800;
+    @apply border-white/10 bg-gray-800;
   }
 
   .react-select-container .react-select__menu {
-    @apply bg-gray-700 text-gray-300;
+    @apply border border-white/10 bg-gray-800 text-gray-300 shadow-2xl;
   }
 
   .react-select-container-dark .react-select__menu {
@@ -427,7 +445,7 @@
   }
 
   .react-select-container .react-select__option--is-focused {
-    @apply bg-gray-600 text-white;
+    @apply bg-white/[0.06] text-white;
   }
 
   .react-select-container-dark .react-select__option--is-focused {
@@ -447,7 +465,7 @@
   }
 
   .react-select-container .react-select__multi-value {
-    @apply rounded-md border border-gray-500 bg-gray-800;
+    @apply rounded border border-white/10 bg-gray-700;
   }
 
   .react-select-container .react-select__multi-value__label {
@@ -500,7 +518,7 @@
   }
 
   input[type='range']::-webkit-slider-thumb {
-    @apply rounded-full border-0 bg-indigo-500;
+    @apply rounded-full border-2 border-gray-900 bg-gray-100;
     pointer-events: all;
     width: 16px;
     height: 16px;
@@ -508,7 +526,7 @@
   }
 
   input[type='range']::-moz-range-thumb {
-    @apply rounded-full border-0 bg-indigo-500;
+    @apply rounded-full border-2 border-gray-900 bg-gray-100;
     pointer-events: all;
     width: 16px;
     height: 16px;
@@ -554,7 +572,7 @@
   }
 
   .text-overseerr {
-    @apply bg-gradient-to-br from-indigo-400 to-purple-400 bg-clip-text text-transparent;
+    @apply text-indigo-300;
   }
 
   @media all and (display-mode: browser) {

@@ -4,7 +4,7 @@ import Slider from '@app/components/Slider';
 import TitleCard from '@app/components/TitleCard';
 import useSettings from '@app/hooks/useSettings';
 import { useUser } from '@app/hooks/useUser';
-import { ArrowRightCircleIcon } from '@heroicons/react/24/outline';
+import { ArrowRightIcon } from '@heroicons/react/20/solid';
 import { MediaStatus } from '@server/constants/media';
 import { Permission } from '@server/lib/permissions';
 import type {
@@ -130,6 +130,7 @@ const MediaSlider = ({
               summary={title.overview}
               title={title.title}
               userScore={title.voteAverage}
+              letterboxdRating={title.letterboxdRating}
               year={title.releaseDate}
               mediaType={title.mediaType}
               inProgress={(title.mediaInfo?.downloadStatus ?? []).length > 0}
@@ -181,7 +182,7 @@ const MediaSlider = ({
         {linkUrl ? (
           <Link href={linkUrl} className="slider-title min-w-0 pr-16">
             <span className="truncate">{title}</span>
-            <ArrowRightCircleIcon />
+            <ArrowRightIcon />
           </Link>
         ) : (
           <div className="slider-title">

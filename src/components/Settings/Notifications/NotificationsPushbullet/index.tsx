@@ -163,7 +163,7 @@ const NotificationsPushbullet = () => {
                     PushbulletSettingsLink: (msg: React.ReactNode) => (
                       <a
                         href="https://www.pushbullet.com/#settings/account"
-                        className="text-white transition duration-300 hover:underline"
+                        className="text-white transition duration-300 hover:text-white"
                         target="_blank"
                         rel="noreferrer"
                       >

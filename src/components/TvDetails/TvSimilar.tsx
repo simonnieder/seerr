@@ -39,7 +39,7 @@ const TvSimilar = () => {
       <div className="mb-5 mt-1">
         <Header
           subtext={
-            <Link href={`/tv/${tvData?.id}`} className="hover:underline">
+            <Link href={`/tv/${tvData?.id}`} className="hover:text-white">
               {tvData?.name}
             </Link>
           }

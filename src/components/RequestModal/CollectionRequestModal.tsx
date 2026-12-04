@@ -313,7 +313,7 @@ const CollectionRequestModal = ({
       <div className="flex flex-col">
         <div className="-mx-4 sm:mx-0">
           <div className="inline-block min-w-full py-2 align-middle">
-            <div className="overflow-hidden border border-gray-700 backdrop-blur sm:rounded-lg">
+            <div className="overflow-hidden border border-white/[0.07] backdrop-blur sm:rounded-md">
               <table className="min-w-full">
                 <thead>
                   <tr>
@@ -357,7 +357,7 @@ const CollectionRequestModal = ({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-700">
+                <tbody className="divide-y divide-white/[0.06]">
                   {data?.parts
                     .filter((part) => {
                       if (!blocklistVisibility)
@@ -467,7 +467,7 @@ const CollectionRequestModal = ({
                               <div className="text-xs font-medium">
                                 {part.releaseDate?.slice(0, 4)}
                               </div>
-                              <div className="text-base font-bold">
+                              <div className="text-base font-semibold">
                                 {part.title}
                               </div>
                             </div>

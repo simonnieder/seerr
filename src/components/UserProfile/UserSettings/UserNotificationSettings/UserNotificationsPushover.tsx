@@ -145,7 +145,7 @@ const UserPushoverSettings = () => {
                     ApplicationRegistrationLink: (msg: React.ReactNode) => (
                       <a
                         href="https://pushover.net/api#registration"
-                        className="text-white transition duration-300 hover:underline"
+                        className="text-white transition duration-300 hover:text-white"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -180,7 +180,7 @@ const UserPushoverSettings = () => {
                     UsersGroupsLink: (msg: React.ReactNode) => (
                       <a
                         href="https://pushover.net/api#identifiers"
-                        className="text-white transition duration-300 hover:underline"
+                        className="text-white transition duration-300 hover:text-white"
                         target="_blank"
                         rel="noreferrer"
                       >

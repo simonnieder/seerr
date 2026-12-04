@@ -230,7 +230,7 @@ const SettingsLogs = () => {
                     {intl.formatMessage(messages.extraData)}
                   </div>
                   <div className="col-span-2 mb-1 text-sm font-medium leading-5 text-gray-400 sm:mt-2">
-                    <code className="block max-h-64 w-full overflow-auto whitespace-pre bg-gray-800 px-6 py-4 ring-1 ring-gray-700">
+                    <code className="block max-h-64 w-full overflow-auto whitespace-pre bg-gray-800 px-6 py-4 ring-1 ring-white/[0.07]">
                       {JSON.stringify(activeLog.log?.data, null, ' ')}
                     </code>
                   </div>
@@ -254,8 +254,8 @@ const SettingsLogs = () => {
         </p>
         <div className="mt-2 flex flex-grow flex-col sm:flex-grow-0 sm:flex-row sm:justify-end">
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 md:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
-              <MagnifyingGlassIcon className="h-6 w-6" />
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+              <MagnifyingGlassIcon className="h-4 w-4" />
             </span>
             <input
               type="text"
@@ -278,8 +278,8 @@ const SettingsLogs = () => {
               </span>
             </Button>
             <div className="flex flex-grow">
-              <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
-                <FunnelIcon className="h-6 w-6" />
+              <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+                <FunnelIcon className="h-4 w-4" />
               </span>
               <select
                 id="filter"

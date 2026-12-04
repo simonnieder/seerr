@@ -34,13 +34,8 @@ const ImageFader: ForwardRefRenderFunction<HTMLDivElement, ImageFaderProps> = (
     };
   }, [backgroundImages, rotationSpeed]);
 
-  let gradient =
-    'linear-gradient(180deg, rgba(45, 55, 72, 0.47) 0%, #1A202E 100%)';
-
-  if (isDarker) {
-    gradient =
-      'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)';
-  }
+  // Flat scrim: keeps the artwork as quiet texture behind the content.
+  const scrim = isDarker ? 'rgba(19, 19, 18, 0.86)' : 'rgba(29, 28, 27, 0.8)';
 
   let overrides = {};
 
@@ -71,7 +66,7 @@ const ImageFader: ForwardRefRenderFunction<HTMLDivElement, ImageFaderProps> = (
           />
           <div
             className="absolute inset-0"
-            style={{ backgroundImage: gradient }}
+            style={{ backgroundColor: scrim }}
           />
         </div>
       ))}

@@ -282,6 +282,14 @@ const CreateSlider = ({ onCreate, slider }: CreateSliderProps) => {
       dataPlaceholderText: intl.formatMessage(messages.providetmdbsearch),
     },
     {
+      type: DiscoverSliderType.LETTERBOXD_LIST,
+      title: intl.formatMessage(sliderTitles.letterboxdlist),
+      dataUrl: '/api/v1/discover/letterboxd',
+      params: 'list=$value',
+      titlePlaceholderText: intl.formatMessage(messages.slidernameplaceholder),
+      dataPlaceholderText: 'Username, or letterboxd.com list URL',
+    },
+    {
       type: DiscoverSliderType.TMDB_MOVIE_STREAMING_SERVICES,
       title: intl.formatMessage(sliderTitles.tmdbmoviestreamingservices),
       dataUrl: '/api/v1/discover/movies',

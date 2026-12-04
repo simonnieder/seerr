@@ -44,10 +44,10 @@ const DeviceItem = ({
   const parsedUserAgent = UAParser(device.userAgent);
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-xl bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-gray-700 xl:h-28 xl:flex-row">
+    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-md bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-white/[0.07] xl:h-28 xl:flex-row">
       <div className="relative flex w-full flex-col justify-between overflow-hidden sm:flex-row">
         <div className="relative z-10 flex w-full items-center overflow-hidden pl-4 pr-4 sm:pr-0 xl:w-7/12 2xl:w-2/3">
-          <div className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-105">
+          <div className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-[1.02]">
             {parsedUserAgent.device.type === 'mobile' ? (
               <DevicePhoneMobileIcon />
             ) : (
@@ -64,7 +64,7 @@ const DeviceItem = ({
                   })
                 : 'N/A'}
             </div>
-            <div className="mr-2 min-w-0 truncate text-lg font-bold text-white hover:underline xl:text-xl">
+            <div className="mr-2 min-w-0 truncate text-lg font-semibold text-white hover:text-white xl:text-xl">
               {device.userAgent && parsedUserAgent.device.model
                 ? parsedUserAgent.device.model
                 : intl.formatMessage(messages.unknown)}

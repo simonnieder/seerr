@@ -56,7 +56,7 @@ const ErrorCard = ({ id, tmdbId, tvdbId, type, canExpand }: ErrorCardProps) => {
       data-testid="title-card"
     >
       <div
-        className="relative transform-gpu cursor-default overflow-hidden rounded-xl bg-gray-800 bg-cover shadow outline-none ring-1 ring-gray-700 transition duration-300"
+        className="relative transform-gpu cursor-default overflow-hidden rounded-md bg-gray-800 bg-cover shadow outline-none ring-1 ring-white/[0.07] transition duration-300"
         style={{
           paddingBottom: '150%',
         }}
@@ -84,7 +84,7 @@ const ErrorCard = ({ id, tmdbId, tvdbId, type, canExpand }: ErrorCardProps) => {
           <div className="flex h-full w-full items-end">
             <div className="px-2 pb-11 text-white">
               <h1
-                className="whitespace-normal text-xl font-bold leading-tight"
+                className="whitespace-normal text-xl font-semibold leading-tight"
                 style={{
                   WebkitLineClamp: 3,
                   display: '-webkit-box',
@@ -113,14 +113,14 @@ const ErrorCard = ({ id, tmdbId, tvdbId, type, canExpand }: ErrorCardProps) => {
                 }}
               >
                 <div className="flex items-center">
-                  <span className="mr-2 font-bold text-gray-400">
+                  <span className="mr-2 font-semibold text-gray-400">
                     {intl.formatMessage(messages.tmdbid)}
                   </span>
                   {tmdbId}
                 </div>
                 {!!tvdbId && (
                   <div className="mt-2 flex items-center sm:mt-1">
-                    <span className="mr-2 font-bold text-gray-400">
+                    <span className="mr-2 font-semibold text-gray-400">
                       {intl.formatMessage(messages.tvdbid)}
                     </span>
                     {tvdbId}

@@ -38,7 +38,7 @@ import { refreshIntervalHelper } from '@app/utils/refreshIntervalHelper';
 import { Disclosure, Transition } from '@headlessui/react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import {
-  ArrowRightCircleIcon,
+  ArrowRightIcon,
   CogIcon,
   ExclamationTriangleIcon,
   EyeSlashIcon,
@@ -242,7 +242,9 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
   )?.rating;
   if (contentRating) {
     seriesAttributes.push(
-      <span className="rounded-md border p-0.5 py-0">{contentRating}</span>
+      <span className="rounded-sm px-1 py-px text-[11px] font-medium tracking-wide text-gray-300 ring-1 ring-inset ring-white/20">
+        {contentRating}
+      </span>
     );
   }
 
@@ -264,7 +266,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
           <Link
             href={`/discover/tv?genre=${g.id}`}
             key={`genre-${g.id}`}
-            className="hover:underline"
+            className="hover:text-white"
           >
             {g.name}
           </Link>
@@ -489,8 +491,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)',
+              backgroundColor: 'rgba(19, 19, 18, 0.72)',
             }}
           />
         </div>
@@ -592,7 +593,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
             {data.name}{' '}
             {data.firstAirDate && (
               <span className="media-year">
-                ({data.firstAirDate.slice(0, 4)})
+                {data.firstAirDate.slice(0, 4)}
               </span>
             )}
           </h1>
@@ -603,7 +604,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
                 .reduce((prev, curr) => (
                   <Fragment key={`${prev.key}-${curr.key}`}>
                     {prev}
-                    <span>|</span>
+                    <span className="text-gray-500">·</span>
                     {curr}
                   </Fragment>
                 ))}
@@ -767,10 +768,10 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
               <div className="mt-4 flex justify-end">
                 <Link
                   href={`/tv/${data.id}/crew`}
-                  className="flex items-center text-gray-400 transition duration-300 hover:text-gray-100"
+                  className="group flex items-center gap-1 text-sm text-gray-500 transition-colors duration-150 hover:text-gray-100"
                 >
                   <span>{intl.formatMessage(messages.viewfullcrew)}</span>
-                  <ArrowRightCircleIcon className="ml-1.5 inline-block h-5 w-5" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </>
@@ -855,7 +856,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
                     {({ open }) => (
                       <>
                         <Disclosure.Button
-                          className={`mt-2 flex w-full items-center justify-between space-x-2 border-gray-700 bg-gray-800 px-4 py-2 text-gray-200 ${
+                          className={`mt-2 flex w-full items-center justify-between space-x-2 border-white/[0.07] bg-gray-800 px-4 py-2 text-gray-200 ${
                             open
                               ? 'rounded-t-md border-l border-r border-t'
                               : 'rounded-md border'
@@ -1080,7 +1081,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
                           // Not sure why this transition is adding a margin without this here
                           style={{ margin: '0px' }}
                         >
-                          <Disclosure.Panel className="w-full rounded-b-md border-b border-l border-r border-gray-700 px-4 pb-2">
+                          <Disclosure.Panel className="w-full rounded-b-md border-b border-l border-r border-white/[0.07] px-4 pb-2">
                             <Season
                               tvId={data.id}
                               seasonNumber={season.seasonNumber}
@@ -1335,7 +1336,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
               className="slider-title"
             >
               <span>{intl.formatMessage(messages.cast)}</span>
-              <ArrowRightCircleIcon />
+              <ArrowRightIcon />
             </Link>
           </div>
           <Slider

@@ -90,6 +90,7 @@ const ListView = ({
                     summary={title.overview}
                     title={title.title}
                     userScore={title.voteAverage}
+                    letterboxdRating={title.letterboxdRating}
                     year={title.releaseDate}
                     mediaType={title.mediaType}
                     inProgress={

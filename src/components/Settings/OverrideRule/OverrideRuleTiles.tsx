@@ -140,7 +140,7 @@ const OverrideRuleTiles = ({
   return (
     <>
       {rules.map((rule) => (
-        <li className="flex h-full flex-col rounded-lg bg-gray-800 text-left shadow ring-1 ring-gray-500">
+        <li className="flex h-full flex-col rounded-md bg-gray-800 text-left shadow ring-1 ring-white/20">
           <div className="flex w-full flex-1 items-center justify-between space-x-6 p-6">
             <div className="flex-1 truncate">
               <span className="text-lg">
@@ -148,7 +148,7 @@ const OverrideRuleTiles = ({
               </span>
               {rule.users && (
                 <p className="truncate text-sm leading-5 text-gray-300">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.users)}
                   </span>
                   <div className="inline-flex gap-2">
@@ -167,7 +167,7 @@ const OverrideRuleTiles = ({
               )}
               {rule.genre && (
                 <p className="truncate text-sm leading-5 text-gray-300">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.genre)}
                   </span>
                   <div className="inline-flex gap-2">
@@ -181,7 +181,7 @@ const OverrideRuleTiles = ({
               )}
               {rule.language && (
                 <p className="truncate text-sm leading-5 text-gray-300">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.language)}
                   </span>
                   <div className="inline-flex gap-2">
@@ -205,7 +205,7 @@ const OverrideRuleTiles = ({
               )}
               {rule.keywords && (
                 <p className="truncate text-sm leading-5 text-gray-300">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.keywords)}
                   </span>
                   <div className="inline-flex gap-2">
@@ -228,7 +228,7 @@ const OverrideRuleTiles = ({
               </span>
               {rule.profileId && (
                 <p className="runcate text-sm leading-5 text-gray-300">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.qualityprofile)}
                   </span>
                   {testResponses
@@ -244,7 +244,7 @@ const OverrideRuleTiles = ({
               )}
               {rule.rootFolder && (
                 <p className="truncate text-sm leading-5 text-gray-300">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.rootfolder)}
                   </span>
                   {rule.rootFolder}
@@ -252,7 +252,7 @@ const OverrideRuleTiles = ({
               )}
               {rule.tags && rule.tags.length > 0 && (
                 <p className="truncate text-sm leading-5 text-gray-300">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.tags)}
                   </span>
                   <div className="inline-flex gap-2">
@@ -275,12 +275,12 @@ const OverrideRuleTiles = ({
               )}
             </div>
           </div>
-          <div className="border-t border-gray-500">
+          <div className="border-t border-white/10">
             <div className="-mt-px flex">
-              <div className="flex w-0 flex-1 border-r border-gray-500">
+              <div className="flex w-0 flex-1 border-r border-white/10">
                 <button
                   onClick={() => setOverrideRuleModal({ open: true, rule })}
-                  className="focus:ring-blue relative -mr-px inline-flex w-0 flex-1 items-center justify-center rounded-bl-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-gray-500 focus:outline-none"
+                  className="focus:ring-blue relative -mr-px inline-flex w-0 flex-1 items-center justify-center rounded-bl-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-white/10 focus:outline-none"
                 >
                   <PencilIcon className="mr-2 h-5 w-5" />
                   <span>{intl.formatMessage(globalMessages.edit)}</span>
@@ -292,7 +292,7 @@ const OverrideRuleTiles = ({
                     await axios.delete(`/api/v1/overrideRule/${rule.id}`);
                     revalidate();
                   }}
-                  className="focus:ring-blue relative inline-flex w-0 flex-1 items-center justify-center rounded-br-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-gray-500 focus:outline-none"
+                  className="focus:ring-blue relative inline-flex w-0 flex-1 items-center justify-center rounded-br-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-white/10 focus:outline-none"
                 >
                   <TrashIcon className="mr-2 h-5 w-5" />
                   <span>{intl.formatMessage(globalMessages.delete)}</span>

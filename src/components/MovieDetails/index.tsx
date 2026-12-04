@@ -33,7 +33,7 @@ import { sortCrewPriority } from '@app/utils/creditHelpers';
 import defineMessages from '@app/utils/defineMessages';
 import { refreshIntervalHelper } from '@app/utils/refreshIntervalHelper';
 import {
-  ArrowRightCircleIcon,
+  ArrowRightIcon,
   CloudIcon,
   CogIcon,
   ExclamationTriangleIcon,
@@ -260,7 +260,9 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
   const certification = releases?.find((r) => r.certification)?.certification;
   if (certification) {
     movieAttributes.push(
-      <span className="rounded-md border p-0.5 py-0">{certification}</span>
+      <span className="rounded-sm px-1 py-px text-[11px] font-medium tracking-wide text-gray-300 ring-1 ring-inset ring-white/20">
+        {certification}
+      </span>
     );
   }
 
@@ -277,7 +279,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
           <Link
             href={`/discover/movies?genre=${g.id}`}
             key={`genre-${g.id}`}
-            className="hover:underline"
+            className="hover:text-white"
           >
             {g.name}
           </Link>
@@ -455,8 +457,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)',
+              backgroundColor: 'rgba(19, 19, 18, 0.72)',
             }}
           />
         </div>
@@ -547,9 +548,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
           <h1 data-testid="media-title">
             {data.title}{' '}
             {data.releaseDate && (
-              <span className="media-year">
-                ({data.releaseDate.slice(0, 4)})
-              </span>
+              <span className="media-year">{data.releaseDate.slice(0, 4)}</span>
             )}
           </h1>
           <span className="media-attributes">
@@ -559,7 +558,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
                 .reduce((prev, curr) => (
                   <Fragment key={`${prev.key}-${curr.key}`}>
                     {prev}
-                    <span>|</span>
+                    <span className="text-gray-500">·</span>
                     {curr}
                   </Fragment>
                 ))}
@@ -712,10 +711,10 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
               <div className="mt-4 flex justify-end">
                 <Link
                   href={`/movie/${data.id}/crew`}
-                  className="flex items-center text-gray-400 transition duration-300 hover:text-gray-100"
+                  className="group flex items-center gap-1 text-sm text-gray-500 transition-colors duration-150 hover:text-gray-100"
                 >
                   <span>{intl.formatMessage(messages.viewfullcrew)}</span>
-                  <ArrowRightCircleIcon className="ml-1.5 inline-block h-5 w-5" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </>
@@ -738,7 +737,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
           {data.collection && (
             <div className="mb-6">
               <Link href={`/collection/${data.collection.id}`}>
-                <div className="group relative z-0 scale-100 transform-gpu cursor-pointer overflow-hidden rounded-lg bg-gray-800 bg-cover bg-center shadow-md ring-1 ring-gray-700 transition duration-300 hover:scale-105 hover:ring-gray-500">
+                <div className="group relative z-0 scale-100 transform-gpu cursor-pointer overflow-hidden rounded-md bg-gray-800 bg-cover bg-center shadow-md ring-1 ring-white/[0.07] transition duration-300 hover:scale-[1.02] hover:ring-white/20">
                   <div className="absolute inset-0 z-0">
                     <CachedImage
                       type="tmdb"
@@ -754,8 +753,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
                     <div
                       className="absolute inset-0"
                       style={{
-                        backgroundImage:
-                          'linear-gradient(180deg, rgba(31, 41, 55, 0.47) 0%, rgba(31, 41, 55, 0.80) 100%)',
+                        backgroundColor: 'rgba(29, 28, 27, 0.9)',
                       }}
                     />
                   </div>
@@ -775,8 +773,32 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
                 typeof ratingData?.rt?.criticsScore === 'number') ||
               (ratingData?.rt?.audienceRating &&
                 !!ratingData?.rt?.audienceScore) ||
-              ratingData?.imdb?.criticsScore) && (
+              ratingData?.imdb?.criticsScore ||
+              ratingData?.letterboxd?.rating) && (
               <div className="media-ratings">
+                {ratingData?.letterboxd?.rating && (
+                  <Tooltip
+                    content={`Letterboxd · ${intl.formatNumber(
+                      ratingData.letterboxd.ratingCount ?? 0
+                    )} ratings`}
+                  >
+                    <a
+                      href={ratingData.letterboxd.url}
+                      className="media-rating"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span className="flex items-center gap-[3px]" aria-hidden>
+                        <span className="h-2 w-2 rounded-full bg-[#ff8000]" />
+                        <span className="h-2 w-2 rounded-full bg-[#00e054]" />
+                        <span className="h-2 w-2 rounded-full bg-[#40bcf4]" />
+                      </span>
+                      <span className="pl-1 text-gray-50">
+                        {ratingData.letterboxd.rating.toFixed(2)}
+                      </span>
+                    </a>
+                  </Tooltip>
+                )}
                 {ratingData?.rt?.criticsRating &&
                   typeof ratingData?.rt?.criticsScore === 'number' && (
                     <Tooltip
@@ -1115,7 +1137,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
               className="slider-title"
             >
               <span>{intl.formatMessage(messages.cast)}</span>
-              <ArrowRightCircleIcon />
+              <ArrowRightIcon />
             </Link>
           </div>
           <Slider

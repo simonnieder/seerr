@@ -258,7 +258,7 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
           <Link
             href={`/discover/movies/genre/${genreId}`}
             key={`genre-${genreId}`}
-            className="hover:underline"
+            className="hover:text-white"
           >
             {genres.find((g) => g.id === genreId)?.name}
           </Link>
@@ -294,8 +294,7 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)',
+              backgroundColor: 'rgba(19, 19, 18, 0.72)',
             }}
           />
         </div>
@@ -380,7 +379,7 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
                 .reduce((prev, curr) => (
                   <Fragment key={`${prev.key}-${curr.key}`}>
                     {prev}
-                    <span>|</span>
+                    <span className="text-gray-500">·</span>
                     {curr}
                   </Fragment>
                 ))}

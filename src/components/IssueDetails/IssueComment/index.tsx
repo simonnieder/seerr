@@ -91,13 +91,13 @@ const IssueComment = ({
           type="avatar"
           src={comment.user.avatar}
           alt=""
-          className="h-10 w-10 scale-100 transform-gpu rounded-full object-cover ring-1 ring-gray-500 transition duration-300 hover:scale-105"
+          className="h-10 w-10 scale-100 transform-gpu rounded-full object-cover ring-1 ring-white/20 transition duration-300 hover:scale-[1.02]"
           width={40}
           height={40}
         />
       </Link>
       <div className="relative flex-1">
-        <div className="w-full rounded-md shadow ring-1 ring-gray-500">
+        <div className="w-full rounded-md shadow ring-1 ring-white/20">
           {(isActiveUser || hasPermission(Permission.MANAGE_ISSUES)) && (
             <Menu
               as="div"
@@ -168,7 +168,7 @@ const IssueComment = ({
             </Menu>
           )}
           <div
-            className={`absolute top-3 z-10 h-3 w-3 rotate-45 bg-gray-800 shadow ring-1 ring-gray-500 ${
+            className={`absolute top-3 z-10 h-3 w-3 rotate-45 bg-gray-800 shadow ring-1 ring-white/20 ${
               isReversed ? '-left-1' : '-right-1'
             }`}
           />
@@ -249,7 +249,7 @@ const IssueComment = ({
                     href={
                       isActiveUser ? '/profile' : `/users/${comment.user.id}`
                     }
-                    className="font-semibold text-gray-100 transition duration-300 hover:text-white hover:underline"
+                    className="font-semibold text-gray-100 transition duration-300 hover:text-white"
                   >
                     {comment.user.displayName}
                   </Link>

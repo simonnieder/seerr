@@ -185,7 +185,7 @@ const PlexImportModal = ({ onCancel, onComplete }: PlexImportProps) => {
           <div className="flex flex-col">
             <div className="-mx-4 sm:mx-0">
               <div className="inline-block min-w-full py-2 align-middle">
-                <div className="overflow-hidden shadow sm:rounded-lg">
+                <div className="overflow-hidden shadow sm:rounded-md">
                   <table className="min-w-full">
                     <thead>
                       <tr>
@@ -221,7 +221,7 @@ const PlexImportModal = ({ onCancel, onComplete }: PlexImportProps) => {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-700 bg-gray-600">
+                    <tbody className="divide-y divide-white/[0.06] bg-gray-600">
                       {data?.map((user) => (
                         <tr key={`user-${user.id}`}>
                           <td className="whitespace-nowrap px-4 py-4 text-sm font-medium leading-5 text-gray-100">
@@ -265,7 +265,7 @@ const PlexImportModal = ({ onCancel, onComplete }: PlexImportProps) => {
                                 height={40}
                               />
                               <div className="ml-4">
-                                <div className="text-base font-bold leading-5">
+                                <div className="text-base font-semibold leading-5">
                                   {user.username}
                                 </div>
                                 {user.username &&

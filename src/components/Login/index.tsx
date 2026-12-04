@@ -16,7 +16,6 @@ import { XCircleIcon } from '@heroicons/react/24/solid';
 import { MediaServerType } from '@server/constants/server';
 import axios from 'axios';
 import { useRouter } from 'next/dist/client/router';
-import Image from 'next/image';
 import { useEffect, useRef, useState, type JSX } from 'react';
 import { useIntl } from 'react-intl';
 import { CSSTransition, SwitchTransition } from 'react-transition-group';
@@ -127,13 +126,7 @@ const Login = () => {
             className="flex-1 bg-transparent"
             onClick={() => setMediaServerLogin(false)}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/os_icon.svg"
-              alt={settings.currentSettings.applicationTitle}
-              className="mr-2 h-5"
-            />
-            <span>{settings.currentSettings.applicationTitle}</span>
+            <span>Local account</span>
           </Button>
         ) : (
           <Button
@@ -162,15 +155,10 @@ const Login = () => {
       <div className="absolute right-4 top-4 z-50">
         <LanguagePicker />
       </div>
-      <div className="relative z-40 mt-10 flex flex-col items-center px-4 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="relative h-48 w-full max-w-full">
-          <Image src="/logo_stacked.svg" alt="Logo" fill />
-        </div>
-      </div>
-      <div className="relative z-50 mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+      <div className="relative z-50 mt-[18vh] px-4 sm:mx-auto sm:w-full sm:max-w-md sm:px-0">
         <div
-          className="bg-gray-800/50 shadow sm:rounded-lg"
-          style={{ backdropFilter: 'blur(5px)' }}
+          className="rounded-lg bg-gray-900/85 shadow-2xl shadow-black/60 ring-1 ring-white/[0.08]"
+          style={{ backdropFilter: 'blur(16px)' }}
         >
           <>
             <Transition
@@ -234,14 +222,14 @@ const Login = () => {
               {additionalLoginOptions.length > 0 &&
                 (loginFormVisible ? (
                   <div className="flex items-center py-5">
-                    <div className="flex-grow border-t border-gray-600" />
+                    <div className="flex-grow border-t border-white/10" />
                     <span className="mx-2 flex-shrink text-sm text-gray-400">
                       {intl.formatMessage(messages.orsigninwith)}
                     </span>
-                    <div className="flex-grow border-t border-gray-600" />
+                    <div className="flex-grow border-t border-white/10" />
                   </div>
                 ) : (
-                  <h2 className="mb-6 text-center text-lg font-bold text-neutral-200">
+                  <h2 className="mb-6 text-center text-lg font-semibold text-neutral-200">
                     {intl.formatMessage(messages.signinheader)}
                   </h2>
                 ))}

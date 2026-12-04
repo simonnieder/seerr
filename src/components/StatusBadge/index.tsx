@@ -125,7 +125,7 @@ const StatusBadge = ({
         {downloadItem.map((status, index) => (
           <li
             key={`dl-status-${status.externalId}-${index}`}
-            className="border-b border-gray-700 last:border-b-0"
+            className="border-b border-white/[0.07] last:border-b-0"
           >
             <DownloadBlock
               downloadItem={status}

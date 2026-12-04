@@ -18,21 +18,23 @@ type AvailableColors =
   | 'yellow'
   | 'pink';
 
+// Every genre/studio backdrop uses the same neutral duotone so artwork reads
+// as texture rather than competing colour.
 export const colorTones: Record<AvailableColors, [string, string]> = {
-  red: ['991B1B', 'FCA5A5'],
-  darkred: ['1F2937', 'F87171'],
-  blue: ['032541', '01b4e4'],
-  lightblue: ['1F2937', '60A5FA'],
-  darkblue: ['1F2937', '2864d2'],
-  orange: ['92400E', 'FCD34D'],
-  lightgreen: ['065F46', '6EE7B7'],
-  green: ['087d29', '21cb51'],
-  purple: ['5B21B6', 'C4B5FD'],
-  yellow: ['777e0d', 'e4ed55'],
-  darkorange: ['552c01', 'd47c1d'],
-  black: ['1F2937', 'D1D5DB'],
-  pink: ['9D174D', 'F9A8D4'],
-  darkpurple: ['480c8b', 'a96bef'],
+  red: ['131312', 'b9b5ae'],
+  darkred: ['131312', 'b9b5ae'],
+  blue: ['131312', 'b9b5ae'],
+  lightblue: ['131312', 'b9b5ae'],
+  darkblue: ['131312', 'b9b5ae'],
+  orange: ['131312', 'b9b5ae'],
+  lightgreen: ['131312', 'b9b5ae'],
+  green: ['131312', 'b9b5ae'],
+  purple: ['131312', 'b9b5ae'],
+  yellow: ['131312', 'b9b5ae'],
+  darkorange: ['131312', 'b9b5ae'],
+  black: ['131312', 'b9b5ae'],
+  pink: ['131312', 'b9b5ae'],
+  darkpurple: ['131312', 'b9b5ae'],
 };
 
 export const genreColorMap: Record<number, [string, string]> = {
@@ -88,6 +90,7 @@ export const sliderTitles = defineMessages('components.Discover', {
   tmdbsearch: 'TMDB Search',
   tmdbmoviestreamingservices: 'TMDB Movie Streaming Services',
   tmdbtvstreamingservices: 'TMDB TV Streaming Services',
+  letterboxdlist: 'Letterboxd Watchlist or List',
 });
 
 export const QueryFilterOptions = z.object({
@@ -107,6 +110,8 @@ export const QueryFilterOptions = z.object({
   voteAverageLte: z.string().optional(),
   voteCountLte: z.string().optional(),
   voteCountGte: z.string().optional(),
+  letterboxdGte: z.string().optional(),
+  letterboxdLte: z.string().optional(),
   watchRegion: z.string().optional(),
   watchProviders: z.string().optional(),
   status: z.string().optional(),
@@ -194,6 +199,14 @@ export const prepareFilterValues = (
     filterValues.voteCountLte = values.voteCountLte;
   }
 
+  if (values.letterboxdGte) {
+    filterValues.letterboxdGte = values.letterboxdGte;
+  }
+
+  if (values.letterboxdLte) {
+    filterValues.letterboxdLte = values.letterboxdLte;
+  }
+
   if (values.watchProviders) {
     filterValues.watchProviders = values.watchProviders;
   }
@@ -237,6 +250,12 @@ export const countActiveFilters = (filterValues: FilterOptions): number => {
     totalCount += 1;
     delete clonedFilters.voteAverageGte;
     delete clonedFilters.voteAverageLte;
+  }
+
+  if (clonedFilters.letterboxdGte || filterValues.letterboxdLte) {
+    totalCount += 1;
+    delete clonedFilters.letterboxdGte;
+    delete clonedFilters.letterboxdLte;
   }
 
   if (clonedFilters.voteCountGte || filterValues.voteCountLte) {

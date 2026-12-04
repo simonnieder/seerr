@@ -113,8 +113,8 @@ const Blocklist = () => {
 
         <div className="mt-2 flex flex-grow flex-col sm:flex-row lg:flex-grow-0">
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
-              <FunnelIcon className="h-6 w-6" />
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+              <FunnelIcon className="h-4 w-4" />
             </span>
             <select
               id="filter"
@@ -144,8 +144,8 @@ const Blocklist = () => {
           </div>
 
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 md:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-sm text-gray-100">
-              <MagnifyingGlassIcon className="h-6 w-6" />
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-sm text-gray-500">
+              <MagnifyingGlassIcon className="h-4 w-4" />
             </span>
             <input
               type="text"
@@ -290,7 +290,7 @@ const BlocklistedItem = ({ item, revalidateList }: BlocklistedItemProps) => {
   if (!title && !error) {
     return (
       <div
-        className="h-64 w-full animate-pulse rounded-xl bg-gray-800 xl:h-28"
+        className="h-64 w-full animate-pulse rounded-md bg-gray-800 xl:h-28"
         ref={ref}
       />
     );
@@ -325,7 +325,7 @@ const BlocklistedItem = ({ item, revalidateList }: BlocklistedItemProps) => {
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-xl bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-gray-700 xl:h-28 xl:flex-row">
+    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-md bg-gray-800 py-4 text-gray-400 shadow-md ring-1 ring-white/[0.07] xl:h-28 xl:flex-row">
       {title && title.backdropPath && (
         <div className="absolute inset-0 z-0 w-full bg-cover bg-center xl:w-2/3">
           <CachedImage
@@ -338,8 +338,7 @@ const BlocklistedItem = ({ item, revalidateList }: BlocklistedItemProps) => {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                'linear-gradient(90deg, rgba(31, 41, 55, 0.47) 0%, rgba(31, 41, 55, 1) 100%)',
+              backgroundColor: 'rgba(29, 28, 27, 0.9)',
             }}
           />
         </div>
@@ -352,7 +351,7 @@ const BlocklistedItem = ({ item, revalidateList }: BlocklistedItemProps) => {
                 ? `/movie/${item.tmdbId}`
                 : `/tv/${item.tmdbId}`
             }
-            className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-105"
+            className="relative h-auto w-12 flex-shrink-0 scale-100 transform-gpu overflow-hidden rounded-md transition duration-300 hover:scale-[1.02]"
           >
             <CachedImage
               type="tmdb"
@@ -383,7 +382,7 @@ const BlocklistedItem = ({ item, revalidateList }: BlocklistedItemProps) => {
                   : `/tv/${item.tmdbId}`
               }
             >
-              <span className="mr-2 min-w-0 truncate text-lg font-bold text-white hover:underline xl:text-xl">
+              <span className="mr-2 min-w-0 truncate text-lg font-semibold text-white hover:text-white xl:text-xl">
                 {title && (isMovie(title) ? title.title : title.name)}
               </span>
             </Link>
@@ -426,7 +425,7 @@ const BlocklistedItem = ({ item, revalidateList }: BlocklistedItemProps) => {
                           height={20}
                           style={{ objectFit: 'cover' }}
                         />
-                        <span className="ml-1 truncate text-sm font-semibold group-hover:text-white group-hover:underline">
+                        <span className="ml-1 truncate text-sm font-semibold group-hover:text-white">
                           {item.user.displayName}
                         </span>
                       </span>

@@ -50,14 +50,14 @@ const MiniQuotaDisplay = ({ userId }: MiniQuotaDisplayProps) => {
                     )}
                     useHeatLevel
                   />
-                  <span className="text-lg font-bold">
+                  <span className="text-lg font-semibold">
                     {data?.movie.remaining} / {data?.movie.limit}
                   </span>
                 </>
               ) : (
                 <>
                   <InfinityIcon className="w-7" />
-                  <span className="font-bold">Unlimited</span>
+                  <span className="font-semibold">Unlimited</span>
                 </>
               )}
             </div>
@@ -76,14 +76,14 @@ const MiniQuotaDisplay = ({ userId }: MiniQuotaDisplayProps) => {
                     )}
                     useHeatLevel
                   />
-                  <span className="text-lg font-bold text-gray-200">
+                  <span className="text-lg font-semibold text-gray-200">
                     {data?.tv.remaining} / {data?.tv.limit}
                   </span>
                 </>
               ) : (
                 <>
                   <InfinityIcon className="w-7" />
-                  <span className="font-bold">Unlimited</span>
+                  <span className="font-semibold">Unlimited</span>
                 </>
               )}
             </div>

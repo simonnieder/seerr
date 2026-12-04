@@ -59,7 +59,7 @@ const DiscoverWatchlist = () => {
         <Header
           subtext={
             router.query.userId ? (
-              <Link href={`/users/${user?.id}`} className="hover:underline">
+              <Link href={`/users/${user?.id}`} className="hover:text-white">
                 {user?.displayName}
               </Link>
             ) : (

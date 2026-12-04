@@ -39,6 +39,8 @@ const messages = defineMessages('components.Discover.FilterSlideover', {
   ratingText: 'Ratings between {minValue} and {maxValue}',
   clearfilters: 'Clear Active Filters',
   tmdbuserscore: 'TMDB User Score',
+  letterboxdrating: 'Letterboxd Rating',
+  letterboxdText: '{minValue} – {maxValue} stars on Letterboxd',
   tmdbuservotecount: 'TMDB User Vote Count',
   runtime: 'Runtime',
   streamingservices: 'Streaming Services',
@@ -255,45 +257,99 @@ const FilterSlideover = ({
             })}
           />
         </div>
-        <span className="text-lg font-semibold">
-          {intl.formatMessage(messages.tmdbuserscore)}
-        </span>
-        <div className="relative z-0">
-          <MultiRangeSlider
-            min={1}
-            max={10}
-            defaultMaxValue={
-              currentFilters.voteAverageLte
-                ? Number(currentFilters.voteAverageLte)
-                : undefined
-            }
-            defaultMinValue={
-              currentFilters.voteAverageGte
-                ? Number(currentFilters.voteAverageGte)
-                : undefined
-            }
-            onUpdateMin={(min) => {
-              updateQueryParams(
-                'voteAverageGte',
-                min !== 1 && Number(currentFilters.voteAverageLte) !== 10
-                  ? min.toString()
-                  : undefined
-              );
-            }}
-            onUpdateMax={(max) => {
-              updateQueryParams(
-                'voteAverageLte',
-                max !== 10 && Number(currentFilters.voteAverageGte) !== 1
-                  ? max.toString()
-                  : undefined
-              );
-            }}
-            subText={intl.formatMessage(messages.ratingText, {
-              minValue: currentFilters.voteAverageGte ?? 1,
-              maxValue: currentFilters.voteAverageLte ?? 10,
-            })}
-          />
-        </div>
+        {type === 'movie' ? (
+          <>
+            <div className="flex items-center justify-between">
+              <span className="text-lg font-semibold">
+                {intl.formatMessage(messages.letterboxdrating)}
+              </span>
+              <span className="flex items-center gap-[3px]" aria-hidden>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff8000]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00e054]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#40bcf4]" />
+              </span>
+            </div>
+            <div className="relative z-0">
+              {/* Slider works in half-stars (1–10) so it can stay integer-based */}
+              <MultiRangeSlider
+                min={1}
+                max={10}
+                defaultMaxValue={
+                  currentFilters.letterboxdLte
+                    ? Math.round(Number(currentFilters.letterboxdLte) * 2)
+                    : undefined
+                }
+                defaultMinValue={
+                  currentFilters.letterboxdGte
+                    ? Math.round(Number(currentFilters.letterboxdGte) * 2)
+                    : undefined
+                }
+                onUpdateMin={(min) => {
+                  updateQueryParams(
+                    'letterboxdGte',
+                    min !== 1 ? (min / 2).toString() : undefined
+                  );
+                }}
+                onUpdateMax={(max) => {
+                  updateQueryParams(
+                    'letterboxdLte',
+                    max !== 10 ? (max / 2).toString() : undefined
+                  );
+                }}
+                subText={intl.formatMessage(messages.letterboxdText, {
+                  minValue: Number(currentFilters.letterboxdGte ?? 0.5).toFixed(
+                    1
+                  ),
+                  maxValue: Number(currentFilters.letterboxdLte ?? 5).toFixed(
+                    1
+                  ),
+                })}
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <span className="text-lg font-semibold">
+              {intl.formatMessage(messages.tmdbuserscore)}
+            </span>
+            <div className="relative z-0">
+              <MultiRangeSlider
+                min={1}
+                max={10}
+                defaultMaxValue={
+                  currentFilters.voteAverageLte
+                    ? Number(currentFilters.voteAverageLte)
+                    : undefined
+                }
+                defaultMinValue={
+                  currentFilters.voteAverageGte
+                    ? Number(currentFilters.voteAverageGte)
+                    : undefined
+                }
+                onUpdateMin={(min) => {
+                  updateQueryParams(
+                    'voteAverageGte',
+                    min !== 1 && Number(currentFilters.voteAverageLte) !== 10
+                      ? min.toString()
+                      : undefined
+                  );
+                }}
+                onUpdateMax={(max) => {
+                  updateQueryParams(
+                    'voteAverageLte',
+                    max !== 10 && Number(currentFilters.voteAverageGte) !== 1
+                      ? max.toString()
+                      : undefined
+                  );
+                }}
+                subText={intl.formatMessage(messages.ratingText, {
+                  minValue: currentFilters.voteAverageGte ?? 1,
+                  maxValue: currentFilters.voteAverageLte ?? 10,
+                })}
+              />
+            </div>
+          </>
+        )}
         <span className="text-lg font-semibold">
           {intl.formatMessage(messages.tmdbuservotecount)}
         </span>

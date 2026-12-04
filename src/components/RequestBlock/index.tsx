@@ -106,7 +106,7 @@ const RequestBlock = ({ request, onUpdate }: RequestBlockProps) => {
                       ? '/profile'
                       : `/users/${request.requestedBy.id}`
                   }
-                  className="flex items-center font-semibold text-gray-100 transition duration-300 hover:text-white hover:underline"
+                  className="flex items-center font-semibold text-gray-100 transition duration-300 hover:text-white"
                 >
                   <span className="avatar-sm">
                     <CachedImage
@@ -136,7 +136,7 @@ const RequestBlock = ({ request, onUpdate }: RequestBlockProps) => {
                         ? '/profile'
                         : `/users/${request.modifiedBy.id}`
                     }
-                    className="flex items-center font-semibold text-gray-100 transition duration-300 hover:text-white hover:underline"
+                    className="flex items-center font-semibold text-gray-100 transition duration-300 hover:text-white"
                   >
                     <span className="avatar-sm">
                       <CachedImage
@@ -288,10 +288,10 @@ const RequestBlock = ({ request, onUpdate }: RequestBlockProps) => {
             <div className="mb-1 mt-4 text-sm">
               {intl.formatMessage(messages.requestoverrides)}
             </div>
-            <ul className="divide-y divide-gray-700 rounded-md bg-gray-800 px-2 text-xs">
+            <ul className="divide-y divide-white/[0.06] rounded-md bg-gray-800 px-2 text-xs">
               {server && (
                 <li className="flex justify-between px-1 py-2">
-                  <span className="font-bold">
+                  <span className="font-semibold">
                     {intl.formatMessage(messages.server)}
                   </span>
                   <span>{server}</span>
@@ -299,7 +299,7 @@ const RequestBlock = ({ request, onUpdate }: RequestBlockProps) => {
               )}
               {profile && (
                 <li className="flex justify-between px-1 py-2">
-                  <span className="font-bold">
+                  <span className="font-semibold">
                     {intl.formatMessage(messages.profilechanged)}
                   </span>
                   <span>{profile}</span>
@@ -307,7 +307,7 @@ const RequestBlock = ({ request, onUpdate }: RequestBlockProps) => {
               )}
               {rootFolder && (
                 <li className="flex justify-between px-1 py-2">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.rootfolder)}
                   </span>
                   <span>{rootFolder}</span>
@@ -315,7 +315,7 @@ const RequestBlock = ({ request, onUpdate }: RequestBlockProps) => {
               )}
               {languageProfile && (
                 <li className="flex justify-between px-1 py-2">
-                  <span className="mr-2 font-bold">
+                  <span className="mr-2 font-semibold">
                     {intl.formatMessage(messages.languageprofile)}
                   </span>
                   <span>{languageProfile}</span>

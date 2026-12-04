@@ -113,7 +113,7 @@ const ServerInstance = ({
   const serviceUrl = externalUrl ?? internalUrl;
 
   return (
-    <li className="col-span-1 rounded-lg bg-gray-800 shadow ring-1 ring-gray-500">
+    <li className="col-span-1 rounded-md bg-gray-800 shadow ring-1 ring-white/20">
       <div className="flex w-full items-center justify-between space-x-6 p-6">
         <div className="flex-1 truncate">
           <div className="mb-2 flex items-center space-x-2">
@@ -122,7 +122,7 @@ const ServerInstance = ({
                 href={serviceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition duration-300 hover:text-white hover:underline"
+                className="transition duration-300 hover:text-white"
               >
                 {name}
               </a>
@@ -145,20 +145,20 @@ const ServerInstance = ({
             )}
           </div>
           <p className="mt-1 truncate text-sm leading-5 text-gray-300">
-            <span className="mr-2 font-bold">
+            <span className="mr-2 font-semibold">
               {intl.formatMessage(messages.address)}
             </span>
             <a
               href={internalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition duration-300 hover:text-white hover:underline"
+              className="transition duration-300 hover:text-white"
             >
               {internalUrl}
             </a>
           </p>
           <p className="mt-1 truncate text-sm leading-5 text-gray-300">
-            <span className="mr-2 font-bold">
+            <span className="mr-2 font-semibold">
               {intl.formatMessage(messages.activeProfile)}
             </span>
             {profileName}
@@ -177,12 +177,12 @@ const ServerInstance = ({
           )}
         </a>
       </div>
-      <div className="border-t border-gray-500">
+      <div className="border-t border-white/10">
         <div className="-mt-px flex">
-          <div className="flex w-0 flex-1 border-r border-gray-500">
+          <div className="flex w-0 flex-1 border-r border-white/10">
             <button
               onClick={() => onEdit()}
-              className="focus:ring-blue relative -mr-px inline-flex w-0 flex-1 items-center justify-center rounded-bl-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-gray-500 focus:outline-none"
+              className="focus:ring-blue relative -mr-px inline-flex w-0 flex-1 items-center justify-center rounded-bl-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-white/10 focus:outline-none"
             >
               <PencilIcon className="mr-2 h-5 w-5" />
               <span>{intl.formatMessage(globalMessages.edit)}</span>
@@ -191,7 +191,7 @@ const ServerInstance = ({
           <div className="-ml-px flex w-0 flex-1">
             <button
               onClick={() => onDelete()}
-              className="focus:ring-blue relative inline-flex w-0 flex-1 items-center justify-center rounded-br-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-gray-500 focus:outline-none"
+              className="focus:ring-blue relative inline-flex w-0 flex-1 items-center justify-center rounded-br-lg border border-transparent py-4 text-sm font-medium leading-5 text-gray-200 transition duration-150 ease-in-out hover:text-white focus:z-10 focus:border-white/10 focus:outline-none"
             >
               <TrashIcon className="mr-2 h-5 w-5" />
               <span>{intl.formatMessage(globalMessages.delete)}</span>
@@ -393,7 +393,7 @@ const SettingsServices = () => {
                   }
                 />
               ))}
-              <li className="col-span-1 h-32 rounded-lg border-2 border-dashed border-gray-400 shadow sm:h-44">
+              <li className="col-span-1 h-32 rounded-md border-2 border-dashed border-gray-400 shadow sm:h-44">
                 <div className="flex h-full w-full items-center justify-center">
                   <Button
                     buttonType="ghost"
@@ -482,7 +482,7 @@ const SettingsServices = () => {
                   }
                 />
               ))}
-              <li className="col-span-1 h-32 rounded-lg border-2 border-dashed border-gray-400 shadow sm:h-44">
+              <li className="col-span-1 h-32 rounded-md border-2 border-dashed border-gray-400 shadow sm:h-44">
                 <div className="flex h-full w-full items-center justify-center">
                   <Button
                     buttonType="ghost"
@@ -520,7 +520,7 @@ const SettingsServices = () => {
               revalidate={revalidate}
             />
           )}
-          <li className="min-h-[8rem] rounded-lg border-2 border-dashed border-gray-400 shadow sm:min-h-[11rem]">
+          <li className="min-h-[8rem] rounded-md border-2 border-dashed border-gray-400 shadow sm:min-h-[11rem]">
             <div className="flex h-full w-full items-center justify-center">
               <Button
                 buttonType="ghost"

@@ -22,10 +22,8 @@ const DropdownItem = ({
     <Menu.Item>
       <a
         className={[
-          'button-md flex cursor-pointer items-center rounded px-4 py-2 text-sm leading-5 text-white focus:text-white focus:outline-none',
-          buttonType === 'ghost'
-            ? 'bg-transparent from-indigo-600 to-purple-600 hover:bg-gradient-to-br focus:border-gray-500'
-            : 'bg-indigo-600 hover:bg-indigo-500 focus:border-indigo-700',
+          'button-md flex cursor-pointer items-center rounded px-3 py-2 text-sm leading-5 text-gray-200 transition-colors duration-100 hover:bg-white/[0.07] hover:text-white focus:bg-white/[0.07] focus:outline-none active:scale-[0.98]',
+          buttonType === 'ghost' ? 'bg-transparent' : 'bg-transparent',
         ].join(' ')}
         {...props}
       >
@@ -57,10 +55,8 @@ const DropdownItems = ({
     >
       <Menu.Items
         className={[
-          'absolute right-0 z-40 -mr-1 mt-2 w-56 origin-top-right rounded-md p-1 shadow-lg',
-          dropdownType === 'ghost'
-            ? 'border border-gray-700 bg-gray-800/80 backdrop-blur'
-            : 'bg-indigo-600',
+          'absolute right-0 z-40 -mr-1 mt-2 w-56 origin-top-right rounded-lg border border-white/10 bg-gray-800/95 p-1 shadow-2xl shadow-black/50 backdrop-blur-xl focus:outline-none',
+          dropdownType === 'ghost' ? '' : '',
           className,
         ].join(' ')}
         {...props}
@@ -92,10 +88,10 @@ const Dropdown = ({
       <Menu.Button
         type="button"
         className={[
-          'button-md inline-flex h-full items-center space-x-2 rounded-md border px-4 py-2 text-sm font-medium leading-5 text-white transition duration-150 ease-in-out hover:z-20 focus:z-20 focus:outline-none',
+          'button-md inline-flex h-full items-center space-x-2 rounded-md border px-4 py-2 text-sm font-medium leading-5 transition duration-150 ease-out hover:z-20 focus:z-20 focus:outline-none active:scale-[0.97]',
           buttonType === 'ghost'
-            ? 'border-gray-600 bg-transparent hover:border-gray-200 focus:border-gray-100 active:border-gray-100'
-            : `focus:ring-blue border-indigo-500 bg-indigo-600/80 hover:border-indigo-500 hover:bg-indigo-600 active:border-indigo-700 active:bg-indigo-700`,
+            ? 'border-white/15 bg-black/30 text-gray-200 backdrop-blur-sm hover:border-white/30 hover:text-white'
+            : 'border-transparent bg-gray-100 text-gray-950 hover:bg-white',
           className,
         ].join(' ')}
         ref={buttonRef}

@@ -4,7 +4,7 @@ import Slider from '@app/components/Slider';
 import { Permission, useUser } from '@app/hooks/useUser';
 import defineMessages from '@app/utils/defineMessages';
 import {
-  ArrowRightCircleIcon,
+  ArrowRightIcon,
   ExclamationTriangleIcon,
 } from '@heroicons/react/24/outline';
 import type { RequestResultsResponse } from '@server/interfaces/api/requestInterfaces';
@@ -42,7 +42,7 @@ const RecentRequestsSlider = () => {
       <div className="slider-header">
         <Link href="/requests?filter=all" className="slider-title">
           <span>{intl.formatMessage(sliderTitles.recentrequests)}</span>
-          <ArrowRightCircleIcon />
+          <ArrowRightIcon />
         </Link>
       </div>
 

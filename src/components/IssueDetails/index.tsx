@@ -219,8 +219,7 @@ const IssueDetails = () => {
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                'linear-gradient(180deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 100%)',
+              backgroundColor: 'rgba(19, 19, 18, 0.88)',
             }}
           />
         </div>
@@ -260,12 +259,12 @@ const IssueDetails = () => {
               href={`/${
                 issueData.media.mediaType === MediaType.MOVIE ? 'movie' : 'tv'
               }/${data.id}`}
-              className="hover:underline"
+              className="hover:text-white"
             >
               {title}
             </Link>{' '}
             {releaseYear && (
-              <span className="media-year">({releaseYear.slice(0, 4)})</span>
+              <span className="media-year">{releaseYear.slice(0, 4)}</span>
             )}
           </h1>
           <span className="media-attributes">
@@ -284,11 +283,11 @@ const IssueDetails = () => {
                     type="avatar"
                     src={issueData.createdBy.avatar}
                     alt=""
-                    className="mr-0.5 h-5 w-5 scale-100 transform-gpu rounded-full object-cover transition duration-300 group-hover:scale-105 xl:mr-1 xl:h-6 xl:w-6"
+                    className="mr-0.5 h-5 w-5 scale-100 transform-gpu rounded-full object-cover transition duration-300 group-hover:scale-[1.02] xl:mr-1 xl:h-6 xl:w-6"
                     width={20}
                     height={20}
                   />
-                  <span className="font-semibold text-gray-100 transition duration-300 group-hover:text-white group-hover:underline">
+                  <span className="font-semibold text-gray-100 transition duration-300 group-hover:text-white">
                     {issueData.createdBy.displayName}
                   </span>
                 </Link>

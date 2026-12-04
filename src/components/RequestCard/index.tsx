@@ -52,7 +52,7 @@ const isMovie = (movie: MovieDetails | TvDetails): movie is MovieDetails => {
 
 const RequestCardPlaceholder = () => {
   return (
-    <div className="relative w-72 animate-pulse rounded-xl bg-gray-700 p-4 sm:w-96">
+    <div className="relative w-72 animate-pulse rounded-md bg-gray-700 p-4 sm:w-96">
       <div className="w-20 sm:w-28">
         <div className="w-full" style={{ paddingBottom: '150%' }} />
       </div>
@@ -84,14 +84,14 @@ const RequestCardError = ({ requestData }: RequestCardErrorProps) => {
 
   return (
     <div
-      className="relative flex w-72 overflow-hidden rounded-xl bg-gray-800 p-4 text-gray-400 shadow ring-1 ring-red-500 sm:w-96"
+      className="relative flex w-72 overflow-hidden rounded-md bg-gray-800 p-4 text-gray-400 shadow ring-1 ring-red-500 sm:w-96"
       data-testid="request-card"
     >
       <div className="w-20 sm:w-28">
         <div className="w-full" style={{ paddingBottom: '150%' }}>
           <div className="absolute inset-0 z-10 flex min-w-0 flex-1 flex-col p-4">
             <div
-              className="whitespace-normal text-base font-bold text-white sm:text-lg"
+              className="whitespace-normal text-base font-semibold text-white sm:text-lg"
               data-testid="request-card-title"
             >
               {intl.formatMessage(messages.mediaerror, {
@@ -125,14 +125,14 @@ const RequestCardError = ({ requestData }: RequestCardErrorProps) => {
                           height={20}
                         />
                       </span>
-                      <span className="truncate group-hover:underline">
+                      <span className="truncate group-hover:text-white">
                         {requestData.requestedBy.displayName}
                       </span>
                     </Link>
                   </div>
                 )}
                 <div className="mt-2 flex items-center text-sm sm:mt-1">
-                  <span className="mr-2 hidden font-bold sm:block">
+                  <span className="mr-2 hidden font-semibold sm:block">
                     {intl.formatMessage(globalMessages.status)}
                   </span>
                   {requestData.status === MediaRequestStatus.DECLINED ||
@@ -342,7 +342,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
         }}
       />
       <div
-        className="relative flex w-72 overflow-hidden rounded-xl bg-gray-800 bg-cover bg-center p-4 text-gray-400 shadow ring-1 ring-gray-700 sm:w-96"
+        className="relative flex w-72 overflow-hidden rounded-md bg-gray-800 bg-cover bg-center p-4 text-gray-400 ring-1 ring-inset ring-white/[0.06] transition duration-200 hover:ring-white/15 sm:w-96"
         data-testid="request-card"
       >
         {title.backdropPath && (
@@ -357,8 +357,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage:
-                  'linear-gradient(135deg, rgba(17, 24, 39, 0.47) 0%, rgba(17, 24, 39, 1) 75%)',
+                backgroundColor: 'rgba(22, 22, 21, 0.9)',
               }}
             />
           </div>
@@ -367,7 +366,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
           className="relative z-10 flex min-w-0 flex-1 flex-col pr-4"
           data-testid="request-card-title"
         >
-          <div className="hidden text-xs font-medium text-white sm:flex">
+          <div className="hidden text-xs tabular-nums text-gray-500 sm:flex">
             {(isMovie(title) ? title.releaseDate : title.firstAirDate)?.slice(
               0,
               4
@@ -379,7 +378,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
                 ? `/movie/${requestData.media.tmdbId}`
                 : `/tv/${requestData.media.tmdbId}`
             }
-            className="overflow-hidden overflow-ellipsis whitespace-nowrap text-base font-bold text-white hover:underline sm:text-lg"
+            className="mb-1 overflow-hidden overflow-ellipsis whitespace-nowrap text-base font-semibold leading-snug tracking-tight text-gray-50 transition-colors hover:text-white sm:text-[17px]"
           >
             {isMovie(title) ? title.title : title.name}
           </Link>
@@ -402,7 +401,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
                     height={20}
                   />
                 </span>
-                <span className="truncate font-semibold group-hover:text-white group-hover:underline">
+                <span className="truncate text-gray-300 group-hover:text-white">
                   {requestData.requestedBy.displayName}
                 </span>
               </Link>
@@ -410,7 +409,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
           )}
           {!isMovie(title) && request.seasons.length > 0 && (
             <div className="my-0.5 hidden items-center text-sm sm:my-1 sm:flex">
-              <span className="mr-2 font-bold">
+              <span className="mr-2 text-gray-500">
                 {intl.formatMessage(messages.seasons, {
                   seasonCount: request.seasons.length,
                 })}
@@ -429,7 +428,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
             </div>
           )}
           <div className="mt-2 flex items-center text-sm sm:mt-1">
-            <span className="mr-2 hidden font-bold sm:block">
+            <span className="mr-2 hidden text-gray-500 sm:block">
               {intl.formatMessage(globalMessages.status)}
             </span>
             {requestData.status === MediaRequestStatus.DECLINED ? (
@@ -627,7 +626,7 @@ const RequestCard = ({ request, onTitleData }: RequestCardProps) => {
               ? `/movie/${requestData.media.tmdbId}`
               : `/tv/${requestData.media.tmdbId}`
           }
-          className="w-20 flex-shrink-0 scale-100 transform-gpu cursor-pointer overflow-hidden rounded-md shadow-sm transition duration-300 hover:scale-105 hover:shadow-md sm:w-28"
+          className="w-20 flex-shrink-0 scale-100 transform-gpu cursor-pointer overflow-hidden rounded-md shadow-sm transition duration-300 hover:scale-[1.02] hover:shadow-md sm:w-28"
         >
           <CachedImage
             type="tmdb"

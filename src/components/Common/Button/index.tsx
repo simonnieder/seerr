@@ -47,37 +47,40 @@ function Button<P extends ElementTypes = 'button'>(
   ref?: React.Ref<Element<P>>
 ): JSX.Element {
   const buttonStyle = [
-    'inline-flex items-center justify-center border leading-5 font-medium rounded-md focus:outline-none transition ease-in-out duration-150 cursor-pointer disabled:opacity-50 whitespace-nowrap',
+    'inline-flex items-center justify-center border leading-5 font-medium rounded-md cursor-pointer whitespace-nowrap select-none',
+    'transition-[background-color,border-color,color,transform,opacity] duration-150 ease-out',
+    'active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900',
+    'disabled:opacity-40 disabled:active:scale-100',
   ];
   switch (buttonType) {
     case 'primary':
       buttonStyle.push(
-        'text-white border border-indigo-500 bg-indigo-600/80 hover:bg-indigo-600 hover:border-indigo-500 focus:border-indigo-700 focus:ring-indigo active:bg-indigo-600 active:border-indigo-700'
+        'text-gray-950 border-transparent bg-gray-100 hover:bg-white'
       );
       break;
     case 'danger':
       buttonStyle.push(
-        'text-white bg-red-600/80 border-red-500 hover:bg-red-600 hover:border-red-500 focus:border-red-700 focus:ring-red active:bg-red-700 active:border-red-700'
+        'text-red-100 border-red-500/30 bg-red-500/15 hover:bg-red-500/25 hover:border-red-400/40'
       );
       break;
     case 'warning':
       buttonStyle.push(
-        'text-white border border-yellow-500 bg-yellow-500/80 hover:bg-yellow-500 hover:border-yellow-400 focus:border-yellow-700 focus:ring-yellow active:bg-yellow-500 active:border-yellow-700'
+        'text-amber-100 border-amber-500/30 bg-amber-500/15 hover:bg-amber-500/25 hover:border-amber-400/40'
       );
       break;
     case 'success':
       buttonStyle.push(
-        'text-white bg-green-500/80 border-green-500 hover:bg-green-500 hover:border-green-400 focus:border-green-700 focus:ring-green active:bg-green-500 active:border-green-700'
+        'text-emerald-100 border-emerald-500/30 bg-emerald-500/15 hover:bg-emerald-500/25 hover:border-emerald-400/40'
       );
       break;
     case 'ghost':
       buttonStyle.push(
-        'text-white bg-transparent border-gray-600 hover:border-gray-200 focus:border-gray-100 active:border-gray-100'
+        'text-gray-200 bg-black/30 border-white/15 backdrop-blur-sm hover:bg-black/50 hover:border-white/30 hover:text-white'
       );
       break;
     default:
       buttonStyle.push(
-        'text-gray-200 bg-gray-800/80 border-gray-600 hover:text-white hover:bg-gray-700 hover:border-gray-600 group-hover:text-white group-hover:bg-gray-700 group-hover:border-gray-600 focus:border-blue-300 focus:ring-blue active:text-gray-200 active:bg-gray-700 active:border-gray-600'
+        'text-gray-200 bg-white/[0.06] border-white/10 hover:bg-white/[0.1] hover:border-white/15 hover:text-white group-hover:bg-white/[0.1] group-hover:text-white'
       );
   }
 

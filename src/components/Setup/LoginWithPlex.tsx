@@ -50,7 +50,7 @@ const LoginWithPlex = ({ onComplete }: LoginWithPlexProps) => {
 
   return (
     <form>
-      <div className="mb-2 flex justify-center text-xl font-bold">
+      <div className="mb-2 flex justify-center text-xl font-semibold">
         {intl.formatMessage(messages.welcome)}
       </div>
       <div className="mb-2 flex justify-center pb-6 text-sm">

@@ -23,7 +23,7 @@ const LanguagePicker = () => {
     <div className="relative">
       <div>
         <button
-          className={`rounded-full p-1 hover:bg-gray-600 hover:text-white focus:bg-gray-600 focus:text-white focus:outline-none focus:ring-1 focus:ring-gray-500 sm:p-2 ${
+          className={`rounded-full p-1 hover:bg-gray-600 hover:text-white focus:bg-gray-600 focus:text-white focus:outline-none focus:ring-1 focus:ring-white/20 sm:p-2 ${
             isDropdownOpen ? 'bg-gray-600 text-white' : 'text-gray-400'
           }`}
           aria-label="Language Picker"
@@ -50,7 +50,7 @@ const LanguagePicker = () => {
             <div>
               <label
                 htmlFor="language"
-                className="block pb-2 text-sm font-bold leading-5 text-gray-300"
+                className="block pb-2 text-sm font-semibold leading-5 text-gray-300"
               >
                 {intl.formatMessage(messages.displaylanguage)}
               </label>

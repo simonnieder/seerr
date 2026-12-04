@@ -2,7 +2,7 @@ import Slider from '@app/components/Slider';
 import TmdbTitleCard from '@app/components/TitleCard/TmdbTitleCard';
 import { useUser } from '@app/hooks/useUser';
 import defineMessages from '@app/utils/defineMessages';
-import { ArrowRightCircleIcon } from '@heroicons/react/24/outline';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import type { WatchlistItem } from '@server/interfaces/api/discoverInterfaces';
 import Link from 'next/link';
 import { useIntl } from 'react-intl';
@@ -42,7 +42,7 @@ const PlexWatchlistSlider = () => {
       <div className="slider-header">
         <Link href="/discover/watchlist" className="slider-title">
           <span>{intl.formatMessage(messages.plexwatchlist)}</span>
-          <ArrowRightCircleIcon />
+          <ArrowRightIcon />
         </Link>
       </div>
       <Slider
@@ -53,7 +53,7 @@ const PlexWatchlistSlider = () => {
           PlexWatchlistSupportLink: (msg: React.ReactNode) => (
             <a
               href="https://support.plex.tv/articles/universal-watchlist/"
-              className="text-white transition duration-300 hover:underline"
+              className="text-white transition duration-300 hover:text-white"
               target="_blank"
               rel="noreferrer"
             >

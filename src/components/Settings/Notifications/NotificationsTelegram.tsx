@@ -207,7 +207,7 @@ const NotificationsTelegram = () => {
                     CreateBotLink: (msg: React.ReactNode) => (
                       <a
                         href="https://core.telegram.org/bots#6-botfather"
-                        className="text-white transition duration-300 hover:underline"
+                        className="text-white transition duration-300 hover:text-white"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -217,7 +217,7 @@ const NotificationsTelegram = () => {
                     GetIdBotLink: (msg: React.ReactNode) => (
                       <a
                         href="https://telegram.me/get_id_bot"
-                        className="text-white transition duration-300 hover:underline"
+                        className="text-white transition duration-300 hover:text-white"
                         target="_blank"
                         rel="noreferrer"
                       >

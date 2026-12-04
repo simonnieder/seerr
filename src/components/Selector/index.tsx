@@ -453,10 +453,10 @@ export const WatchProviderSelector = ({
                   key={`prodiver-${provider.id}`}
                 >
                   <div
-                    className={`provider-container relative w-full cursor-pointer rounded-lg ring-1 ${
+                    className={`provider-container relative w-full cursor-pointer rounded-md ring-1 ${
                       isActive
                         ? 'bg-gray-600 ring-indigo-500 hover:bg-gray-500'
-                        : 'bg-gray-700 ring-gray-500 hover:bg-gray-600'
+                        : 'bg-gray-700 ring-white/20 hover:bg-gray-600'
                     }`}
                     onClick={() => toggleProvider(provider.id)}
                     onKeyDown={(e) => {
@@ -473,7 +473,7 @@ export const WatchProviderSelector = ({
                         src={`https://image.tmdb.org/t/p/original${provider.logoPath}`}
                         alt=""
                         fill
-                        className="rounded-lg object-contain"
+                        className="rounded-md object-contain"
                       />
                     </div>
                     {isActive && (
@@ -496,10 +496,10 @@ export const WatchProviderSelector = ({
                     key={`prodiver-${provider.id}`}
                   >
                     <div
-                      className={`provider-container relative w-full cursor-pointer rounded-lg ring-1 transition ${
+                      className={`provider-container relative w-full cursor-pointer rounded-md ring-1 transition ${
                         isActive
                           ? 'bg-gray-600 ring-indigo-500 hover:bg-gray-500'
-                          : 'bg-gray-700 ring-gray-500 hover:bg-gray-600'
+                          : 'bg-gray-700 ring-white/20 hover:bg-gray-600'
                       }`}
                       onClick={() => toggleProvider(provider.id)}
                       onKeyDown={(e) => {
@@ -516,7 +516,7 @@ export const WatchProviderSelector = ({
                           src={`https://image.tmdb.org/t/p/original${provider.logoPath}`}
                           alt=""
                           fill
-                          className="rounded-lg object-contain"
+                          className="rounded-md object-contain"
                         />
                       </div>
                       {isActive && (

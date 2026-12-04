@@ -35,7 +35,7 @@ const TvCrew = () => {
       <div className="mb-5 mt-1">
         <Header
           subtext={
-            <Link href={`/tv/${data.id}`} className="hover:underline">
+            <Link href={`/tv/${data.id}`} className="hover:text-white">
               {data.name}
             </Link>
           }

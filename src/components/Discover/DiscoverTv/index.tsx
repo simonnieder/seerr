@@ -22,7 +22,7 @@ import { useIntl } from 'react-intl';
 const messages = defineMessages('components.Discover.DiscoverTv', {
   discovertv: 'Series',
   activefilters:
-    '{count, plural, one {# Active Filter} other {# Active Filters}}',
+    '{count, plural, =0 {Filters} one {Filters · #} other {Filters · #}}',
   sortPopularityAsc: 'Popularity Ascending',
   sortPopularityDesc: 'Popularity Descending',
   sortFirstAirDateAsc: 'First Air Date Ascending',
@@ -76,8 +76,8 @@ const DiscoverTv = () => {
         <Header>{title}</Header>
         <div className="mt-2 flex flex-grow flex-col sm:flex-row lg:flex-grow-0">
           <div className="mb-2 flex flex-grow sm:mb-0 sm:mr-2 lg:flex-grow-0">
-            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-gray-500 bg-gray-800 px-3 text-gray-100 sm:text-sm">
-              <BarsArrowDownIcon className="h-6 w-6" />
+            <span className="inline-flex cursor-default items-center rounded-l-md border border-r-0 border-white/10 bg-gray-800 px-2.5 text-gray-500 sm:text-sm">
+              <BarsArrowDownIcon className="h-4 w-4" />
             </span>
             <select
               id="sortBy"
